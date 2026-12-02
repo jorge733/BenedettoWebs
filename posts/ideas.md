@@ -45,7 +45,6 @@ Marcar con [x] lo que ya está hecho (HTML + PNG + texto en esta carpeta).
 - [ ] MetroSim: reel por modo (conductor, pasajero, centro de control)
 - [ ] listadecompras.website
 - [ ] Stories con encuestas
-- [ ] Rediseño gratis por sorteo
 
 ## 6. Nuevas ideas (2026-10-19)
 
