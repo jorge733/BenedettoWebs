@@ -17,7 +17,7 @@ Marcar con [x] lo que ya está hecho (HTML + PNG + texto en esta carpeta).
 - [x] Taller de la Kleta (tallerdelakleta.cl) (`kleta`)
 - [x] Reseña de José (Taller de la Kleta) (`kleta-resena`)
 - [x] Club de la Montaña (clubdelamontaña.cl) + reseña de Sally Wilmans (`montana-resena`)
-- [x] Antes / después de algún cliente
+- [x] Antes / después de algún cliente (`reel-kleta`, reel con voz en off de Santiago)
 - [x] Reseña de Luciano (Pellegrini) (incluida en `pellegrini`)
 - [x] Negra Mora terminada + reseña de Daniela (`negramora-final`)
 - [x] Reel: scroll de una web terminada en el celular
