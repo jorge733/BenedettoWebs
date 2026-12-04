@@ -1,5 +1,5 @@
 // Sesión del panel en las funciones de Vercel: valida el token de Firebase que manda el navegador.
-const PERMITIDOS = ["sabenedettoa@gmail.com", "sabenedettoa@benedettowebs.cl"];
+const PERMITIDOS = ["sabenedettoa@gmail.com", "santiago@benedettowebs.cl"];
 // Clave pública de la app web de Firebase (la misma de panel/firebase.js): solo sirve para validar la sesión
 const FIREBASE_API_KEY = process.env.FIREBASE_API_KEY || "AIzaSyDnNaJWH3PMpex5B3vlCMPR96CHZRSXDqI";
 

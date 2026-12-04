@@ -27,7 +27,7 @@ export const auth = app && getAuth(app);
 export const db = app && getFirestore(app);
 
 // Cuentas de Google que pueden entrar (las mismas que en firestore.rules)
-export const CORREOS = ["sabenedettoa@gmail.com", "sabenedettoa@benedettowebs.cl"];
+export const CORREOS = ["sabenedettoa@gmail.com", "santiago@benedettowebs.cl"];
 // Si el navegador no deja abrir la ventana de Google (pasa en algunas apps instaladas), se entra en la misma pestaña
 export async function entrarConGoogle() {
   const proveedor = new GoogleAuthProvider().setCustomParameters({ prompt: "select_account" });

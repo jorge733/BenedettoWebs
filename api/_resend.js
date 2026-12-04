@@ -1,7 +1,7 @@
 // Envío con Resend, compartido por las funciones que mandan correos a clientes.
 // Variables de entorno en Vercel: RESEND_API_KEY.
-const REMITENTE = "Santiago Benedetto <sabenedettoa@benedettowebs.cl>";
-const COPIA = "sabenedettoa@benedettowebs.cl";
+const REMITENTE = "Santiago de BenedettoWebs <santiago@benedettowebs.cl>";
+const COPIA = "santiago@benedettowebs.cl";
 
 const resend = (ruta, cuerpo) =>
   fetch(`https://api.resend.com${ruta}`, {

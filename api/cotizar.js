@@ -3,7 +3,7 @@
 const { correoAviso, correoConfirmacion, texto } = require("./_correos");
 
 const CONTACTO = {
-  email: "sabenedettoa@benedettowebs.cl",
+  email: "santiago@benedettowebs.cl",
   whatsapp: "+56932698141",
   instagram: "benedettowebs"
 };
