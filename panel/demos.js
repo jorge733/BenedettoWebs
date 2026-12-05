@@ -9,6 +9,25 @@ const SITIO = "https://www.benedettowebs.cl";
 // whatsapp: número sin "+" ni espacios (vacío si no lo tenemos todavía)
 const DEMOS = [
   {
+    id: "yami-beauty",
+    negocio: "yami.beauty Studio (Yami Sarmiento)",
+    rubro: "Peluquería integral",
+    direccion: "Av. Príncipe de Gales 7426, La Reina",
+    caso: "Sin web (en la ficha de Google, el sitio web es solo WhatsApp e Instagram)",
+    whatsapp: "56946583476",
+    creada: "2026-12-05",
+    mensaje: `Hola Yami, ¿cómo estás? Soy Santiago Benedetto, vecino de La Reina, y hago páginas web para negocios del barrio con BenedettoWebs.
+
+Te escribo porque vi la ficha de Google del salón: un 5,0 con 175 reseñas, y tus clientas destacan la amabilidad, la puntualidad y lo limpio y ordenado del lugar. Pero no tienes página web: donde Google muestra el sitio aparecen solo el WhatsApp y el Instagram, y la ficha dice "Peluquería" a secas.
+
+Así que te armé una propuesta con tu información: en la portada, un pelo que se mueve con el mouse y se puede teñir en vivo con los colores de tus fotos (cobrizo, violeta, rubio y castaño); un recorrido que muestra cómo se trabaja un color paso a paso; tus servicios de pelo, manos y pies; y una agenda donde la clienta marca qué se quiere hacer, el día y la hora, y el mensaje te llega armado por WhatsApp. También están el horario con "abierto ahora", tus reseñas y la ubicación junto al Parque La Reina.
+
+https://www.benedettowebs.cl/demos/yami-beauty/
+
+En la demo hay un botón abajo que dice "Comparar". Ahí puedes ver lo que hay hoy y la página nueva lado a lado, en celular y en computador.`,
+    seguimiento: "Hola de nuevo, Yami. ¿Alcanzaste a ver la propuesta? Si quieres, paso por el salón y te la muestro en 5 minutos. Las páginas parten en $30.000, pago único, y queda funcionando con un dominio a tu nombre."
+  },
+  {
     id: "panaderia-rusa-siberia",
     negocio: "Panadería Rusa Siberia",
     rubro: "Panadería",
