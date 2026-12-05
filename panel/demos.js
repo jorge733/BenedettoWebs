@@ -9,6 +9,25 @@ const SITIO = "https://www.benedettowebs.cl";
 // whatsapp: número sin "+" ni espacios (vacío si no lo tenemos todavía)
 const DEMOS = [
   {
+    id: "panaderia-rusa-siberia",
+    negocio: "Panadería Rusa Siberia",
+    rubro: "Panadería",
+    direccion: "Los Maitenes 41, La Reina",
+    caso: "Sin web (ficha de Google sin sitio, pedidos solo por Rappi)",
+    whatsapp: "56942915768",
+    creada: "2026-12-05",
+    mensaje: `Hola, ¿cómo están? Soy Santiago Benedetto, vecino de La Reina, y hago páginas web para negocios del barrio con BenedettoWebs.
+
+Les escribo porque vi su ficha de Google: un 4,9 con 146 reseñas, y la gente destaca los panes, los dulces y la atención. Pero la panadería no tiene página web: Google muestra "Añadir sitio web", y el único botón para pedir lleva a Rappi.
+
+Así que les armé una propuesta con su información: su lema "Pan caliente desde la fría Siberia" en la portada, con nieve que cae; un recorrido que muestra cómo se hace la bulka, que se hierve antes de hornear; la vitrina con el pan de centeno, el de masa madre, las bulkas y los dulces, y una canasta donde la persona elige cuántos de cada uno, el día y la hora, y el pedido les llega armado por WhatsApp. También están el horario con "abierto ahora", sus reseñas y la ubicación a pasos del Metro.
+
+https://www.benedettowebs.cl/demos/panaderia-rusa-siberia/
+
+En la demo hay un botón abajo que dice "Comparar". Ahí pueden ver lo que hay hoy y la página nueva lado a lado, en celular y en computador.`,
+    seguimiento: "Hola de nuevo. ¿Alcanzaron a ver la propuesta? Si quieren, paso por la panadería y se la muestro en 5 minutos. Las páginas parten en $30.000, pago único, y queda funcionando con un dominio a nombre de ustedes."
+  },
+  {
     id: "son-peru",
     negocio: "Son Perú",
     rubro: "Restaurante peruano",
