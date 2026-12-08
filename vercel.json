@@ -1,6 +1,23 @@
 {
   "crons": [
-    { "path": "/api/recordatorios-dominio", "schedule": "0 13 * * *" },
-    { "path": "/api/brief-diario", "schedule": "0 11 * * *" }
+    {
+      "path": "/api/recordatorios-dominio",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/brief-diario",
+      "schedule": "0 11 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/posts/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }

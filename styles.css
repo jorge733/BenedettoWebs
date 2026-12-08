@@ -415,6 +415,10 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -
 .footer { padding: 36px 0; border-top: 1px solid var(--border); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 .footer p { color: var(--muted); font-size: .92rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; }
+.footer-links a { color: var(--muted); font-size: .92rem; transition: color .2s; }
+.footer-links a:hover { color: var(--text); }
+.section-head p a { color: var(--secondary); text-decoration: underline; }
 
 /* WhatsApp float */
 .wa-float {
