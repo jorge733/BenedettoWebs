@@ -7,7 +7,7 @@ const CONTACTO = {
   instagram: "benedettowebs" // usuario sin "@"
 };
 
-const MENSAJE_BASE = "Hola Santiago, vi BenedettoWebs y quiero cotizar una página web.";
+const MENSAJE_BASE = "Hola Santiago, vi BenedettoWebs y quiero cotizar una página web u otro servicio.";
 
 // ===== Enlaces de contacto =====
 const waLink = (texto) =>
@@ -48,7 +48,7 @@ const formWa = document.getElementById("formWa");
 
 const CAMPOS = [
   ["nombre", "Nombre"], ["negocio", "Negocio"], ["email", "Correo"], ["telefono", "WhatsApp"],
-  ["tipo", "Tipo de página"], ["incluir", "Quiere incluir"], ["plazo", "Plazo"],
+  ["tipo", "Necesita"], ["incluir", "Quiere incluir"], ["plazo", "Plazo"],
   ["contenido", "Contenido listo"], ["mensaje", "Proyecto"]
 ];
 const leerFormulario = () => {

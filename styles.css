@@ -240,6 +240,16 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -
 .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
 .card p { color: var(--muted); }
 
+.subhead { font-size: 1.25rem; font-weight: 700; text-align: center; margin-bottom: 22px; }
+.more-head { margin: 64px auto 26px; text-align: center; max-width: 560px; }
+.more-head .subhead { margin-bottom: 6px; }
+.more-head p { color: var(--muted); }
+.cards-more .card { display: flex; flex-direction: column; }
+.cards-more .card p { flex: 1; }
+@media (min-width: 961px) { .cards-more .card:last-child:nth-child(3n+2) { grid-column: span 2; } }
+.card p a { color: var(--secondary); text-decoration: underline; }
+.card-tag { align-self: flex-start; margin-top: 16px; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; color: var(--secondary); border: 1px solid rgba(0,212,255,.35); background: rgba(0,212,255,.08); }
+
 /* Price */
 .price-wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center; }
 .checks { list-style: none; margin-top: 26px; display: grid; gap: 12px; }
@@ -257,6 +267,15 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -
 .price { font-size: 4rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
 .price span { font-size: 2rem; vertical-align: top; margin-right: 4px; }
 .price-note { color: var(--muted); margin-bottom: 26px; }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: stretch; }
+.tier { display: flex; flex-direction: column; padding: 36px 30px; text-align: center; }
+.tier h3 { font-size: 1.3rem; margin-bottom: 14px; }
+.tier .checks { text-align: left; margin: 0 0 28px; flex: 1; }
+.tier .price-note { margin-bottom: 22px; }
+.tier-plain { border-radius: 24px; background: var(--surface); border: 1px solid var(--border); }
+.tier-price { font-size: 2.4rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+.tiers-note { text-align: center; color: var(--muted); margin-top: 34px; }
+@media (max-width: 960px) { .tiers { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; } }
 
 /* Projects */
 .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
