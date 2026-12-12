@@ -18,6 +18,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/entrega/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
