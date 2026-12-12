@@ -54,7 +54,7 @@ button.send{font:inherit;font-weight:700;font-size:12pt;color:#fff;border:0;bord
 button.send:disabled{opacity:.6;cursor:wait}
 .msg{padding:4mm 5mm;border-radius:14px;font-weight:500}.msg.ok{background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.4);color:#86efac}.msg.err{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:#fca5a5}
 .hp{position:absolute;left:-9999px}
-.print-only-note{display:none}@media print{.print-only-note{display:block}}</style></head><body>
+.print-only-note{display:none}@media print{.print-only-note{display:block}}.card:has(ul){break-inside:auto}</style></head><body>
 <table class="wrap"><thead><tr><td style="height:16mm;padding:0"></td></tr></thead><tfoot><tr><td style="height:16mm;padding:0"></td></tr></tfoot><tbody><tr><td style="padding:0">
 <header>
  <div class="logo"><img src="/favicon.svg" alt=""><span>Benedetto<span class="a">Webs</span></span></div>
@@ -81,7 +81,8 @@ button.send:disabled{opacity:.6;cursor:wait}
 <li>Sitio estático (HTML, CSS, JavaScript) con secciones: <b>Inicio, Trabajos</b> (catálogo y ficha por producto), <b>Upcycling, Telas, Cómo comprar, Sobre mí y Contacto</b>.</li>
 <li>Catálogo en <b>9 colecciones</b>: Para lectores, Para belleza y accesorios, Para el trabajo, Para el estudio, Para el paseo, Para mamás, Para niños, Patrones y Para tus hobbies. Las vacías se muestran como «Próximamente».</li>
 <li>Selector de tela en cada ficha; botón «Lo quiero» y botón flotante de WhatsApp.</li>
-<li><b>Rediseño visual completo</b> (moderno y limpio), tipografía manuscrita propia y paleta final: rosa, salmón, crema, celeste, mostaza y verde azulado.</li>
+<li><b>Varias fotos por producto:</b> los trabajos tienen galería con miniaturas y las piezas upcycling permiten varias fotos, con flechas para pasar de una a otra en la tarjeta. En el panel se suben, ordenan y quitan.</li>
+<li><b>Rediseño visual completo</b> (moderno y limpio), tipografía manuscrita propia (títulos en Naughtydogs Script, nombres de productos en Fraunces y texto en Nunito Sans) y paleta final: rosa, salmón, crema, celeste, mostaza y verde azulado.</li>
 <li>Ilustraciones en acuarela de Maca como decoración y rediseño del bloque de Upcycling en el inicio.</li>
 <li>Pie de página con todas las secciones, datos de contacto y representante legal con correo.</li>
 <li>Aviso temporal de «sitio en construcción» con precios de prueba durante el desarrollo, retirado en la puesta en marcha.</li>
@@ -94,6 +95,7 @@ button.send:disabled{opacity:.6;cursor:wait}
 <li><b>Proceso de compra</b> con nombre, RUT (validado con dígito verificador), correo, teléfono opcional, región, ciudad, dirección y nota opcional.</li>
 <li><b>Pago con Flow</b> (tarjeta de débito o crédito), con confirmación automática: el pedido pasa a «Pagado». Se quitó la transferencia: la tienda cobra solo con Flow.</li>
 <li><b>Envíos editables:</b> Retiro en taller (gratis), Blue Express (por pagar al recibir) y Packet (solo Región Metropolitana).</li>
+<li><b>Stock máximo por pedido:</b> cada trabajo tiene un tope de unidades por compra (vacío: hasta 20; 0: «Agotado» y deja de venderse en la tienda). Se respeta en la ficha, en el carrito y en el servidor, sumando todas las telas del producto.</li>
 <li><b>Telas por producto:</b> opcional, obligatoria o sin elección, y limitable a ciertas telas.</li>
 <li><b>Seguridad:</b> el servidor recalcula precios, telas y envíos; no confía en los valores del navegador.</li>
 <li><b>Términos y condiciones de venta</b> publicados (vendedor, productos, pago, plazos, envíos, cambios y devoluciones, cancelación, datos personales), con aceptación obligatoria y enlace en el pie.</li>
@@ -104,9 +106,9 @@ button.send:disabled{opacity:.6;cursor:wait}
 <h3>3.3 Panel de administración (/admin)</h3>
 <div class="card"><ul>
 <li>Acceso con contraseña; edición sin tocar código de trabajos y colecciones, telas, piezas upcycling, contacto, inicio, cómo comprar, sobre mí y contacto.</li>
-<li>Gestión de la tienda: activar/desactivar, Flow, envíos, correo de avisos, términos y estado de la configuración (✓).</li>
+<li>Gestión de la tienda: activar/desactivar, Flow, envíos, stock máximo por producto, correo de avisos, términos y estado de la configuración (✓).</li>
 <li>Pedidos: resumen, búsqueda, exportación, detalle de la compradora, cambio de estado y número de seguimiento.</li>
-<li>Subida de fotos con reducción automática (WebP, máx. 1600 px).</li>
+<li>Subida de varias fotos por producto, con reducción automática (WebP, máx. 1600 px).</li>
 <li>Al «Guardar y publicar», el cambio queda en GitHub y el sitio se republica solo en 1 a 2 minutos. Ya se hicieron 32 actualizaciones desde el panel.</li>
 </ul></div>
 
