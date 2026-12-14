@@ -9,23 +9,6 @@ const SITIO = "https://www.benedettowebs.cl";
 // whatsapp: número sin "+" ni espacios (vacío si no lo tenemos todavía)
 const DEMOS = [
   {
-    id: "caleta-la-reina",
-    negocio: "Caleta La Reina",
-    rubro: "Restaurante de pescados, mariscos y ceviches",
-    direccion: "Valenzuela Llanos 1358, La Reina (y Renato Zanelli 1330, Providencia)",
-    caso: "Web de plantilla (caletalareina.cl es una tienda de pedidos Justo, sin la historia del local)",
-    whatsapp: "",
-    creada: "2026-12-14",
-    mensaje: `Hola, ¿cómo están? Soy Santiago Benedetto, vecino de La Reina, y hago páginas web para negocios del barrio con BenedettoWebs.
-
-Les escribo porque Caleta La Reina es de esos lugares que uno recomienda: la terraza con redes y caracolas, la pescá del día, el pisco sour y ahora la música en vivo en Providencia. Pero al entrar a caletalareina.cl lo primero que aparece es la tienda de pedidos, igual a la de cualquier restaurante, y toda esa historia queda escondida en páginas interiores.
-
-Así que les armé una propuesta con la información de su web: una portada con la caleta al atardecer, un recorrido del día desde el terminal pesquero hasta que se prenden las luces de la terraza, la carta para elegir por pescado (reineta, congrio, salmón, atún o mariscos) con sus precios, los dos locales con "abierto ahora" en vivo y una cotización de banquetería que llega lista por WhatsApp. Los pedidos online siguen en su sistema actual, con un botón en cada plato.
-
-En la demo hay un botón abajo que dice "Comparar". Ahí pueden ver la web de hoy y la propuesta lado a lado, en celular y en computador.`,
-    seguimiento: "Hola de nuevo. ¿Alcanzaron a ver la propuesta para Caleta La Reina? Si quieren, paso por el local de La Reina y se la muestro en 5 minutos. Las páginas parten en $30.000, pago único, y se puede dejar funcionando en caletalareina.cl manteniendo el sistema de pedidos que ya usan."
-  },
-  {
     id: "taller-de-la-kleta",
     negocio: "Taller de la Kleta",
     rubro: "Taller de bicicletas",
