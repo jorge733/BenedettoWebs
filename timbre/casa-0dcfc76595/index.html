@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14110f">
+<title>Timbre</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔔%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --fondo: #14110f; --tarjeta: #1f1a17; --borde: #3a312b; --texto: #f5efe8; --suave: #b8aca1;
+    --acento: #f2a54a; --acento2: #e8742c; --ok: #5fc48a; --error: #ff7a6b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100dvh; background: radial-gradient(120% 70% at 50% 0%, #2a2018 0%, var(--fondo) 60%);
+    color: var(--texto); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex; justify-content: center; padding: max(20px, env(safe-area-inset-top)) 16px 32px;
+  }
+  main { width: 100%; max-width: 440px; }
+  header { text-align: center; margin: 8px 0 20px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -.01em; }
+  header p { margin: 0; color: var(--suave); }
+
+  .timbre {
+    display: block; margin: 0 auto 22px; width: 168px; height: 168px; border-radius: 50%; border: 0; cursor: pointer;
+    background: radial-gradient(circle at 35% 30%, #ffd08a, var(--acento) 45%, var(--acento2) 100%);
+    box-shadow: 0 0 0 10px #2b221c, 0 0 0 11px var(--borde), 0 18px 40px -10px #e8742c88, inset 0 -8px 18px #0003;
+    color: #2a1608; font: 700 1.05rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; transition: transform .12s ease, filter .2s;
+    -webkit-tap-highlight-color: transparent; position: relative;
+  }
+  .timbre svg { width: 54px; height: 54px; display: block; margin: 0 auto 6px; }
+  .timbre:active { transform: scale(.95); }
+  .timbre:disabled { filter: grayscale(.7) brightness(.7); cursor: default; }
+  .timbre.sonando svg { animation: campana .9s ease-in-out 2; transform-origin: 50% 10%; }
+  .timbre.sonando::after {
+    content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 3px solid var(--acento);
+    animation: onda 1.2s ease-out 2;
+  }
+  @keyframes campana { 0%,100% { transform: rotate(0) } 20% { transform: rotate(18deg) } 40% { transform: rotate(-14deg) } 60% { transform: rotate(9deg) } 80% { transform: rotate(-5deg) } }
+  @keyframes onda { from { opacity: .9; transform: scale(1) } to { opacity: 0; transform: scale(1.35) } }
+
+  .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 18px; }
+  label, .etiqueta { display: block; font-weight: 600; font-size: .92rem; margin: 0 0 6px; }
+  .opcional { color: var(--suave); font-weight: 400; }
+  .campo { margin-bottom: 16px; }
+  input[type=text], textarea {
+    width: 100%; background: #15110e; border: 1px solid var(--borde); border-radius: 12px; color: var(--texto);
+    font: inherit; padding: 12px 14px; outline: none;
+  }
+  input[type=text]:focus, textarea:focus { border-color: var(--acento); box-shadow: 0 0 0 3px #f2a54a33; }
+  textarea { resize: vertical; min-height: 84px; }
+  .contador { text-align: right; color: var(--suave); font-size: .78rem; margin-top: 4px; }
+
+  .motivos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .motivos input { position: absolute; opacity: 0; pointer-events: none; }
+  .motivos label {
+    margin: 0; font-weight: 500; text-align: center; padding: 11px 6px; border-radius: 12px; cursor: pointer;
+    border: 1px solid var(--borde); background: #15110e; transition: border-color .15s, background .15s;
+  }
+  .motivos input:checked + label { border-color: var(--acento); background: #f2a54a1f; }
+  .motivos input:focus-visible + label { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+  .foto { display: flex; align-items: center; gap: 12px; }
+  .foto input { display: none; }
+  .boton-sec {
+    background: transparent; color: var(--texto); border: 1px solid var(--borde); border-radius: 12px;
+    padding: 11px 14px; font: 600 .95rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer;
+  }
+  .boton-sec:hover { border-color: var(--acento); }
+  .miniatura { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; border: 1px solid var(--borde); }
+  .quitar { background: none; border: 0; color: var(--suave); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+
+  .acciones { display: grid; gap: 10px; margin-top: 4px; }
+  .boton {
+    width: 100%; border: 0; border-radius: 14px; padding: 15px; font: 700 1.02rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer;
+    background: linear-gradient(180deg, var(--acento), var(--acento2)); color: #2a1608;
+  }
+  .boton:disabled, .boton-sec:disabled { opacity: .5; cursor: default; }
+
+  .estado { min-height: 1.5em; text-align: center; margin: 14px 0 0; font-weight: 600; }
+  .estado.ok { color: var(--ok); } .estado.error { color: var(--error); }
+  .hp { position: absolute; left: -9999px; }
+  footer { text-align: center; color: var(--suave); font-size: .8rem; margin-top: 18px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timbre.sonando svg, .timbre.sonando::after { animation: none; }
+    .timbre { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>¡Hola! 👋</h1>
+    <p>Aprieta el timbre y te atendemos altiro.</p>
+  </header>
+
+  <button class="timbre" id="tocar" type="button" aria-describedby="estado">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+    Tocar timbre
+  </button>
+
+  <form class="tarjeta" id="form" novalidate>
+    <div class="campo">
+      <label for="nombre">Tu nombre <span class="opcional">(opcional)</span></label>
+      <input type="text" id="nombre" maxlength="60" autocomplete="name" placeholder="Ej: Camila">
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta" id="motivo-titulo">¿A qué vienes? <span class="opcional">(opcional)</span></span>
+      <div class="motivos" role="radiogroup" aria-labelledby="motivo-titulo">
+        <input type="radio" name="motivo" id="m-delivery" value="delivery"><label for="m-delivery">📦 Delivery</label>
+        <input type="radio" name="motivo" id="m-visita" value="visita"><label for="m-visita">👋 Visita</label>
+        <input type="radio" name="motivo" id="m-servicio" value="servicio"><label for="m-servicio">🔧 Servicio</label>
+        <input type="radio" name="motivo" id="m-otro" value="otro"><label for="m-otro">🔔 Otro</label>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="mensaje">Mensaje <span class="opcional">(si no hay nadie, déjalo aquí)</span></label>
+      <textarea id="mensaje" maxlength="500" placeholder="Ej: Dejé el paquete con el conserje"></textarea>
+      <div class="contador"><span id="cuenta">0</span>/500</div>
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta">Foto <span class="opcional">(opcional, para saber quién eres)</span></span>
+      <div class="foto">
+        <input type="file" id="archivo" accept="image/*" capture="user">
+        <button type="button" class="boton-sec" id="elegir">📷 Sacar foto</button>
+        <img class="miniatura" id="mini" alt="Tu foto" hidden>
+        <button type="button" class="quitar" id="quitar" hidden>Quitar</button>
+      </div>
+    </div>
+
+    <input type="text" class="hp" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="acciones">
+      <button type="submit" class="boton" id="enviar-timbre">🔔 Tocar timbre</button>
+      <button type="button" class="boton-sec" id="enviar-mensaje">✉️ Solo dejar mensaje</button>
+    </div>
+    <p class="estado" id="estado" role="status" aria-live="polite"></p>
+  </form>
+
+  <footer>Tus datos solo llegan al celular de la casa y no se guardan.</footer>
+</main>
+
+<script>
+(() => {
+  const CODIGO = location.pathname.split("/").filter(Boolean).pop() || "";
+  const $ = (id) => document.getElementById(id);
+  const estado = $("estado"), botonGrande = $("tocar");
+  const botones = [botonGrande, $("enviar-timbre"), $("enviar-mensaje")];
+  let foto = "", enviando = false, reloj = null;
+
+  $("mensaje").addEventListener("input", (e) => { $("cuenta").textContent = e.target.value.length; });
+
+  // Foto: se achica en el celular antes de mandarla (máx. 900 px, JPEG)
+  $("elegir").addEventListener("click", () => $("archivo").click());
+  $("archivo").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      foto = await achicar(f, 900, 0.72);
+      $("mini").src = foto; $("mini").hidden = false; $("quitar").hidden = false;
+      $("elegir").textContent = "📷 Otra foto";
+    } catch { mostrar("No pudimos leer la foto. Puedes seguir sin ella.", "error"); }
+    e.target.value = "";
+  });
+  $("quitar").addEventListener("click", () => {
+    foto = ""; $("mini").hidden = true; $("quitar").hidden = true; $("elegir").textContent = "📷 Sacar foto";
+  });
+
+  function achicar(archivo, max, calidad) {
+    return new Promise((ok, mal) => {
+      const img = new Image(), url = URL.createObjectURL(archivo);
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        ok(c.toDataURL("image/jpeg", calidad));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); mal(); };
+      img.src = url;
+    });
+  }
+
+  function mostrar(texto, tipo) { estado.textContent = texto; estado.className = "estado " + (tipo || ""); }
+
+  function bloquear(segundos) {
+    clearInterval(reloj);
+    botones.forEach((b) => (b.disabled = true));
+    let s = segundos;
+    reloj = setInterval(() => {
+      if (--s <= 0) {
+        clearInterval(reloj); botones.forEach((b) => (b.disabled = false));
+        botonGrande.lastChild.textContent = " Tocar timbre"; return;
+      }
+      botonGrande.lastChild.textContent = ` Espera ${s} s`;
+    }, 1000);
+    botonGrande.lastChild.textContent = ` Espera ${s} s`;
+  }
+
+  async function enviar(tipo) {
+    if (enviando) return;
+    const mensaje = $("mensaje").value.trim();
+    if (tipo === "mensaje" && !mensaje) { mostrar("Escribe el mensaje que quieres dejar.", "error"); $("mensaje").focus(); return; }
+    enviando = true;
+    botones.forEach((b) => (b.disabled = true));
+    if (tipo === "timbre") {
+      botonGrande.classList.remove("sonando"); void botonGrande.offsetWidth; botonGrande.classList.add("sonando");
+    }
+    mostrar(tipo === "timbre" ? "Tocando…" : "Enviando…");
+    const motivo = (document.querySelector('input[name="motivo"]:checked') || {}).value || "";
+    try {
+      const r = await fetch("/api/timbre", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ codigo: CODIGO, tipo, nombre: $("nombre").value, motivo, mensaje, foto, _honey: $("honey").value })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.ok) {
+        mostrar(tipo === "timbre" ? "¡Listo! Ya avisamos. Espera un momento 🙂" : "¡Mensaje enviado! Gracias 🙌", "ok");
+        if (tipo === "mensaje") $("mensaje").value = "", $("cuenta").textContent = "0";
+        bloquear(tipo === "timbre" ? 30 : 15);
+      } else {
+        mostrar(d.error || "No pudimos avisar. Intenta de nuevo.", "error");
+        if (d.espera) bloquear(d.espera); else botones.forEach((b) => (b.disabled = false));
+      }
+    } catch {
+      mostrar("Sin conexión. Revisa tu internet e intenta de nuevo.", "error");
+      botones.forEach((b) => (b.disabled = false));
+    }
+    enviando = false;
+  }
+
+  botonGrande.addEventListener("click", () => enviar("timbre"));
+  $("form").addEventListener("submit", (e) => { e.preventDefault(); enviar("timbre"); });
+  $("enviar-mensaje").addEventListener("click", () => enviar("mensaje"));
+})();
+</script>
+</body>
+</html>

@@ -27,6 +27,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/timbre/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
