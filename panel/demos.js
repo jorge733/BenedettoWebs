@@ -14,7 +14,7 @@ const DEMOS = [
     rubro: "Restaurante de pescados, mariscos y ceviches",
     direccion: "Valenzuela Llanos 1358, La Reina (y Renato Zanelli 1330, Providencia)",
     caso: "Web de plantilla (caletalareina.cl es una tienda de pedidos Justo, sin la historia del local)",
-    whatsapp: "56946119054",
+    whatsapp: "",
     creada: "2026-12-14",
     mensaje: `Hola, ¿cómo están? Soy Santiago Benedetto, vecino de La Reina, y hago páginas web para negocios del barrio con BenedettoWebs.
 
