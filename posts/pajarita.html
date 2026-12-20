@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Post: pajarita.cl</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a; --surface: #151c33; --border: rgba(255,255,255,.08);
+    --text: #e8ecf6; --muted: #9aa4bf; --primary: #6c63ff; --secondary: #00d4ff;
+    --rosa: #f2a7b8; --salmon: #f08a6c; --mostaza: #e9b949; --celeste: #8fd3e8;
+    --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); }
+  .post {
+    width: 1080px; height: 1350px; padding: 64px 84px 56px;
+    font-family: 'Outfit', sans-serif; color: var(--text);
+    background:
+      radial-gradient(700px 500px at 100% 0%, rgba(108,99,255,.28), transparent 70%),
+      radial-gradient(650px 520px at 0% 100%, rgba(240,138,108,.16), transparent 70%),
+      var(--bg);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .logo { height: 54px; align-self: flex-start; }
+  .eyebrow { margin-top: 30px; font-family: 'JetBrains Mono', monospace; font-size: 26px; color: var(--secondary); }
+  h1 { margin-top: 10px; font-size: 76px; line-height: 1.03; font-weight: 800; letter-spacing: -2px; }
+  .grad { background: linear-gradient(135deg, var(--rosa), var(--salmon) 55%, var(--mostaza)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin-top: 14px; font-size: 30px; line-height: 1.38; color: var(--muted); max-width: 900px; }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .status { margin-top: 22px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace; font-size: 21px; background: var(--surface); border: 1px solid var(--border); }
+  .pill.live { color: #7dffb0; border-color: rgba(125,255,176,.35); background: rgba(125,255,176,.08); }
+  .pill.live::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 10px #3ddc84; }
+  .grid { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 18px 28px; border-left: 6px solid var(--c); }
+  .card .ico { font-size: 34px; }
+  .card h3 { margin-top: 8px; font-size: 32px; font-weight: 700; letter-spacing: -.5px; }
+  .card p { margin-top: 6px; font-size: 23px; line-height: 1.35; color: var(--muted); }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 25px; color: var(--muted); }
+  .foot b { color: var(--text); font-weight: 700; }
+  .foot .contact { display: flex; flex-direction: column; gap: 4px; }
+  .foot .mail { font-size: 21px; }
+  .foot .visit { padding: 14px 28px; border-radius: 999px; background: var(--gradient);
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 25px; color: #fff; }
+</style>
+</head>
+<body>
+<div class="post">
+  <img class="logo" src="../img/logo/logo-fondo-oscuro.svg" alt="BenedettoWebs">
+  <p class="eyebrow">&gt; novedades: pajarita.cl_</p>
+  <h1>Es de Tela ahora es<br><span class="grad">Pajarita</span> 🐦</h1>
+  <p class="lead">Nueva web y <strong>tienda en línea</strong> de Macarena Contreras: fundas, estuches y neceseres hechos a mano en Chile.</p>
+  <div class="status"><span class="pill live">En línea</span><span class="pill">Rediseño · Tienda · Panel · SEO</span></div>
+
+  <div class="grid">
+    <div class="card" style="--c:var(--rosa)"><div class="ico">🛍️</div><h3>Compra con carrito</h3><p>Pago con tarjeta de débito o crédito y confirmación automática.</p></div>
+    <div class="card" style="--c:var(--celeste)"><div class="ico">🚚</div><h3>Envíos a elegir</h3><p>Retiro en taller, Blue Express o Packet en la RM.</p></div>
+    <div class="card" style="--c:var(--mostaza)"><div class="ico">🎨</div><h3>Diseño nuevo</h3><p>Acuarelas de Maca, tipografía manuscrita y 9 colecciones.</p></div>
+    <div class="card" style="--c:var(--salmon)"><div class="ico">📸</div><h3>Varias fotos por pieza</h3><p>Galerías con miniaturas y piezas upcycling únicas.</p></div>
+    <div class="card" style="--c:var(--secondary)"><div class="ico">✏️</div><h3>Panel propio</h3><p>Maca sube productos, fotos, telas y pedidos sin depender de nadie.</p></div>
+    <div class="card" style="--c:var(--primary)"><div class="ico">🔎</div><h3>Listo para Google</h3><p>Una página por trabajo, datos estructurados y sitemap.</p></div>
+  </div>
+
+  <div class="foot">
+    <span class="contact"><b>benedettowebs.cl</b><span class="mail">santiago@benedettowebs.cl</span></span>
+    <span class="visit">Visita pajarita.cl ›</span>
+  </div>
+</div>
+</body>
+</html>
