@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel: lanzamiento de FormulariosPRO</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!--
+  Reel de 25 s (1080×1920, 30 fps). La animación depende solo del tiempo:
+  render(t) dibuja el cuadro del segundo t. Abierto en el navegador se reproduce solo;
+  con ?t=8.5 queda fijo en ese segundo. El video se graba cuadro a cuadro con Playwright
+  y el audio (música + efectos) se sintetiza aparte, sincronizado a 120 BPM.
+-->
+<style>
+  :root{
+    --navy:#0f2140; --navy2:#16305c; --azul:#2f64c4; --azul2:#4a76b8; --celeste:#8fb2ec;
+    --texto:#eef3fb; --suave:#9fb1cf;
+    --marca:#c2562b; --marca2:#f3d9a4; --marca3:#3b2a20;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#081428}
+  body{display:grid;place-items:center;min-height:100vh;overflow:hidden}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Inter',system-ui,sans-serif;color:var(--texto);
+    background:radial-gradient(900px 700px at 85% 8%,rgba(47,100,196,.35),transparent 70%),radial-gradient(800px 700px at 10% 95%,rgba(143,178,236,.16),transparent 70%),linear-gradient(180deg,#0f2140,#0a1830);transform-origin:0 0}
+  .abs{position:absolute}
+  .grid{position:absolute;inset:-80px;background-image:radial-gradient(rgba(143,178,236,.16) 2px,transparent 2.5px);background-size:48px 48px}
+  .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5}
+  .scene{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+  .ey{font-size:34px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--celeste)}
+  .h{font-size:92px;line-height:1.02;font-weight:800;letter-spacing:-.035em}
+  .h em{font-style:normal;color:var(--celeste)}
+  .card{background:#fff;border-radius:32px;box-shadow:0 50px 120px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);color:#1b2434}
+  .num{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--azul);color:#fff;font-size:34px;font-weight:800;margin-right:20px;vertical-align:middle}
+
+  /* Escena 1: el formulario de siempre */
+  #s1 .titulo{left:84px;right:84px;top:250px}
+  #s1 .h{font-size:100px}
+  .gris{left:150px;width:780px;top:720px;height:720px;background:#f1f1f1;border-radius:14px;padding:56px 56px;color:#777;font-family:Arial,sans-serif;box-shadow:0 40px 100px rgba(0,0,0,.45)}
+  .gris b{display:block;font-size:40px;color:#555;font-weight:400;margin-bottom:46px}
+  .gris .l{height:22px;background:#d6d6d6;border-radius:4px;margin-bottom:18px}
+  .gris .in{height:64px;border:2px solid #ccc;background:#fff;border-radius:4px;margin-bottom:44px}
+  .gris .bt{width:200px;height:70px;background:#bdbdbd;border-radius:4px;color:#fff;font-size:30px;display:grid;place-items:center}
+  .sello{left:0;display:flex;align-items:center;gap:22px;padding:22px 34px 22px 24px;border-radius:999px;background:#fff;color:#b42318;font-size:44px;font-weight:800;box-shadow:0 24px 60px rgba(0,0,0,.4);white-space:nowrap}
+  .sello i{width:56px;height:56px;border-radius:50%;background:#b42318;display:grid;place-items:center}
+
+  /* Escena 2 y 6: logo */
+  .icono{width:300px;height:300px}
+  .wm{width:860px}
+  .pill{display:inline-flex;align-items:center;gap:16px;padding:20px 36px;border-radius:999px;border:2px solid rgba(143,178,236,.45);background:rgba(143,178,236,.1);font-size:36px;font-weight:600;color:var(--texto);white-space:nowrap}
+  .pill b{color:#fff;background:var(--azul);padding:6px 18px;border-radius:999px;font-size:28px;letter-spacing:.08em}
+
+  /* Escena 3: marca */
+  .head{left:84px;right:84px;top:240px}
+  .head .h{margin-top:22px}
+  .form{left:120px;width:840px;top:620px;height:640px;overflow:hidden}
+  .form .barra{height:190px;padding:0 48px;display:flex;align-items:center;gap:28px;color:#fff}
+  .form .ph{width:120px;height:120px;border-radius:24px;border:4px dashed rgba(255,255,255,.6);display:grid;place-items:center;font-size:24px;font-weight:600;text-align:center;line-height:1.1}
+  .form .barra strong{font-size:44px;font-weight:700;letter-spacing:-.01em}
+  .form .barra small{display:block;font-size:26px;font-weight:500;opacity:.8;margin-top:6px}
+  .form .cuerpo{padding:44px 48px}
+  .form label{display:block;font-size:30px;font-weight:700;margin-bottom:16px}
+  .form .campo{height:76px;border:3px solid #d3d9e3;border-radius:16px;margin-bottom:36px}
+  .form .ops{display:flex;gap:16px;margin-bottom:40px}
+  .form .ops span{flex:1;height:70px;border-radius:16px;border:3px solid #d3d9e3;display:grid;place-items:center;font-size:28px;font-weight:600}
+  .form .env{height:84px;border-radius:18px;display:grid;place-items:center;color:#fff;font-size:34px;font-weight:700}
+  .logoTile{width:150px;height:150px;border-radius:30px;background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.45);display:grid;place-items:center}
+  .sw{display:flex;align-items:center;gap:22px;left:120px;top:1320px;font-size:32px;font-weight:600;color:var(--suave)}
+  .sw i{width:76px;height:76px;border-radius:50%;border:5px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .brillo{position:absolute;top:0;bottom:0;width:260px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent)}
+  .ejemplo{font-size:24px;color:var(--suave);font-weight:500}
+
+  /* Escena 4: crear */
+  .q{left:120px;width:840px;padding:34px 40px;border-left:12px solid var(--marca)}
+  .q .tipo{display:inline-flex;align-items:center;gap:12px;font-size:24px;font-weight:700;color:var(--marca);background:#fbeee7;padding:8px 18px;border-radius:999px;margin-bottom:18px}
+  .q p{font-size:38px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+  .q .esc{display:flex;gap:10px;margin-top:22px}
+  .q .esc span{flex:1;height:58px;border-radius:12px;border:3px solid #e0d4cc;display:grid;place-items:center;font-size:24px;font-weight:700;color:#7a6a60}
+  .q .rd{display:flex;gap:26px;margin-top:20px;font-size:28px;color:#555}
+  .q .rd span::before{content:'';display:inline-block;width:26px;height:26px;border-radius:50%;border:4px solid #c9b8ad;margin-right:12px;vertical-align:-5px}
+  .q .rd span.on::before{border-color:var(--marca);background:radial-gradient(var(--marca) 45%,#fff 50%)}
+  .link{left:90px;width:900px;top:1400px;padding:20px 20px 20px 40px;border-radius:999px;display:flex;align-items:center;gap:20px;background:#fff;color:#1b2434;font-size:36px;font-weight:600;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .link span{flex:1;white-space:nowrap;overflow:hidden}
+  .link span u{text-decoration:none;color:#5a6577}
+  .link button{border:0;border-radius:999px;padding:22px 34px;font:inherit;font-weight:700;font-size:32px;color:#fff;background:var(--azul);white-space:nowrap}
+  .cursor{width:70px;height:70px}
+
+  /* Escena 5: resultados */
+  .toast{left:90px;width:900px;top:530px;padding:28px 34px;border-radius:30px;display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.97);color:#1b2434;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .toast .ic{width:84px;height:84px;border-radius:20px;flex:none}
+  .toast b{display:block;font-size:34px}
+  .toast small{display:block;font-size:27px;color:#5a6577;margin-top:4px}
+  .toast em{margin-left:auto;align-self:flex-start;font-style:normal;font-size:24px;color:#8792a5}
+  .panel{left:90px;width:900px;top:720px;padding:40px 44px}
+  .kp{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+  .kp div{background:#f3f5f9;border-radius:22px;padding:24px 26px}
+  .kp small{display:block;font-size:24px;color:#5a6577;font-weight:600}
+  .kp b{display:block;font-size:58px;font-weight:800;letter-spacing:-.03em;margin-top:6px;color:var(--navy);white-space:nowrap}
+  .gr{display:flex;align-items:flex-end;gap:14px;height:210px;margin:34px 0 26px;padding-bottom:4px;border-bottom:3px solid #e3e8f0}
+  .gr i{flex:1;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--azul2),var(--azul))}
+  .br div{display:grid;grid-template-columns:170px 1fr 90px;align-items:center;gap:20px;font-size:28px;font-weight:600;margin-top:18px}
+  .br .t{height:22px;border-radius:99px;background:#e9edf4;overflow:hidden}
+  .br .t u{display:block;height:100%;border-radius:99px;background:var(--azul)}
+  .br b{text-align:right;color:var(--navy)}
+  .chips{left:60px;right:60px;top:1420px;display:flex;gap:12px;justify-content:center}
+  .chip{display:inline-flex;align-items:center;gap:14px;padding:16px 22px;border-radius:999px;background:rgba(143,178,236,.14);border:2px solid rgba(143,178,236,.4);font-size:27px;font-weight:600;white-space:nowrap}
+  .chip svg{width:32px;height:32px}
+
+  /* Escena 6: cierre */
+  .url{display:inline-block;padding:30px 60px;border-radius:999px;background:#fff;color:var(--navy);font-size:64px;font-weight:800;letter-spacing:-.02em;box-shadow:0 30px 90px rgba(47,100,196,.55)}
+  .bw{display:flex;flex-direction:column;align-items:center;gap:22px;font-size:30px;color:var(--suave);font-weight:500}
+  .bw img{height:76px}
+  .centro{left:0;right:0;text-align:center}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid" id="grid"></div>
+  <div class="blob" id="b1" style="width:600px;height:600px;background:#2f64c4"></div>
+  <div class="blob" id="b2" style="width:520px;height:520px;background:#8fb2ec;opacity:.25"></div>
+
+  <!-- 1 · Gancho -->
+  <section class="scene" id="s1">
+    <div class="abs titulo"><p class="h" id="s1t">¿Tus formularios <em>todavía</em> se ven así?</p></div>
+    <div class="abs gris" id="gris">
+      <b>Formulario sin título</b>
+      <div class="l" style="width:46%"></div><div class="in"></div>
+      <div class="l" style="width:62%"></div><div class="in"></div>
+      <div class="l" style="width:38%"></div><div class="in"></div>
+      <div class="bt">Enviar</div>
+    </div>
+    <div class="abs sello" id="x1"><i><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></i>Sin tu logo</div>
+    <div class="abs sello" id="x2"><i><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></i>Sin tus colores</div>
+    <div class="abs sello" id="x3"><i><svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></i>Sin resultados claros</div>
+  </section>
+
+  <!-- 2 · Presentación -->
+  <section class="scene" id="s2">
+    <div class="abs centro" id="s2pre" style="top:470px"><span class="ey">Presentamos</span></div>
+    <svg class="abs icono" id="ico" viewBox="0 0 64 64" style="left:390px;top:600px">
+      <defs><linearGradient id="gi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3d72"/><stop offset="1" stop-color="#0f2140"/></linearGradient></defs>
+      <rect id="icoBg" width="64" height="64" rx="14" fill="url(#gi)" stroke="rgba(143,178,236,.55)" stroke-width="1"/>
+      <rect id="r1" x="17" y="14" width="9" height="36" rx="3" fill="#fff"/>
+      <rect id="r2" x="17" y="14" width="30" height="9" rx="3" fill="#fff"/>
+      <rect id="r3" x="17" y="29" width="21" height="9" rx="3" fill="#fff"/>
+      <path id="chk" d="M33 46.5l6 6 12-13" fill="none" stroke="#8fb2ec" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30"/>
+    </svg>
+    <div class="abs" id="wmBox" style="left:110px;top:1010px;width:860px;height:130px;overflow:hidden">
+      <svg class="wm" id="wm" viewBox="82 14 280 36"><path d="M86.373046875 45.0V18.80859375H103.599609375V23.255859375H91.734375V30.568359375H102.439453125V34.9453125H91.734375V45.0ZM115.44796875 45.38671875Q112.49484375 45.38671875 110.332734375 44.1123046875Q108.170625 42.837890625 107.0016796875 40.5615234375Q105.832734375 38.28515625 105.832734375 35.26171875Q105.832734375 32.203125 107.0016796875 29.9267578125Q108.170625 27.650390625 110.332734375 26.3759765625Q112.49484375 25.1015625 115.44796875 25.1015625Q118.418671875 25.1015625 120.5719921875 26.3759765625Q122.7253125 27.650390625 123.8942578125 29.9267578125Q125.063203125 32.203125 125.063203125 35.26171875Q125.063203125 38.28515625 123.8942578125 40.5615234375Q122.7253125 42.837890625 120.5719921875 44.1123046875Q118.418671875 45.38671875 115.44796875 45.38671875ZM115.44796875 41.23828125Q116.85421875 41.23828125 117.8034375 40.4560546875Q118.75265625 39.673828125 119.227265625 38.3115234375Q119.701875 36.94921875 119.701875 35.244140625Q119.701875 33.50390625 119.227265625 32.150390625Q118.75265625 30.796875 117.8034375 30.0234375Q116.85421875 29.25 115.44796875 29.25Q114.04171875 29.25 113.1012890625 30.0234375Q112.160859375 30.796875 111.68625 32.150390625Q111.211640625 33.50390625 111.211640625 35.244140625Q111.211640625 36.94921875 111.68625 38.3115234375Q112.160859375 39.673828125 113.1012890625 40.4560546875Q114.04171875 41.23828125 115.44796875 41.23828125ZM128.01703125 45.0V25.34765625H133.1146875V28.775390625H133.325625Q133.870546875 26.947265625 135.1449609375 26.015625Q136.419375 25.083984375 138.07171875 25.083984375Q138.476015625 25.083984375 138.950625 25.1279296875Q139.425234375 25.171875 139.776796875 25.259765625V29.970703125Q139.425234375 29.84765625 138.757265625 29.77734375Q138.089296875 29.70703125 137.491640625 29.70703125Q136.296328125 29.70703125 135.32953125 30.2255859375Q134.362734375 30.744140625 133.8266015625 31.6669921875Q133.29046875 32.58984375 133.29046875 33.8203125V45.0ZM141.9571875 45.0V25.34765625H146.84390625L147.05484375 29.162109375Q147.459140625 28.072265625 148.074375 27.28125Q148.95328125 26.138671875 150.14859375 25.59375Q151.34390625 25.048828125 152.662265625 25.048828125Q154.78921875 25.048828125 156.09 26.384765625Q157.127109375 27.45703125 157.724765625 29.443359375Q158.146640625 28.283203125 158.8321875 27.439453125Q159.8165625 26.2265625 161.1788671875 25.6376953125Q162.541171875 25.048828125 164.0353125 25.048828125Q165.845859375 25.048828125 167.2608984375 25.83984375Q168.6759375 26.630859375 169.4933203125 28.1162109375Q170.310703125 29.6015625 170.310703125 31.74609375V45.0H165.037265625V32.748046875Q165.037265625 31.078125 164.1319921875 30.26953125Q163.22671875 29.4609375 161.908359375 29.4609375Q160.923984375 29.4609375 160.1944921875 29.8916015625Q159.465 30.322265625 159.0694921875 31.095703125Q158.673984375 31.869140625 158.673984375 32.90625V45.0H153.576328125V32.607421875Q153.576328125 31.166015625 152.7237890625 30.3134765625Q151.87125 29.4609375 150.517734375 29.4609375Q149.58609375 29.4609375 148.8390234375 29.8828125Q148.091953125 30.3046875 147.6612890625 31.1220703125Q147.230625 31.939453125 147.230625 33.1171875V45.0ZM180.85828125 45.24609375Q178.81921875 45.24609375 177.289921875 44.3583984375Q175.760625 43.470703125 174.9256640625 41.8095703125Q174.090703125 40.1484375 174.090703125 37.845703125V25.34765625H179.364140625V36.931640625Q179.364140625 38.759765625 180.313359375 39.796875Q181.262578125 40.833984375 182.914921875 40.833984375Q184.039921875 40.833984375 184.90125 40.3505859375Q185.762578125 39.8671875 186.2459765625 38.9443359375Q186.729375 38.021484375 186.729375 36.720703125V25.34765625H192.020390625V45.0H187.028203125L186.97546875 40.904296875Q186.219609375 42.802734375 184.90125 43.91015625Q183.301640625 45.24609375 180.85828125 45.24609375ZM201.05625 18.80859375V45.0H195.7828125V18.80859375ZM210.303046875 45.38671875Q208.439765625 45.38671875 206.9544140625 44.7275390625Q205.4690625 44.068359375 204.6165234375 42.7587890625Q203.763984375 41.44921875 203.763984375 39.498046875Q203.763984375 37.86328125 204.3704296875 36.755859375Q204.976875 35.6484375 206.0227734375 34.98046875Q207.068671875 34.3125 208.3958203125 33.9609375Q209.72296875 33.609375 211.181953125 33.46875Q212.88703125 33.29296875 213.9329296875 33.1435546875Q214.978828125 32.994140625 215.4622265625 32.6689453125Q215.945625 32.34375 215.945625 31.7109375V31.623046875Q215.945625 30.779296875 215.5940625 30.19921875Q215.2425 29.619140625 214.5481640625 29.3115234375Q213.853828125 29.00390625 212.869453125 29.00390625Q211.849921875 29.00390625 211.0940625 29.3115234375Q210.338203125 29.619140625 209.86359375 30.12890625Q209.388984375 30.638671875 209.16046875 31.271484375L204.326484375 30.48046875Q204.83625 28.7578125 206.013984375 27.5625Q207.19171875 26.3671875 208.9407421875 25.734375Q210.689765625 25.1015625 212.88703125 25.1015625Q214.4690625 25.1015625 215.963203125 25.4794921875Q217.45734375 25.857421875 218.6438671875 26.6484375Q219.830390625 27.439453125 220.5247265625 28.7138671875Q221.2190625 29.98828125 221.2190625 31.763671875V45.0H216.226875V42.275390625H216.05109375Q215.576484375 43.189453125 214.78546875 43.8837890625Q213.994453125 44.578125 212.8782421875 44.982421875Q211.76203125 45.38671875 210.303046875 45.38671875ZM211.7971875 41.677734375Q213.045234375 41.677734375 213.9856640625 41.185546875Q214.92609375 40.693359375 215.4534375 39.849609375Q215.98078125 39.005859375 215.98078125 37.96875V35.841796875Q215.752265625 36.017578125 215.27765625 36.158203125Q214.803046875 36.298828125 214.22296875 36.404296875Q213.642890625 36.509765625 213.080390625 36.59765625Q212.517890625 36.685546875 212.0784375 36.73828125Q211.111640625 36.87890625 210.373359375 37.1953125Q209.635078125 37.51171875 209.23078125 38.0302734375Q208.826484375 38.548828125 208.826484375 39.357421875Q208.826484375 40.11328125 209.213203125 40.6318359375Q209.599921875 41.150390625 210.267890625 41.4140625Q210.935859375 41.677734375 211.7971875 41.677734375ZM224.9990625 45.0V25.34765625H230.09671875V28.775390625H230.30765625Q230.852578125 26.947265625 232.1269921875 26.015625Q233.40140625 25.083984375 235.05375 25.083984375Q235.458046875 25.083984375 235.93265625 25.1279296875Q236.407265625 25.171875 236.758828125 25.259765625V29.970703125Q236.407265625 29.84765625 235.739296875 29.77734375Q235.071328125 29.70703125 234.473671875 29.70703125Q233.278359375 29.70703125 232.3115625 30.2255859375Q231.344765625 30.744140625 230.8086328125 31.6669921875Q230.2725 32.58984375 230.2725 33.8203125V45.0ZM238.93921875 45.0V25.34765625H244.21265625V45.0ZM241.5759375 22.78125Q240.380625 22.78125 239.536875 21.990234375Q238.693125 21.19921875 238.693125 20.07421875Q238.693125 18.94921875 239.536875 18.158203125Q240.380625 17.3671875 241.5759375 17.3671875Q242.77125 17.3671875 243.6237890625 18.1494140625Q244.476328125 18.931640625 244.476328125 20.07421875Q244.476328125 21.19921875 243.6237890625 21.990234375Q242.77125 22.78125 241.5759375 22.78125ZM256.764140625 45.38671875Q253.811015625 45.38671875 251.64890625 44.1123046875Q249.486796875 42.837890625 248.3178515625 40.5615234375Q247.14890625 38.28515625 247.14890625 35.26171875Q247.14890625 32.203125 248.3178515625 29.9267578125Q249.486796875 27.650390625 251.64890625 26.3759765625Q253.811015625 25.1015625 256.764140625 25.1015625Q259.73484375 25.1015625 261.8881640625 26.3759765625Q264.041484375 27.650390625 265.2104296875 29.9267578125Q266.379375 32.203125 266.379375 35.26171875Q266.379375 38.28515625 265.2104296875 40.5615234375Q264.041484375 42.837890625 261.8881640625 44.1123046875Q259.73484375 45.38671875 256.764140625 45.38671875ZM256.764140625 41.23828125Q258.170390625 41.23828125 259.119609375 40.4560546875Q260.068828125 39.673828125 260.5434375 38.3115234375Q261.018046875 36.94921875 261.018046875 35.244140625Q261.018046875 33.50390625 260.5434375 32.150390625Q260.068828125 30.796875 259.119609375 30.0234375Q258.170390625 29.25 256.764140625 29.25Q255.357890625 29.25 254.4174609375 30.0234375Q253.47703125 30.796875 253.002421875 32.150390625Q252.5278125 33.50390625 252.5278125 35.244140625Q252.5278125 36.94921875 253.002421875 38.3115234375Q253.47703125 39.673828125 254.4174609375 40.4560546875Q255.357890625 41.23828125 256.764140625 41.23828125ZM277.137890625 45.38671875Q274.76484375 45.38671875 272.93671875 44.7099609375Q271.10859375 44.033203125 269.9484375 42.7412109375Q268.78828125 41.44921875 268.454296875 39.62109375L273.35859375 38.77734375Q273.7453125 40.1484375 274.712109375 40.833984375Q275.67890625 41.51953125 277.29609375 41.51953125Q278.8078125 41.51953125 279.6779296875 40.9482421875Q280.548046875 40.376953125 280.548046875 39.498046875Q280.548046875 38.724609375 279.9240234375 38.232421875Q279.3 37.740234375 278.016796875 37.4765625L274.62421875 36.7734375Q271.7765625 36.193359375 270.3703125 34.7958984375Q268.9640625 33.3984375 268.9640625 31.201171875Q268.9640625 29.302734375 270.001171875 27.9404296875Q271.03828125 26.578125 272.883984375 25.83984375Q274.7296875 25.1015625 277.22578125 25.1015625Q279.54609375 25.1015625 281.251171875 25.7431640625Q282.95625 26.384765625 284.0109375 27.5625Q285.065625 28.740234375 285.4171875 30.33984375L280.74140625 31.166015625Q280.442578125 30.1640625 279.5900390625 29.5224609375Q278.7375 28.880859375 277.29609375 28.880859375Q275.9953125 28.880859375 275.11640625 29.42578125Q274.2375 29.970703125 274.2375 30.884765625Q274.2375 31.623046875 274.8087890625 32.1328125Q275.380078125 32.642578125 276.76875 32.923828125L280.301953125 33.626953125Q283.149609375 34.20703125 284.53828125 35.5166015625Q285.926953125 36.826171875 285.926953125 38.935546875Q285.926953125 40.869140625 284.801953125 42.3193359375Q283.676953125 43.76953125 281.6994140625 44.578125Q279.721875 45.38671875 277.137890625 45.38671875Z" fill="#ffffff"/><path d="M289.89835937500004 45.0V18.80859375H300.11125000000004Q303.09953125000004 18.80859375 305.19132812500004 19.9423828125Q307.28312500000004 21.076171875 308.38175781250004 23.0712890625Q309.48039062500004 25.06640625 309.48039062500004 27.650390625Q309.48039062500004 30.251953125 308.36417968750004 32.2294921875Q307.24796875000004 34.20703125 305.12980468750004 35.3232421875Q303.01164062500004 36.439453125 299.98820312500004 36.439453125H295.25968750000004V45.0ZM295.25968750000004 32.115234375H299.12687500000004Q300.77921875000004 32.115234375 301.84269531250004 31.5439453125Q302.90617187500004 30.97265625 303.42472656250004 29.970703125Q303.94328125000004 28.96875 303.94328125000004 27.650390625Q303.94328125000004 26.33203125 303.42472656250004 25.3388671875Q302.90617187500004 24.345703125 301.83390625000004 23.7919921875Q300.76164062500004 23.23828125 299.10929687500004 23.23828125H295.25968750000004ZM312.50453125 45.0V18.80859375H322.717421875Q325.705703125 18.80859375 327.7975 19.86328125Q329.889296875 20.91796875 330.9879296875 22.833984375Q332.0865625 24.75 332.0865625 27.333984375Q332.0865625 29.91796875 330.9703515625 31.7900390625Q329.854140625 33.662109375 327.744765625 34.646484375Q327.5865625 34.716796875 327.4459375 34.787109375L333.018203125 45.0H327.076796875L322.06703125 35.6484375H317.865859375V45.0ZM317.865859375 31.306640625H321.733046875Q323.385390625 31.306640625 324.440078125 30.8583984375Q325.494765625 30.41015625 326.022109375 29.5224609375Q326.549453125 28.634765625 326.549453125 27.333984375Q326.549453125 25.998046875 326.022109375 25.0927734375Q325.494765625 24.1875 324.4312890625 23.712890625Q323.3678125 23.23828125 321.71546875 23.23828125H317.865859375ZM346.923203125 45.3515625Q343.4603125 45.3515625 340.6917578125 43.76953125Q337.923203125 42.1875 336.3148046875 39.181640625Q334.70640625 36.17578125 334.70640625 31.921875Q334.70640625 27.650390625 336.3148046875 24.6357421875Q337.923203125 21.62109375 340.6917578125 20.0390625Q343.4603125 18.45703125 346.923203125 18.45703125Q350.403671875 18.45703125 353.1634375 20.0390625Q355.923203125 21.62109375 357.5316015625 24.6357421875Q359.14 27.650390625 359.14 31.921875Q359.14 36.17578125 357.5316015625 39.181640625Q355.923203125 42.1875 353.1634375 43.76953125Q350.403671875 45.3515625 346.923203125 45.3515625ZM346.923203125 40.587890625Q348.962265625 40.587890625 350.4827734375 39.5947265625Q352.00328125 38.6015625 352.84703125 36.6591796875Q353.69078125 34.716796875 353.69078125 31.921875Q353.69078125 29.091796875 352.84703125 27.1494140625Q352.00328125 25.20703125 350.4827734375 24.2138671875Q348.962265625 23.220703125 346.923203125 23.220703125Q344.90171875 23.220703125 343.372421875 24.22265625Q341.843125 25.224609375 340.999375 27.1669921875Q340.155625 29.109375 340.155625 31.921875Q340.155625 34.716796875 340.999375 36.650390625Q341.843125 38.583984375 343.372421875 39.5859375Q344.90171875 40.587890625 346.923203125 40.587890625Z" fill="#8fb2ec"/></svg>
+    </div>
+    <div class="abs centro" id="s2sub" style="top:1200px;padding:0 110px"><p style="font-size:50px;line-height:1.25;font-weight:600;color:var(--texto)">Formularios y encuestas con la <span style="color:var(--celeste)">identidad de tu empresa</span></p></div>
+    <div class="abs centro" id="s2pill" style="top:1420px"><span class="pill"><b>NUEVO</b>Una plataforma de BenedettoWebs</span></div>
+  </section>
+
+  <!-- 3 · Tu marca -->
+  <section class="scene" id="s3">
+    <div class="abs head" id="s3h"><p class="ey"><span class="num">1</span>Sube tu logo</p><p class="h">Tu marca en<br><em>cada formulario</em></p></div>
+    <div class="abs card form" id="form">
+      <div class="barra" id="fBarra">
+        <div class="ph" id="fPh">Tu<br>logo</div>
+        <div><strong id="fNom">Encuesta de clientes</strong><small>Tu opinión nos ayuda a mejorar</small></div>
+      </div>
+      <div class="cuerpo">
+        <label>Nombre</label><div class="campo" id="fC1"></div>
+        <label>¿Cómo fue tu visita?</label>
+        <div class="ops"><span id="fO1">Excelente</span><span>Buena</span><span>Regular</span></div>
+        <div class="env" id="fEnv">Enviar respuesta</div>
+      </div>
+      <div class="brillo" id="brillo"></div>
+    </div>
+    <div class="abs logoTile" id="lt">
+      <svg width="110" height="110" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c2562b"/><path d="M22 62a28 28 0 0 1 56 0z" fill="#f3d9a4"/><path d="M14 62h72" stroke="#3b2a20" stroke-width="6" stroke-linecap="round"/><g stroke="#f3d9a4" stroke-width="5" stroke-linecap="round"><path d="M50 22v-8M28 31l-6-6M72 31l6-6"/></g><text x="50" y="84" text-anchor="middle" font-family="Inter" font-weight="800" font-size="13" fill="#fff" letter-spacing="1">AURORA</text></svg>
+    </div>
+    <div class="abs sw" id="sw"><span id="swT">Colores detectados</span><i id="sw1" style="background:#c2562b"></i><i id="sw2" style="background:#f3d9a4"></i><i id="sw3" style="background:#3b2a20"></i></div>
+    <div class="abs ejemplo" id="ej" style="right:120px;top:1345px">Marca de ejemplo</div>
+  </section>
+
+  <!-- 4 · Crea y publica -->
+  <section class="scene" id="s4">
+    <div class="abs head" id="s4h"><p class="ey"><span class="num">2</span>Crea y publica</p><p class="h"><em>10 tipos</em> de<br>pregunta</p></div>
+    <div class="abs card q" id="q1" style="top:610px"><span class="tipo">◉ Opción única</span><p>¿Cómo nos conociste?</p><div class="rd"><span class="on">Instagram</span><span>Google</span><span>Un amigo</span></div></div>
+    <div class="abs card q" id="q2" style="top:860px"><span class="tipo">★ Escala</span><p>¿Qué tan probable es que nos recomiendes?</p><div class="esc" id="esc"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div></div>
+    <div class="abs card q" id="q3" style="top:1180px"><span class="tipo">@ Correo</span><span class="tipo" style="margin-left:10px">▦ Fecha</span><span class="tipo" style="margin-left:10px">¶ Párrafo</span><p>Y muchos más…</p></div>
+    <div class="abs link" id="link"><span>formulariospro.com<u>/f?s=aurora</u></span><button id="btnC">Copiar enlace</button></div>
+    <svg class="abs cursor" id="cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#0f2140" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </section>
+
+  <!-- 5 · Resultados -->
+  <section class="scene" id="s5">
+    <div class="abs head" id="s5h" style="top:230px"><p class="ey"><span class="num">3</span>Analiza</p><p class="h">Resultados en<br><em>tiempo real</em></p></div>
+    <div class="abs card panel" id="panel">
+      <div class="kp"><div><small>Respuestas</small><b id="kN">0</b></div><div><small>Satisfacción</small><b id="kS">0,0</b></div><div><small>NPS</small><b id="kP">0</b></div></div>
+      <div class="gr" id="gr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="br" id="br"><div>Excelente<span class="t"><u></u></span><b>0%</b></div><div>Buena<span class="t"><u></u></span><b>0%</b></div><div>Regular<span class="t"><u></u></span><b>0%</b></div></div>
+    </div>
+    <div class="abs toast" id="toast">
+      <svg class="ic" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f2140"/><rect x="17" y="14" width="9" height="36" rx="3" fill="#fff"/><rect x="17" y="14" width="30" height="9" rx="3" fill="#fff"/><rect x="17" y="29" width="21" height="9" rx="3" fill="#fff"/><path d="M33 46.5l6 6 12-13" fill="none" stroke="#8fb2ec" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b id="toastT">Nueva respuesta</b><small>Encuesta de clientes · aviso por correo</small></div><em>ahora</em>
+    </div>
+    <div class="abs chips" id="chips">
+      <span class="chip" id="c1"><svg viewBox="0 0 24 24" fill="none" stroke="#8fb2ec" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Excel (CSV)</span>
+      <span class="chip" id="c2"><svg viewBox="0 0 24 24" fill="none" stroke="#8fb2ec" stroke-width="2.2" stroke-linecap="round"><path d="M6 9V3h12v6M6 17H4v-6h16v6h-2M7 14h10v7H7z"/></svg>Informe PDF</span>
+      <span class="chip" id="c3"><svg viewBox="0 0 24 24" fill="none" stroke="#8fb2ec" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Filtros por fecha</span>
+    </div>
+  </section>
+
+  <!-- 6 · Cierre -->
+  <section class="scene" id="s6">
+    <svg class="abs" id="ico2" viewBox="0 0 64 64" style="left:430px;top:360px;width:220px;height:220px">
+      <defs><linearGradient id="gi2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3d72"/><stop offset="1" stop-color="#0f2140"/></linearGradient></defs>
+      <rect width="64" height="64" rx="14" fill="url(#gi2)" stroke="rgba(143,178,236,.55)" stroke-width="1"/>
+      <rect x="17" y="14" width="9" height="36" rx="3" fill="#fff"/><rect x="17" y="14" width="30" height="9" rx="3" fill="#fff"/><rect x="17" y="29" width="21" height="9" rx="3" fill="#fff"/>
+      <path d="M33 46.5l6 6 12-13" fill="none" stroke="#8fb2ec" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="abs centro" id="s6a" style="top:640px"><p class="h" style="font-size:132px">Ya está<br><em>disponible</em></p></div>
+    <div class="abs centro" id="s6b" style="top:1000px"><span class="url" id="url">formulariospro.com</span></div>
+    <div class="abs centro" id="s6c" style="top:1190px;padding:0 120px"><p style="font-size:44px;line-height:1.3;font-weight:500;color:var(--suave)">Crea tu cuenta en <b style="color:#fff">menos de un minuto</b></p></div>
+    <div class="abs centro bw" id="s6d" style="top:1390px">Una plataforma de<img src="../img/logo/logo-fondo-oscuro.svg" alt="BenedettoWebs"></div>
+  </section>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eb = (x) => { const c1 = 1.70158, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const mix = (c1, c2, x) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const A = h(c1), B = h(c2); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], x))).join(',')})`; };
+const fmt = (n) => Math.round(n).toLocaleString('es-CL');
+function css(el, o) { el = typeof el === 'string' ? $(el) : el; for (const k in o) el.style[k] = o[k]; }
+// Entra con opacidad y desplazamiento
+function rise(el, t, a, d = .45, dy = 60) { const x = eo(p(t, a, a + d)); css(el, { opacity: x, transform: `translateY(${(1 - x) * dy}px)` }); }
+function popIn(el, t, a, d = .4, extra = '') { const x = p(t, a, a + d); css(el, { opacity: cl(x * 3), transform: `${extra} scale(${eb(x) * .999 + .001})` }); }
+
+// Ventanas de escena: [inicio, fin]
+const S = { s1: [0, 3], s2: [3, 6.5], s3: [6.5, 11.5], s4: [11.5, 15.5], s5: [15.5, 20.5], s6: [20.5, 25.5] };
+const T = 25;
+
+function scene(id, t) {
+  const [a, b] = S[id], el = $(id);
+  const fi = id === 's1' ? 1 : eo(p(t, a, a + .35)), fo = 1 - eio(p(t, b - .3, b));
+  const v = Math.min(fi, fo);
+  el.style.opacity = v; el.style.display = v <= 0 ? 'none' : 'block';
+  el.style.transform = `translateY(${(1 - fi) * 80 - (1 - fo) * 80}px) scale(${1 + (1 - fo) * .05})`;
+  return v > 0;
+}
+
+function render(t) {
+  // Fondo vivo
+  css('grid', { transform: `translate(${(t * 14) % 48}px, ${(-t * 22) % 48}px)` });
+  css('b1', { transform: `translate(${560 + Math.sin(t * .5) * 160}px, ${120 + Math.cos(t * .4) * 120}px)` });
+  css('b2', { transform: `translate(${-80 + Math.cos(t * .35) * 120}px, ${1300 + Math.sin(t * .45) * 160}px)` });
+
+  // 1 · Gancho
+  if (scene('s1', t)) {
+    const w = $('s1t'); const x = eo(p(t, .05, .6));
+    css(w, { opacity: x, transform: `translateY(${(1 - x) * 50}px)` });
+    const g = eo(p(t, .3, .9)), sh = t > 1.4 && t < 2.8 ? Math.sin(t * 60) * 4 * (1 - p(t, 1.4, 2.8)) : 0;
+    css('gris', { opacity: g, transform: `translate(${sh}px, ${(1 - g) * 120}px) rotate(${-2 + g * 1}deg)`, filter: `grayscale(1) blur(${p(t, 1.5, 2.6) * 1.5}px)` });
+    [['x1', 1.5, 90, 820], ['x2', 2.0, 300, 1060], ['x3', 2.5, 140, 1300]].forEach(([id, a, l, y]) => {
+      const el = $(id); el.style.left = l + 'px'; el.style.top = y + 'px';
+      popIn(el, t, a, .35, `rotate(${id === 'x2' ? 3 : -3}deg)`);
+    });
+  }
+
+  // 2 · Presentación
+  if (scene('s2', t)) {
+    rise('s2pre', t, 3.05, .4, 30);
+    const ic = p(t, 3.0, 3.5);
+    css('ico', { opacity: cl(ic * 3), transform: `scale(${eb(ic) * .999 + .001}) rotate(${(1 - eo(ic)) * -25}deg)`, filter: `drop-shadow(0 0 ${30 + 40 * Math.max(0, 1 - p(t, 4, 4.8))}px rgba(143,178,236,${.25 + .45 * Math.max(0, 1 - p(t, 4, 4.8)) * (t >= 4 ? 1 : 0)}))` });
+    [['r1', 3.25, 'scaleY'], ['r2', 3.375, 'scaleX'], ['r3', 3.5, 'scaleX']].forEach(([id, a, f]) => {
+      const x = eb(p(t, a, a + .3)); const el = $(id); el.style.transformBox = 'fill-box'; el.style.transformOrigin = '0 0'; el.style.transform = `${f}(${Math.max(.001, x)})`;
+    });
+    $('chk').setAttribute('stroke-dashoffset', 30 * (1 - eio(p(t, 3.55, 3.95))));
+    const wm = eo(p(t, 4.0, 4.6));
+    css('wmBox', { clipPath: `inset(0 ${(1 - wm) * 100}% 0 0)` });
+    css('wm', { transform: `translateY(${(1 - wm) * 30}px)` });
+    rise('s2sub', t, 4.75, .5, 40);
+    popIn('s2pill', t, 5.25, .45);
+  }
+
+  // 3 · Tu marca
+  if (scene('s3', t)) {
+    rise('s3h', t, 6.6, .5, 50);
+    rise('form', t, 6.75, .5, 120);
+    // El logo cae dentro del formulario
+    const f = eio(p(t, 7.0, 7.5)), land = t >= 7.5;
+    const x0 = 820, y0 = 420, x1 = 168, y1 = 640;
+    const bounce = land ? Math.sin(p(t, 7.5, 7.9) * Math.PI) * .12 * (1 - p(t, 7.5, 7.9)) : 0;
+    css('lt', { opacity: cl(p(t, 6.9, 7.05)) * (land ? 1 : 1), left: lerp(x0, x1, f) + 'px', top: (lerp(y0, y1, f) - Math.sin(f * Math.PI) * 220) + 'px', transform: `rotate(${(1 - f) * 18}deg) scale(${lerp(1.25, .8, f) + bounce})` });
+    css('fPh', { opacity: 1 - p(t, 7.35, 7.5) });
+    // Colores detectados
+    rise('swT', t, 7.8, .3, 20);
+    ['sw1', 'sw2', 'sw3'].forEach((id, i) => popIn(id, t, 8.0 + i * .25, .35));
+    css('ej', { opacity: p(t, 8.4, 8.8) * .9 });
+    // Se pinta con la marca
+    const c = eio(p(t, 9.0, 9.6));
+    css('fBarra', { background: mix('#9aa3b2', '#c2562b', c) });
+    css('fEnv', { background: mix('#b8bec9', '#3b2a20', c) });
+    css('fO1', { borderColor: mix('#d3d9e3', '#c2562b', c), background: mix('#ffffff', '#fbeee7', c), color: mix('#1b2434', '#c2562b', c) });
+    css('fC1', { borderColor: mix('#d3d9e3', '#e7cfc2', c) });
+    $('fNom').textContent = c > .5 ? 'Panadería Aurora' : 'Encuesta de clientes';
+    css('brillo', { left: lerp(-300, 1100, p(t, 9.0, 9.75)) + 'px', opacity: p(t, 9, 9.1) * (1 - p(t, 9.65, 9.75)) });
+    css('form', { boxShadow: `0 50px 120px rgba(0,0,0,.45), 0 0 0 ${c * 6}px rgba(194,86,43,${.5 * c * (1 - p(t, 9.8, 10.8)) + .0})` });
+  }
+
+  // 4 · Crea y publica
+  if (scene('s4', t)) {
+    rise('s4h', t, 11.6, .5, 50);
+    ['q1', 'q2', 'q3'].forEach((id, i) => { const a = 12.0 + i * .5, x = p(t, a, a + .45); css(id, { opacity: cl(x * 2.5), transform: `translateX(${(1 - eb(x)) * (i % 2 ? -1 : 1) * 700}px) rotate(${(1 - eo(x)) * (i % 2 ? -4 : 4)}deg)` }); });
+    // Se marca el 9 y el 10 en la escala
+    const e = $('esc').children; for (let i = 0; i < 11; i++) { const on = i === 10 && t > 13.25; e[i].style.background = on ? '#c2562b' : ''; e[i].style.color = on ? '#fff' : ''; e[i].style.borderColor = on ? '#c2562b' : ''; e[i].style.transform = on ? `scale(${1 + .2 * (1 - p(t, 13.25, 13.5))})` : ''; }
+    rise('link', t, 14.0, .4, 80);
+    // Cursor que hace clic en "Copiar"
+    const m = eio(p(t, 14.05, 14.45)), clic = t > 14.5 ? 1 - p(t, 14.5, 14.7) : 0;
+    css('cur', { opacity: p(t, 14.0, 14.15) * (1 - p(t, 15.0, 15.2)), left: lerp(980, 830, m) + 'px', top: lerp(1660, 1470, m) + 'px', transform: `scale(${1 - clic * .2})` });
+    const ok = t >= 14.5; $('btnC').textContent = ok ? '¡Copiado!' : 'Copiar enlace';
+    css('btnC', { background: ok ? '#067647' : '#2f64c4', transform: `scale(${1 - .08 * Math.sin(p(t, 14.5, 14.7) * Math.PI)})` });
+  }
+
+  // 5 · Resultados
+  if (scene('s5', t)) {
+    rise('s5h', t, 15.6, .5, 50);
+    rise('panel', t, 15.75, .5, 120);
+    // Aviso que baja desde arriba (dos veces)
+    const t1 = eb(p(t, 16.0, 16.4)) * (1 - eio(p(t, 17.6, 17.9))), t2 = eb(p(t, 18.5, 18.9)) * (1 - eio(p(t, 20.0, 20.3)));
+    const tv = Math.max(t1, t2);
+    css('toast', { opacity: cl(tv * 2), transform: `translateY(${(1 - tv) * -260}px) scale(${.9 + tv * .1})` });
+    const k = eo(p(t, 16.0, 17.5));
+    $('kN').textContent = fmt(k * 1284 + (t >= 18.5 ? 1 : 0));
+    css('kN', { color: t >= 18.5 && t < 19.1 ? '#2f64c4' : '', transform: `scale(${1 + .12 * Math.sin(p(t, 18.5, 18.8) * Math.PI)})`, transformOrigin: 'left center' });
+    $('kS').textContent = (k * 4.3).toFixed(1).replace('.', ',');
+    $('kP').textContent = '+' + Math.round(k * 42);
+    const H = [30, 45, 38, 60, 52, 72, 66, 88, 80, 100];
+    [...$('gr').children].forEach((el, i) => { const x = eb(p(t, 16.4 + i * .08, 16.9 + i * .08)); el.style.height = Math.max(0, H[i] * x) + '%'; });
+    [[72], [41], [14]].forEach(([v], i) => { const row = $('br').children[i], x = eo(p(t, 16.8 + i * .15, 17.6 + i * .15)); row.querySelector('u').style.width = v * x + '%'; row.querySelector('b').textContent = Math.round(v * x) + '%'; });
+    ['c1', 'c2', 'c3'].forEach((id, i) => popIn(id, t, 19.0 + i * .25, .35));
+  }
+
+  // 6 · Cierre
+  if (scene('s6', t)) {
+    const ic = p(t, 20.5, 21.0);
+    css('ico2', { opacity: cl(ic * 3), transform: `scale(${eb(ic) * .999 + .001})`, filter: 'drop-shadow(0 0 40px rgba(143,178,236,.45))' });
+    rise('s6a', t, 20.75, .5, 60);
+    popIn('s6b', t, 21.5, .45);
+    css('url', { transform: `scale(${1 + .03 * Math.sin(Math.max(0, t - 22) * Math.PI * 2) * (t > 22 ? 1 : 0)})` });
+    rise('s6c', t, 22.0, .5, 40);
+    rise('s6d', t, 22.5, .5, 40);
+    // Fundido final a negro suave
+    css('stage', { filter: `brightness(${1 - eio(p(t, 24.4, 25)) * .0})` });
+  }
+}
+
+// Escala para verlo completo en la pantalla del navegador
+function ajustar() { if (window.__captura) return; const s = Math.min(innerWidth / 1080, innerHeight / 1920); css('stage', { transform: `scale(${s})`, position: 'absolute', left: (innerWidth - 1080 * s) / 2 + 'px', top: (innerHeight - 1920 * s) / 2 + 'px' }); }
+const q = new URLSearchParams(location.search);
+if (q.has('captura')) { window.__captura = true; document.body.style.display = 'block'; }
+else { addEventListener('resize', ajustar); ajustar(); }
+window.render = render; window.DURACION = T;
+if (q.has('t')) document.fonts.ready.then(() => render(+q.get('t')));
+else if (!q.has('captura')) document.fonts.ready.then(() => { const t0 = performance.now(); (function loop(n) { render(((n - t0) / 1000) % T); requestAnimationFrame(loop); })(t0); });
+</script>
+</body>
+</html>
