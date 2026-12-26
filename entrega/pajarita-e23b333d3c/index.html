@@ -197,7 +197,7 @@ button.send:disabled{opacity:.6;cursor:wait}
   fetch("/api/conformidad",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})
    .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||"error")})})
    .then(function(){f.style.display="none";msg.className="msg ok";msg.textContent=d.respuesta==="conforme"?"¡Gracias! Quedó registrada tu conformidad. Santiago ya recibió tu respuesta.":"¡Gracias! Santiago recibió tus observaciones y te responderá a la brevedad.";btn.disabled=false})
-   .catch(function(){btn.disabled=false;btn.textContent="Enviar respuesta";msg.className="msg err";msg.textContent="No se pudo enviar. Inténtalo de nuevo o responde por WhatsApp al +56 9 3269 8141."});
+   .catch(function(){btn.disabled=false;btn.textContent="Enviar respuesta";msg.className="msg err";msg.textContent="No se pudo enviar. Inténtalo de nuevo o responde por WhatsApp al +56 9 2936 2759."});
  });
 })();
 </script>

@@ -2,7 +2,7 @@
 // Cada plantilla define sus campos (el panel arma el formulario con ellos), el asunto y el cuerpo.
 const { layout, boton, tablaDatos, etiqueta, escapar, conSaltos, COLOR, FUENTE, SITIO } = require("./_correos");
 
-const WHATSAPP = "56932698141";
+const WHATSAPP = "56929362759";
 const INSTAGRAM = "benedettowebs";
 
 // Valor de un campo, o "[Etiqueta]" si está vacío (solo pasa en la vista previa: al enviar se exigen)
@@ -48,7 +48,7 @@ const botonWhatsApp = (texto) => boton(`https://wa.me/${WHATSAPP}`, texto, "#25d
 const firma = (despedida = "Saludos,") =>
   `<p style="margin:26px 0 0;">${despedida}<br><strong>Santiago Benedetto</strong><br><span style="color:${COLOR.suave};">BenedettoWebs · Páginas web en Chile</span></p>`;
 const pie = `<a href="${SITIO}" style="color:${COLOR.suave};">benedettowebs.cl</a> ·
-  <a href="https://wa.me/${WHATSAPP}" style="color:${COLOR.primario};text-decoration:none;">WhatsApp +56 9 3269 8141</a> ·
+  <a href="https://wa.me/${WHATSAPP}" style="color:${COLOR.primario};text-decoration:none;">WhatsApp +56 9 2936 2759</a> ·
   <a href="https://www.instagram.com/${INSTAGRAM}" style="color:${COLOR.primario};text-decoration:none;">@${INSTAGRAM}</a>`;
 
 // Campos que se repiten. "prefill" es la clave que el panel usa para rellenarlo con datos del cliente.

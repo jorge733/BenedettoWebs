@@ -2,7 +2,7 @@
 // Completa estos datos para activar los botones de WhatsApp, correo e Instagram.
 // whatsapp: número con código de país, sin "+" ni espacios (ej: "56912345678").
 const CONTACTO = {
-  whatsapp: "+56932698141",
+  whatsapp: "+56929362759",
   email: "santiago@benedettowebs.cl",
   instagram: "benedettowebs" // usuario sin "@"
 };
