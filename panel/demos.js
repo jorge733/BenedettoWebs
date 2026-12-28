@@ -9,6 +9,23 @@ const SITIO = "https://www.benedettowebs.cl";
 // whatsapp: número sin "+" ni espacios (vacío si no lo tenemos todavía)
 const DEMOS = [
   {
+    id: "automotriz-jabalquinto",
+    negocio: "Servicio Automotriz Jabalquinto",
+    rubro: "Desabolladura, pintura y mecánica",
+    direccion: "Los Herreros 8563, La Reina",
+    caso: "Sin sitio web visible: aparece solo en directorios. Contacto por teléfono fijo, 2 2273 4100",
+    whatsapp: "",
+    creada: "2026-12-28",
+    mensaje: `Hola, ¿cómo están? Soy Santiago Benedetto, de La Reina, y hago páginas web para negocios del sector con BenedettoWebs.
+
+Les escribo porque busqué el taller en internet y no encontré un sitio de ustedes, solo directorios de terceros con la dirección y el teléfono fijo. Quien viene saliendo de un choque necesita saber rápido si lo pueden ayudar y cómo empezar.
+
+Así que les armé una propuesta: el cliente marca en un dibujo del auto qué piezas se dañaron y el mensaje llega ordenado por WhatsApp; ve paso a paso cómo se repara una abolladura; y tiene explicado qué hacer si va por seguro o particular. También están el horario con "abierto ahora", el teléfono y el mapa.
+
+En la demo hay un botón abajo que dice "Comparar". Ahí pueden ver lo que se encuentra hoy del taller y la propuesta lado a lado, en celular y en computador.`,
+    seguimiento: "Hola de nuevo. ¿Alcanzaron a ver la propuesta para Jabalquinto? Si quieren, paso por Los Herreros y se las muestro en 5 minutos. Las páginas parten en $30.000, pago único."
+  },
+  {
     id: "automotriz-lo-arrieta",
     negocio: "Automotriz Lo Arrieta",
     rubro: "Taller mecánico",
