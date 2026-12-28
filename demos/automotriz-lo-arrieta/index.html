@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Automotriz Lo Arrieta · Taller mecánico en Peñalolén (demo)</title>
+  <meta name="description" content="Propuesta de sitio web para Automotriz Lo Arrieta, Peñalolén. Demo hecha por BenedettoWebs.">
+  <link rel="canonical" href="https://www.benedettowebs.cl/demos/automotriz-lo-arrieta/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BenedettoWebs">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:url" content="https://www.benedettowebs.cl/demos/automotriz-lo-arrieta/">
+  <meta property="og:title" content="Automotriz Lo Arrieta: así se vería su nueva página web">
+  <meta property="og:description" content="Propuesta de BenedettoWebs: tablero interactivo, el auto por dentro, horas por WhatsApp y ubicación.">
+  <meta property="og:image" content="https://www.benedettowebs.cl/demos/automotriz-lo-arrieta/og.png">
+  <meta property="og:image:secure_url" content="https://www.benedettowebs.cl/demos/automotriz-lo-arrieta/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Demo de página web para Automotriz Lo Arrieta, con un auto blanco sobre un elevador azul.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automotriz Lo Arrieta: así se vería su nueva página web">
+  <meta name="twitter:description" content="Propuesta de BenedettoWebs para Automotriz Lo Arrieta, Peñalolén.">
+  <meta name="twitter:image" content="https://www.benedettowebs.cl/demos/automotriz-lo-arrieta/og.png">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d1141c' stroke-width='11' stroke-dasharray='9.5 7'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23d1141c'/%3E%3Cpath d='M22 38l4-8h11l6 8z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="fuentes/saira-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Public Sans"; src: url(fuentes/public-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Saira"; src: url(fuentes/saira-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root {
+      --muro: #eef1f3; --muro-2: #ffffff; --linea: #cdd5db;
+      --tinta: #171c21; --suave: #4d5963;
+      --azul: #c8131b; --azul-osc: #9d0c13; /* color de acción: el rojo de su logo */
+      --cielo: #ffd25c; --noche: #0d2440; --noche-2: #163354;
+      --lift: #1d5fa8; --amarillo: #f2b51d;
+      --mono: "Saira", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { font: 500 1rem/1.6 "Public Sans", system-ui, sans-serif; color: var(--tinta); background: var(--muro); -webkit-font-smoothing: antialiased; }
+    img, svg, canvas { display: block; max-width: 100%; }
+    [hidden] { display: none !important; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+    h1, h2, h3 { font-family: "Saira", sans-serif; font-weight: 750; line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; }
+    h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); }
+    .contenedor { width: min(1200px, 100% - 40px); margin-inline: auto; }
+    section { padding: 104px 0; }
+    main { overflow-x: clip; }
+    body.modal-abierto { overflow: hidden; }
+    .cabeza { max-width: 680px; margin-bottom: 44px; }
+    .cabeza p { color: var(--suave); font-size: 1.1rem; margin-top: 16px; }
+
+    .aviso-demo { background: var(--tinta); color: #dbe6ec; font-size: .86rem; text-align: center; padding: 8px 16px; }
+    .aviso-demo a, .aviso-demo button { color: var(--cielo); font-weight: 700; text-decoration: underline; background: none; border: 0; cursor: pointer; }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(244, 247, 248, .97); border-bottom: 1px solid var(--linea); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 18px; }
+    .logo { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 1.2rem; letter-spacing: -.02em; line-height: 1; }
+    .logo small { display: block; font: 500 .72rem var(--mono); letter-spacing: 0; color: var(--suave); margin-top: 4px; }
+    .menu { display: flex; gap: 28px; font-weight: 600; font-size: .96rem; color: var(--suave); }
+    .menu a:hover { color: var(--tinta); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 6px; border: 1.5px solid transparent; font-weight: 700; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+    .btn:active { transform: translateY(1px); }
+    .btn-azul { background: var(--azul); color: #fff; }
+    .btn-azul:hover { background: var(--azul-osc); }
+    .btn-borde { border-color: var(--tinta); background: transparent; }
+    .btn-borde:hover { background: var(--tinta); color: #fff; }
+    .hamburguesa { display: none; background: none; border: 0; padding: 12px 8px; cursor: pointer; }
+    .hamburguesa span { display: block; width: 24px; height: 2px; background: var(--tinta); margin: 6px 0; }
+    .progreso { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--azul); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+    .estado { display: inline-flex; align-items: center; gap: 9px; margin-top: 26px; font-weight: 600; font-size: .95rem; color: var(--suave); }
+    .estado i { width: 10px; height: 10px; border-radius: 50%; background: #8a98a2; }
+    .estado.abierto i { background: #21925a; animation: latir 2s infinite; }
+    @keyframes latir { 0% { box-shadow: 0 0 0 0 rgba(33, 146, 90, .5); } 70%, 100% { box-shadow: 0 0 0 9px rgba(33, 146, 90, 0); } }
+    .botones { display: flex; flex-wrap: wrap; gap: 8px; }
+    .botones button { min-height: 44px; padding: 8px 15px; border-radius: 6px; border: 1.5px solid var(--linea); background: #fff; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; }
+    .botones button:hover { border-color: var(--azul); }
+    .botones button[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
+    .nota { font-size: .9rem; color: var(--suave); }
+
+    .foto-grande { border: 0; background: none; margin: auto; max-width: min(960px, 94vw); padding: 0; color: #fff; }
+    .foto-grande::backdrop { background: rgba(10, 18, 25, .9); }
+    .foto-grande img { max-height: 78vh; width: auto; margin-inline: auto; border-radius: 6px; }
+    .foto-grande div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 12px; }
+    .foto-grande button { background: #fff; color: var(--tinta); border: 0; border-radius: 6px; min-height: 44px; padding: 8px 18px; font-weight: 700; cursor: pointer; }
+
+    /* Cotizar */
+    .cotizar-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+    .cotizar-grid > * { min-width: 0; }
+    .burbuja { margin-top: 28px; background: #d8f5d0; border-radius: 4px 14px 14px 14px; padding: 16px 18px; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.5; box-shadow: 0 1px 2px rgba(20, 33, 43, .2); }
+    .form { background: #fff; border-radius: 10px; padding: 32px; display: grid; gap: 22px; }
+    .form fieldset { border: 0; min-width: 0; }
+    .form legend { font-weight: 700; margin-bottom: 9px; }
+    .form input[type=text] { width: 100%; min-height: 48px; border: 1.5px solid #9fb0ba; border-radius: 6px; padding: 10px 14px; background: #fff; }
+    .form .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    /* Sucursales */
+    .sucursales { background: var(--muro-2); }
+    .suc-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 36px; }
+    .suc-grid > * { min-width: 0; }
+    .suc { display: block; width: 100%; text-align: left; background: #fff; border: 1.5px solid var(--linea); border-radius: 10px; padding: 20px 22px; margin-bottom: 12px; cursor: pointer; }
+    .suc[aria-pressed="true"] { border-color: var(--azul); box-shadow: inset 0 0 0 1.5px var(--azul); }
+    .suc b { font-size: 1.25rem; display: block; letter-spacing: -.02em; }
+    .horario { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .horario td { padding: 9px 0; border-bottom: 1px solid var(--linea); }
+    .horario td:last-child { text-align: right; font: 600 .95rem var(--mono); }
+    .horario .hoy td { color: var(--azul); font-weight: 800; }
+    .suc-grid iframe { width: 100%; height: 100%; min-height: 460px; border: 0; border-radius: 10px; background: #d5dee3; }
+    .contactos { display: grid; gap: 6px; }
+    .contactos a { font-weight: 700; color: var(--azul); }
+    .contactos a:hover { text-decoration: underline; }
+
+    .faq { max-width: 860px; }
+    .faq details { border-bottom: 1px solid var(--linea); }
+    .faq summary { cursor: pointer; font-weight: 700; font-size: 1.13rem; padding: 20px 0; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--azul); font-size: 1.5rem; line-height: 1; transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { color: var(--suave); padding-bottom: 20px; max-width: 700px; }
+
+    footer { background: var(--noche); color: #b4c5d0; padding: 56px 0 100px; }
+    .pie { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-bottom: 30px; }
+    footer .logo, footer h3 { color: #fff; }
+    footer .logo small { color: #b4c5d0; }
+    footer h3 { font-size: 1rem; letter-spacing: 0; margin-bottom: 8px; }
+    footer a:hover { color: #fff; }
+    .creditos { border-top: 1px solid #2b3d4b; padding-top: 20px; font-size: .92rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .creditos a { color: var(--cielo); font-weight: 700; }
+
+    .wsp-flotante { position: fixed; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; background: #1fae57; display: grid; place-items: center; z-index: 60; box-shadow: 0 8px 22px rgba(14, 26, 36, .3); }
+
+    /* Comparar */
+    .btn-comparar { position: fixed; left: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; background: var(--tinta); color: #fff; border: 2px solid #fff; border-radius: 999px; padding: 8px 20px 8px 14px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 22px rgba(14, 26, 36, .35); }
+    .modal { position: fixed; inset: 0; z-index: 100; background: rgba(10, 18, 25, .88); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal.abierto { display: flex; }
+    .modal-caja { background: #fff; border-radius: 12px; width: min(1100px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 26px; position: relative; }
+    .modal-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; padding-right: 54px; }
+    .modal-cabeza h2 { font-size: 1.8rem; }
+    .cerrar { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--muro); cursor: pointer; display: grid; place-items: center; }
+    .pestanas { display: inline-flex; background: var(--muro); border-radius: 8px; padding: 4px; }
+    .pestanas button { border: 0; background: none; font-weight: 700; padding: 9px 18px; border-radius: 6px; cursor: pointer; }
+    .pestanas button[aria-selected="true"] { background: var(--tinta); color: #fff; }
+    .leyenda { display: flex; justify-content: space-between; margin: 0 auto 10px; font-weight: 700; font-size: .9rem; max-width: 100%; }
+    .comparador { position: relative; margin-inline: auto; border-radius: 8px; overflow: hidden; user-select: none; touch-action: none; background: #ddd; box-shadow: 0 0 0 1px var(--linea); }
+    .comparador.escritorio { width: 100%; aspect-ratio: 1366 / 850; }
+    .comparador.movil { width: min(340px, 100%, calc((100vh - 260px) * .462)); min-width: 220px; aspect-ratio: 390 / 844; border-radius: 28px; border: 8px solid var(--tinta); }
+    .comparador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+    .comparador .antes { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+    .divisor { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 10px rgba(0, 0, 0, .4); pointer-events: none; }
+    .divisor span { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+    .comparador input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+    .comparador:focus-within .divisor span { outline: 3px solid var(--azul); }
+    .ayuda-comparar { text-align: center; color: var(--suave); font-size: .92rem; margin: 12px 0 20px; }
+    .mejoras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 28px; }
+    .mejora { border-top: 1px solid var(--linea); padding: 14px 0; font-size: .92rem; line-height: 1.45; }
+    .mejora b { display: block; font-size: 1rem; margin-bottom: 4px; }
+    .mejora span { display: block; color: var(--suave); }
+    .mejora .ahora-txt { color: #17683f; font-weight: 700; }
+
+    .toast { position: fixed; left: 50%; bottom: 92px; transform: translate(-50%, 200%); opacity: 0; background: var(--tinta); color: #fff; padding: 14px 20px; border-radius: 8px; z-index: 120; transition: transform .35s, opacity .35s; width: max-content; max-width: min(520px, calc(100% - 32px)); pointer-events: none; }
+    .toast.visible { transform: translate(-50%, 0); opacity: 1; }
+
+    .aparece { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
+    .aparece.visto { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .aparece { opacity: 1; transform: none; transition: none; }
+      .estado i { animation: none !important; }
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+    .captura .aviso-demo, .captura .btn-comparar { display: none; }
+    .captura .aparece { transition: none; }
+    .captura .estado i { animation: none; }
+
+
+    .logo img { height: 50px; width: auto; }
+    .btn { font-family: "Saira", sans-serif; font-size: 1.04rem; }
+    .btn-blanco { background: #fff; color: var(--tinta); }
+
+    header { background: #fff; }
+    /* Portada: el taller y el elevador de tijera */
+    .hero { position: relative; padding: 0; overflow: hidden; }
+    .hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+    .hero { min-height: clamp(610px, calc(100svh - 109px), 860px); }
+    .captura .hero { min-height: clamp(610px, calc(100svh - 72px), 860px); }
+    .hero-texto { position: relative; padding: clamp(36px, 7vh, 74px) 0 0; pointer-events: none; }
+    .hero-texto > * { pointer-events: auto; }
+    .hero h1 { font-size: clamp(2.7rem, min(5.6vw, 9vh), 5rem); max-width: 9.6em; font-weight: 800; }
+    .hero .lead { font-size: 1.16rem; max-width: 430px; margin: 18px 0 26px; color: #38434c; }
+    .hero-botones { display: flex; gap: 12px; flex-wrap: wrap; max-width: 460px; }
+
+    /* Tablero */
+    .tablero { background: var(--noche); color: #fff; }
+    .tablero .cabeza p { color: #bccadb; }
+    .modos { display: inline-flex; background: #08182c; border-radius: 8px; padding: 5px; margin-bottom: 20px; }
+    .modos button { border: 0; background: none; color: #bccadb; min-height: 44px; padding: 8px 18px; border-radius: 5px; font-weight: 700; cursor: pointer; }
+    .modos button[aria-selected="true"] { background: #fff; color: var(--tinta); }
+    .tab-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 34px; align-items: center; }
+    .tab-grid > * { min-width: 0; }
+    .cuadro { background: linear-gradient(#14181d, #050709); border-radius: 150px 150px 26px 26px / 110px 110px 26px 26px; border: 3px solid #2a3139; box-shadow: inset 0 2px 0 #46505a, 0 24px 44px rgba(0, 0, 0, .35); padding: 26px 26px 22px; }
+    .cuadro svg text { font-family: "Saira", sans-serif; }
+    .aguja { transition: transform .9s cubic-bezier(.3, 1.4, .5, 1); }
+    .testigos { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 6px; }
+    .testigos button { --c: #ffb21e; border: 0; background: none; border-radius: 10px; padding: 10px 2px 8px; color: #97a3ae; cursor: pointer; font-size: .82rem; font-weight: 600; line-height: 1.2; }
+    .testigos svg { width: 42px; height: 42px; margin: 0 auto 5px; color: color-mix(in srgb, var(--c) 48%, #20262c); transition: color .2s, filter .2s; }
+    .testigos button:hover svg { color: var(--c); }
+    .testigos button[aria-pressed="true"] { background: rgba(255, 255, 255, .08); color: #fff; }
+    .testigos button[aria-pressed="true"] svg { color: var(--c); filter: drop-shadow(0 0 9px var(--c)); }
+    .tablero :focus-visible, .dentro-sec :focus-visible { outline-color: var(--amarillo); }
+    .lectura h3 { font-size: 1.9rem; margin-bottom: 12px; }
+    .lectura p { color: #d3deea; margin-bottom: 14px; }
+    .urgencia { display: inline-block; font-weight: 800; border-radius: 5px; padding: 5px 12px; margin-bottom: 14px; background: var(--amarillo); color: #231a02; }
+    .urgencia.alta { background: #ff4a51; color: #1d0204; }
+    .lectura ul { list-style: none; margin-bottom: 18px; }
+    .lectura li { padding: 9px 0; border-bottom: 1px solid #2b476a; display: flex; justify-content: space-between; gap: 14px; }
+    .lectura li span { color: #bccadb; white-space: nowrap; }
+    .raros { margin-top: 34px; }
+    .raros h3 { font-size: 1.25rem; margin-bottom: 14px; }
+    .raros .botones button { background: transparent; color: #fff; border-color: #44618a; }
+    .raros .botones button:hover { border-color: #fff; }
+    .raros .botones button[aria-pressed="true"] { background: #fff; color: var(--tinta); border-color: #fff; }
+    .km { display: block; padding: 14px 10px 4px; font-weight: 700; }
+    .km input { display: block; width: 100%; height: 36px; accent-color: var(--amarillo); cursor: pointer; }
+
+    /* El auto por dentro */
+    .dentro-sec { background: #dfe5e9; padding-bottom: 40px; }
+    .dentro-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 44px; }
+    .dentro-grid > * { min-width: 0; }
+    .dentro-vis { position: sticky; top: 92px; height: min(620px, 80vh); display: grid; place-items: center; }
+    .dentro-vis svg { width: 100%; height: 100%; background: linear-gradient(#f3f6f8, #c5d0d8); border-radius: 14px; }
+    .dentro-vis .casco { opacity: calc(1 - var(--x, 0) * .9); }
+    .dentro-vis .fondo-x { opacity: var(--x, 0); }
+    .dentro-vis .dentro { opacity: var(--x, 0); }
+    .dentro-vis .pz-susp { opacity: calc(1 - var(--p, 0) * .92); }
+    .dentro-vis .aro { opacity: calc(1 - var(--f, 0) * .9); }
+    .dentro-vis .rueda-d { opacity: calc(1 - var(--s, 0) * .82); }
+    .dentro-pasos { list-style: none; }
+    .dentro-pasos li { min-height: 74vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; opacity: .3; transition: opacity .4s; }
+    .dentro-pasos li.activo { opacity: 1; }
+    .dentro-pasos h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 12px; }
+    .dentro-pasos p { color: var(--suave); font-size: 1.08rem; }
+    .enlace { background: none; border: 0; border-bottom: 2px solid var(--azul); color: var(--azul); font-weight: 700; padding: 12px 0 3px; cursor: pointer; }
+
+    /* Servicios */
+    .serv-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; }
+    .serv-grid > * { min-width: 0; }
+    .serv-lista { list-style: none; border-top: 1px solid var(--linea); }
+    .serv-lista button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 16px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--linea); padding: 15px 0; cursor: pointer; font: 650 1.24rem/1.2 "Saira", sans-serif; transition: padding .25s, color .2s; }
+    .serv-lista button span { font: 700 .95rem "Public Sans", sans-serif; color: var(--azul); }
+    .serv-lista button:hover, .serv-lista button:focus-visible { color: var(--azul); padding-left: 10px; }
+    .serv-foto { position: sticky; top: 100px; height: min(640px, 78vh); border-radius: 10px; overflow: hidden; }
+    .serv-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s; }
+    .serv-foto img.ver { opacity: 1; }
+
+    /* El taller */
+    .taller { background: var(--lift); color: #fff; overflow: hidden; }
+    .taller-top { display: grid; grid-template-columns: auto 1fr; gap: 24px 56px; align-items: center; margin-bottom: 44px; }
+    .taller-top strong { font: 800 clamp(5.4rem, 13vw, 10rem)/.8 "Saira", sans-serif; letter-spacing: -.05em; color: #fff; }
+    .taller-top p { color: #e2edf9; font-size: 1.12rem; max-width: 560px; margin-top: 14px; }
+    .tira { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 max(20px, calc((100vw - 1200px) / 2)) 14px; scrollbar-color: #fff transparent; }
+    .tira button { flex: none; border: 0; padding: 0; background: none; border-radius: 8px; overflow: hidden; cursor: zoom-in; scroll-snap-align: center; }
+    .tira img { height: 400px; width: auto; max-width: none; }
+
+    .form { border: 1px solid var(--linea); }
+    .lista-dias { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .lista-dias button { flex-direction: column; gap: 0; justify-content: center; padding: 8px 4px; line-height: 1.25; }
+    .lista-dias small { font-weight: 500; }
+
+    .ubic { background: var(--muro-2); }
+    .ubic-dir { font: 700 1.6rem/1.2 "Saira", sans-serif; }
+
+    @media (max-width: 1000px) {
+      .tab-grid, .dentro-grid, .serv-grid, .cotizar-grid, .suc-grid { grid-template-columns: minmax(0, 1fr); }
+      .dentro-grid { gap: 0; }
+      .dentro-vis { top: 72px; height: 42vh; z-index: 2; background: #dfe5e9; padding: 12px 0; }
+      .dentro-pasos li { min-height: 52vh; justify-content: flex-start; padding-top: 24px; }
+      .serv-foto { display: none; }
+      .mejoras { grid-template-columns: 1fr 1fr; }
+      .hero { min-height: 0; padding-bottom: 400px; }
+      .captura .hero { min-height: 0; }
+    }
+    @media (max-width: 860px) {
+      .menu, .nav > .btn { display: none; }
+      .hamburguesa { display: block; }
+      .menu.abierto { display: flex; flex-direction: column; gap: 0; position: absolute; top: 72px; left: 0; right: 0; background: #fff; padding: 8px 20px 18px; border-bottom: 1px solid var(--linea); }
+      .menu.abierto a { padding: 12px 0; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 72px 0; }
+      .hero { padding-top: 0; padding-bottom: 330px; }
+      .hero h1 { font-size: clamp(2.5rem, 12vw, 3.2rem); }
+      .hero .lead { font-size: 1.05rem; margin: 14px 0 20px; }
+      .hero-botones .btn { flex: 1 1 100%; }
+      .estado { margin-top: 16px; }
+      .modos { display: flex; }
+      .modos button { flex: 1; padding: 8px; }
+      .cuadro { border-radius: 60px 60px 20px 20px; padding: 18px 10px 14px; margin-inline: -8px; }
+      .testigos { grid-template-columns: repeat(4, 1fr); }
+      .taller-top { grid-template-columns: 1fr; }
+      .tira img { height: 300px; }
+      .lista-dias { grid-template-columns: repeat(3, 1fr); }
+      .form { padding: 22px 18px; }
+      .form .dos { grid-template-columns: 1fr; }
+      .suc-grid iframe { min-height: 320px; }
+      .btn-comparar { left: 16px; bottom: 16px; }
+      .txt-largo { display: none; }
+      .wsp-flotante { right: 16px; bottom: 16px; }
+      .modal { padding: 0; }
+      .modal-caja { border-radius: 0; max-height: 100%; height: 100%; padding: 20px 16px; }
+      .comparador.movil { width: min(300px, 100%); }
+      .mejoras { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aviso-demo">Propuesta de diseño hecha por <a href="https://www.benedettowebs.cl" target="_blank" rel="noopener">BenedettoWebs</a> con los datos y fotos de su web actual. <button type="button" data-abrir-comparar>Comparar con lo que hay hoy</button></div>
+
+  <header>
+    <div class="contenedor nav">
+      <a href="#inicio" class="logo" aria-label="Automotriz Lo Arrieta, inicio"><img src="fotos/logo.webp" alt="" width="72" height="50"></a>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#tablero">Luces del tablero</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#taller">El taller</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+      <a href="#agendar" class="btn btn-azul">Agendar hora</a>
+      <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+    <div class="progreso" id="progreso"></div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <svg id="escena" aria-hidden="true"></svg>
+      <div class="contenedor hero-texto">
+        <h1>Mecánica con oficio, desde 1978</h1>
+        <p class="lead">Mantención y reparación de autos de todas las marcas en Peñalolén, a pasos del metro Los Orientales.</p>
+        <div class="hero-botones">
+          <a href="#agendar" class="btn btn-azul">Agendar hora</a>
+          <a href="#tablero" class="btn btn-borde">Se me encendió una luz</a>
+        </div>
+        <span class="estado" id="estado"><i></i><span>Lunes a sábado desde las 9:00</span></span>
+      </div>
+    </section>
+
+    <section class="tablero" id="tablero">
+      <div class="contenedor">
+        <div class="cabeza aparece"><h2>¿Qué te está diciendo el auto?</h2><p>Toca la luz que se encendió o busca la mantención según tu kilometraje.</p></div>
+        <div class="modos" role="tablist" aria-label="Tablero"><button type="button" role="tab" data-modo="luces" aria-selected="true">Luces</button><button type="button" role="tab" data-modo="km" aria-selected="false">Kilometraje</button></div>
+        <div class="tab-grid">
+          <div class="cuadro">
+            <div id="relojes"></div>
+            <div class="testigos" id="testigos"></div>
+            <label class="km" id="caja-km" hidden>Mueve hasta tu kilometraje<input type="range" id="km" min="10000" max="200000" step="10000" value="40000"></label>
+          </div>
+          <div class="lectura" id="lectura" aria-live="polite"></div>
+        </div>
+        <div class="raros" id="raros"><h3>¿Ninguna luz, pero notas algo raro?</h3><div class="botones" id="sintomas"></div></div>
+      </div>
+    </section>
+
+    <section class="dentro-sec" id="por-dentro">
+      <div class="contenedor">
+        <div class="cabeza aparece" style="margin-bottom:0"><h2>Tu auto, por dentro</h2></div>
+        <div class="dentro-grid">
+          <div class="dentro-vis" aria-hidden="true"><svg id="rayosx" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <ol class="dentro-pasos" id="dentro-pasos">
+            <li><h3>Arriba se ve todo</h3><p>Con el auto en el elevador, el mecánico puede revisar lo que desde afuera no se nota.</p></li>
+            <li><h3>Motor</h3><p>Cambio de aceite, filtros y correas. Limpieza de inyectores y del cuerpo de aceleración.</p><button type="button" class="enlace" data-pedir="Aceite, filtros y correas">Agendar mantención</button></li>
+            <li><h3>Frenos y embrague</h3><p>Revisión y reparación de frenos y embragues.</p><button type="button" class="enlace" data-pedir="Frenos y embragues">Agendar revisión</button></li>
+            <li><h3>Tren delantero</h3><p>Amortiguadores, homocinéticas, alineación y balanceo, para que el auto vaya firme y derecho.</p><button type="button" class="enlace" data-pedir="Tren delantero">Agendar revisión</button></li>
+            <li><h3>Electricidad y scanner</h3><p>Alternadores, motores de partida y scanner, para encontrar la falla detrás de la luz del tablero.</p><button type="button" class="enlace" data-pedir="Electricidad y scanner">Agendar scanner</button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="contenedor">
+        <div class="cabeza aparece"><h2>Todos los servicios</h2><p>Trabajamos multimarca. Toca uno para agendarlo.</p></div>
+        <div class="serv-grid"><ul class="serv-lista" id="serv-lista"></ul><div class="serv-foto" id="serv-foto" aria-hidden="true"></div></div>
+      </div>
+    </section>
+
+    <section class="taller" id="taller">
+      <div class="contenedor taller-top"><strong id="anios">48</strong><div><h2>años de taller en Santiago</h2><p>Somos una empresa dedicada a los servicios automotrices desde 1978, con atención personalizada y altos estándares de calidad.</p></div></div>
+      <div class="tira" id="tira" tabindex="0" role="group" aria-label="Fotos del taller"></div>
+    </section>
+
+    <section id="agendar">
+      <div class="contenedor cotizar-grid">
+        <div class="aparece"><h2>Agenda por WhatsApp</h2><p style="color:var(--suave);font-size:1.1rem;margin-top:16px">Elige el servicio y el día. Este es el mensaje que nos llegará:</p><div class="burbuja" id="burbuja" aria-live="polite"></div></div>
+        <form class="form" id="form">
+          <label class="campo"><span style="display:block;font-weight:700;margin-bottom:9px">Servicio</span><select id="f-servicio" style="width:100%;min-height:48px;border:1.5px solid #9fb0ba;border-radius:6px;padding:10px 12px;background:#fff"></select></label>
+          <fieldset><legend>Día</legend><div class="botones lista-dias" id="dias"></div></fieldset>
+          <fieldset><legend>Horario</legend><div class="botones" id="bloques"></div></fieldset>
+          <div class="dos">
+            <label class="campo"><span style="display:block;font-weight:700;margin-bottom:9px">Tu auto</span><input type="text" id="f-auto" maxlength="80" placeholder="Ej: Hyundai Accent 2019"></label>
+            <label class="campo"><span style="display:block;font-weight:700;margin-bottom:9px">Tu nombre</span><input type="text" id="f-nombre" maxlength="60" autocomplete="given-name"></label>
+          </div>
+          <button class="btn btn-azul">Enviar por WhatsApp</button>
+          <p class="nota">La hora queda confirmada cuando el taller te responde.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="ubic" id="ubicacion">
+      <div class="contenedor">
+        <div class="cabeza aparece"><h2>A pasos del metro Los Orientales</h2></div>
+        <div class="suc-grid">
+          <div>
+            <p class="ubic-dir">Av. José Arrieta 5787, esquina Américo Vespucio, Peñalolén</p>
+            <p style="color:var(--suave);margin-top:10px">Cerca de Ñuñoa, Macul y La Reina.</p>
+            <table class="horario"><tbody>
+              <tr data-dias="12345"><td>Lunes a viernes</td><td>9:00 – 18:00</td></tr>
+              <tr data-dias="6"><td>Sábado</td><td>9:00 – 13:00</td></tr>
+              <tr data-dias="0"><td>Domingo</td><td>Cerrado</td></tr>
+            </tbody></table>
+            <div class="contactos"><span>Teléfono <a href="tel:+56982424414">+56 9 8242 4414</a></span><span>Teléfono <a href="tel:+56993326225">+56 9 9332 6225</a></span><span>Correo <a href="mailto:info@automotrizloarrieta.cl">info@automotrizloarrieta.cl</a></span><span>Instagram <a href="https://www.instagram.com/automotrizloarrieta/" target="_blank" rel="noopener">@automotrizloarrieta</a></span></div>
+          </div>
+          <iframe title="Mapa de Automotriz Lo Arrieta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.%20Jos%C3%A9%20Arrieta%205787%2C%20Pe%C3%B1alol%C3%A9n%2C%20Santiago%2C%20Chile&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="contenedor faq">
+        <div class="cabeza aparece"><h2>Preguntas frecuentes</h2></div>
+        <details><summary>¿Atienden todas las marcas?</summary><p>Sí, el servicio es multimarca. Al agendar, indica marca, modelo y año.</p></details>
+        <details><summary>Voy a comprar un auto usado, ¿lo pueden revisar?</summary><p>Sí, hacemos revisión por compra para que sepas en qué estado está antes de decidir.</p></details>
+        <details><summary>¿Atienden los sábados?</summary><p>Sí, de 9:00 a 13:00.</p></details>
+        <details><summary>¿Cuánto cuesta y cuánto demora?</summary><p>Depende del auto y del trabajo. Los valores y plazos de referencia van en la versión final.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="contenedor">
+    <div class="pie">
+      <a href="#inicio" class="logo" aria-label="Volver al inicio"><img src="fotos/logo.webp" alt="Lo Arrieta Servicio Automotriz" style="height:84px" width="121" height="84" loading="lazy"></a>
+      <div><h3>Taller</h3>Av. José Arrieta 5787<br>Peñalolén, Santiago</div>
+      <div><h3>Horario</h3>Lunes a viernes 9:00 – 18:00<br>Sábado 9:00 – 13:00</div>
+      <div><h3>Contacto</h3><a href="tel:+56982424414">+56 9 8242 4414</a><br><a href="tel:+56993326225">+56 9 9332 6225</a></div>
+    </div>
+    <div class="creditos"><span>© <span id="anio"></span> Automotriz Lo Arrieta</span><span>Diseño y desarrollo: <a href="https://www.benedettowebs.cl" target="_blank" rel="noopener">BenedettoWebs</a></span></div>
+  </div></footer>
+
+  <button type="button" class="btn-comparar" data-abrir-comparar aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg><span>Comparar<span class="txt-largo"> con lo que hay hoy</span></span></button>
+  <a href="#agendar" class="wsp-flotante" aria-label="Agendar por WhatsApp"><svg width="31" height="31" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+  <dialog class="foto-grande" id="foto-grande"><img alt=""><div><span></span><button type="button">Cerrar</button></div></dialog>
+
+  <div class="modal" id="modal-comparar" role="dialog" aria-modal="true" aria-labelledby="titulo-comparar"><div class="modal-caja">
+    <button type="button" class="cerrar" id="cerrar-comparar" aria-label="Cerrar comparación"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14212b" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="modal-cabeza"><h2 id="titulo-comparar">Lo que hay hoy y la propuesta</h2>
+      <div class="pestanas" role="tablist" aria-label="Dispositivo"><button type="button" role="tab" aria-selected="true" data-vista="movil">Celular</button><button type="button" role="tab" aria-selected="false" data-vista="escritorio">Computador</button></div></div>
+    <div class="leyenda" id="leyenda"><span>◀ Hoy</span><span>Propuesta ▶</span></div>
+    <div class="comparador movil" id="comparador">
+      <img class="ahora" id="img-ahora" src="comparar/ahora-movil.png" alt="Portada de la propuesta nueva" loading="lazy">
+      <img class="antes" id="img-antes" src="comparar/antes-movil.png" alt="Portada actual de automotrizloarrieta.cl" loading="lazy">
+      <div class="divisor"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8131b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+      <input type="range" min="0" max="100" value="50" id="deslizador" aria-label="Deslizar para comparar lo que hay hoy con la propuesta">
+    </div>
+    <p class="ayuda-comparar">Arrastra la barra. A la izquierda, automotrizloarrieta.cl como se ve hoy.</p>
+    <div class="mejoras">
+      <div class="mejora"><b>Agendar sin llamar</b><span>Antes: hay que llamar o escribir desde cero</span><span class="ahora-txt">Ahora: eligen servicio, día y auto; el mensaje llega listo</span></div>
+      <div class="mejora"><b>Ayuda antes de llegar</b><span>Antes: el cliente no sabe qué servicio pedir</span><span class="ahora-txt">Ahora: toca la luz del tablero y ve qué revisar</span></div>
+      <div class="mejora"><b>Servicios que se entienden</b><span>Antes: una lista de once nombres técnicos</span><span class="ahora-txt">Ahora: el auto por dentro muestra cada servicio</span></div>
+      <div class="mejora"><b>Se encuentra en Google</b><span>Antes: la pestaña dice «automotrizloarrieta» y no hay descripción</span><span class="ahora-txt">Ahora: título y descripción con «taller mecánico en Peñalolén»</span></div>
+      <div class="mejora"><b>Horario en vivo</b><span>Antes: solo el texto del horario</span><span class="ahora-txt">Ahora: «abierto ahora» en la portada</span></div>
+      <div class="mejora"><b>Sus fotos, protagonistas</b><span>Antes: bandas rojas y banners hechos como imagen</span><span class="ahora-txt">Ahora: el taller se ve primero y carga más liviano</span></div>
+    </div>
+  </div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const captura = new URLSearchParams(location.search).has("captura");
+    if (captura) document.documentElement.classList.add("captura");
+    const sinMovimiento = captura || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const $ = id => document.getElementById(id);
+    const limitar = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const suave = t => t * t * (3 - 2 * t);
+    const ahoraStgo = () => Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Santiago", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const ANIOS = +ahoraStgo().year - 1978;
+    $("anio").textContent = ahoraStgo().year; $("anios").textContent = ANIOS;
+
+    const hamb = $("hamburguesa"), menu = $("menu");
+    hamb.addEventListener("click", () => hamb.setAttribute("aria-expanded", menu.classList.toggle("abierto")));
+    menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("abierto"); hamb.setAttribute("aria-expanded", "false"); } });
+    let tToast;
+    function mostrarToast(texto) { $("toast").textContent = texto; $("toast").classList.add("visible"); clearTimeout(tToast); tToast = setTimeout(() => $("toast").classList.remove("visible"), 5200); }
+
+    // ===== El auto (dibujo SVG; con "dentro" se ven sus piezas) =====
+    const CARROCERIA = "M70 288 C62 286 60 276 61 262 L62 234 C62 217 66 207 80 203 L132 198 C160 190 192 178 222 173 C250 168 290 167 316 170 C340 174 360 190 382 206 L470 214 C505 218 524 224 530 236 C536 248 536 266 532 282 C530 288 524 290 516 290 L478 290 A44 44 0 1 0 392 290 L208 290 A44 44 0 1 0 122 290 Z";
+    const CRISTALES = "M170 201 C192 189 216 181 240 178 C262 176 292 175 312 177 C330 180 348 191 364 203 Z";
+    function rueda(p, cx) {
+      const cy = 282, giro = n => `rotate(${n} ${cx} ${cy})`; let rayos = "", hoyos = "", pernos = "";
+      for (let i = 0; i < 5; i++) {
+        rayos += `<g transform="${giro(i * 72)}"><path d="M${cx - 4.2} ${cy - 5}L${cx - 6.6} ${cy - 24.6}Q${cx - 3.4} ${cy - 25.6} ${cx - 1.4} ${cy - 25.4}L${cx - .6} ${cy - 7}Z" fill="url(#${p}-rayo)"/><path d="M${cx + 4.2} ${cy - 5}L${cx + 6.6} ${cy - 24.6}Q${cx + 3.4} ${cy - 25.6} ${cx + 1.4} ${cy - 25.4}L${cx + .6} ${cy - 7}Z" fill="url(#${p}-rayo)"/></g>`;
+        pernos += `<circle transform="${giro(i * 72 + 36)}" cx="${cx}" cy="${cy - 5}" r="1.1" fill="#30363c"/>`;
+      }
+      for (let i = 0; i < 24; i++) hoyos += `<circle transform="${giro(i * 15)}" cx="${cx}" cy="${cy - (i % 2 ? 13 : 17)}" r=".9" fill="#3f454b"/>`;
+      const caucho = Array.from({ length: 60 }, (_, i) => `<path transform="${giro(i * 6)}" d="M${cx - .6} ${cy - 37}l1.6 3.4" stroke="#050607" stroke-width=".8"/>`).join("");
+      return `<circle cx="${cx}" cy="${cy}" r="37" fill="#1a1c1f"/>${caucho}<circle cx="${cx}" cy="${cy}" r="33" fill="none" stroke="#2e3135" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="30" fill="none" stroke="#0c0d0f" stroke-width="2"/>
+        <circle cx="${cx}" cy="${cy}" r="27.5" fill="#1d2126"/>
+        <g class="pz-freno"><circle cx="${cx}" cy="${cy}" r="20" fill="url(#${p}-disco)" stroke="#5b626a" stroke-width=".8"/>${hoyos}<circle cx="${cx}" cy="${cy}" r="9.5" fill="#6d747c" stroke="#474d54" stroke-width=".7"/>
+        <path d="M${cx + 8} ${cy - 21}Q${cx + 25} ${cy - 13} ${cx + 23.5} ${cy + 7}L${cx + 12.5} ${cy + 5}Q${cx + 13.5} ${cy - 6} ${cx + 4.5} ${cy - 12}Z" fill="url(#${p}-caliper)" stroke="#7d0a10" stroke-width=".7"/><path d="M${cx + 11} ${cy - 17}Q${cx + 20} ${cy - 11} ${cx + 21} ${cy}" stroke="#ff9c9c" stroke-width=".9" fill="none"/><circle cx="${cx + 18}" cy="${cy - 8}" r="1.3" fill="#5a070b"/><circle cx="${cx + 20}" cy="${cy + 1}" r="1.3" fill="#5a070b"/></g>
+        <g class="aro">${rayos}<circle cx="${cx}" cy="${cy}" r="26" fill="none" stroke="url(#${p}-rayo)" stroke-width="2.6"/><circle cx="${cx}" cy="${cy}" r="7.6" fill="url(#${p}-llanta)"/>${pernos}<circle cx="${cx}" cy="${cy}" r="2.6" fill="#262b30"/></g>`;
+    }
+    function amortiguador(p, x0, y0, x1, y1) {
+      let esp = "", n = 7;
+      for (let i = 0; i < n; i++) { const a = (i + .1) / n, b = (i + .95) / n, X = t => x0 + (x1 - x0) * t * .72, Y = t => y0 + (y1 - y0) * t * .72; esp += `<path d="M${X(a) - 7} ${Y(a)}Q${X(a)} ${Y(a) + 5} ${X(b) + 7} ${Y(b) - 1}" stroke="#7f1216" stroke-width="2.9"/><path d="M${X(a) - 7} ${Y(a) - .5}Q${X(a)} ${Y(a) + 4.3} ${X(b) + 7} ${Y(b) - 1.5}" stroke="#e8383f" stroke-width="1.6"/>`; }
+      return `<g class="pz-susp" fill="none" stroke-linecap="round"><path d="M${x0} ${y0}L${x1} ${y1}" stroke="#59616a" stroke-width="7"/><path d="M${x0 - 1.4} ${y0}L${x1 - 1.4} ${y1}" stroke="#c6ccd2" stroke-width="1.6"/><path d="M${x0} ${y0}L${x0 + (x1 - x0) * .4} ${y0 + (y1 - y0) * .4}" stroke="#e8ecef" stroke-width="3.4"/>${esp}<path d="M${x0 - 10} ${y0 - 1}h20" stroke="#2b3036" stroke-width="3.6"/></g>`;
+    }
+    function auto(p, dentro) {
+      const aletas = Array.from({ length: 13 }, (_, i) => `M506 ${238 + i * 2.8}h7`).join("");
+      const motor = `<g class="dentro">
+        <path d="M418 262C380 292 300 293 200 292L150 292" fill="none" stroke="#6f7780" stroke-width="5" stroke-linecap="round"/><path d="M418 260.5C380 290.5 300 291.5 200 290.5" fill="none" stroke="#c9cfd4" stroke-width="1.2"/>
+        <rect x="292" y="284" width="42" height="13" rx="6" fill="url(#${p}-metal)" stroke="#59616a" stroke-width=".7"/><rect x="82" y="280" width="48" height="16" rx="7" fill="url(#${p}-metal)" stroke="#59616a" stroke-width=".7"/><path d="M84 292H64" stroke="#8b939b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M212 262h54q6 0 6 6v10q0 8-8 8h-46q-8 0-8-8v-14z" fill="#3a434c" stroke="#5b6670"/><path d="M216 266h48" stroke="#73808b" stroke-width="1.4"/>
+        ${amortiguador(p, 172, 216, 165, 274)}
+        <g class="pz-motor"><path d="M424 234h58v30l-6 8h-44l-8-8z" fill="url(#${p}-metal)" stroke="#59616a"/><path d="M432 272h40l-4 9h-32z" fill="#3b434a" stroke="#22282d" stroke-width=".8"/>
+          <path d="M428 240h50M428 246h50M428 252h50" stroke="#717a83" stroke-width="1"/>
+          <path d="M426 222h54q3 0 3 3v10h-60v-10q0-3 3-3z" fill="url(#${p}-tapa)" stroke="#0c0f12"/><path d="M430 226h46M430 230h46" stroke="#5e6871" stroke-width="1"/><circle cx="470" cy="221" r="4" fill="#f2b51d" stroke="#7d5a05" stroke-width=".7"/>
+          <path d="M432 221q0-7 7-7h24" fill="none" stroke="#7b848d" stroke-width="4"/><rect x="384" y="0" width="0" height="0"/>
+          <rect x="444" y="257" width="11" height="15" rx="2" fill="#e8ecef" stroke="#8b939b" stroke-width=".7"/><path d="M444 262h11M444 265h11" stroke="#d31a22" stroke-width="1.4"/>
+          <path d="M488 228L497 262" stroke="#15181b" stroke-width="2"/><path d="M481 229L483 263" stroke="#15181b" stroke-width="2"/><circle cx="484.5" cy="229" r="5" fill="url(#${p}-llanta)" stroke="#15181b" stroke-width="1.8"/><circle cx="490" cy="262" r="7.5" fill="url(#${p}-llanta)" stroke="#15181b" stroke-width="1.8"/><circle cx="490" cy="262" r="2" fill="#30363c"/></g>
+        <g><rect x="505" y="235" width="9" height="42" rx="1.5" fill="#20262b" stroke="#6f7780"/><path d="${aletas}" stroke="#a8b0b7" stroke-width=".7"/><path d="M484 236C494 230 500 234 506 239" fill="none" stroke="#1b2025" stroke-width="3.5"/></g>
+        <g class="pz-elec"><rect x="391" y="217" width="26" height="19" rx="1.5" fill="#22282e" stroke="#0c0f12"/><rect x="391" y="221" width="26" height="6" fill="#1d5fa8"/><rect x="395" y="213.5" width="4" height="4" fill="#d31a22"/><rect x="409" y="213.5" width="4" height="4" fill="#4b545c"/>
+          <path d="M397 213C400 206 420 210 430 214S462 208 478 218" fill="none" stroke="#d31a22" stroke-width="1.8"/><path d="M411 213C416 210 424 218 428 236" fill="none" stroke="#15181b" stroke-width="1.8"/>
+          <circle cx="474" cy="246" r="8" fill="url(#${p}-disco)" stroke="#454c53"/><path d="M474 239v14M467 246h14M469 241l10 10M479 241l-10 10" stroke="#4a5259" stroke-width="1.2"/><circle cx="474" cy="246" r="2.6" fill="#c9772f"/></g>
+        ${amortiguador(p, 430, 212, 435, 276)}
+        <g class="pz-susp"><path d="M398 293Q416 300 436 291" fill="none" stroke="#3d454c" stroke-width="5" stroke-linecap="round"/><path d="M398 291.5Q416 298 435 289.5" fill="none" stroke="#98a1a9" stroke-width="1.2"/><circle cx="398" cy="293" r="3.6" fill="#23282d" stroke="#7b848d"/></g></g>`;
+      return `<defs>
+        <linearGradient id="${p}-pintura" gradientUnits="userSpaceOnUse" x1="0" y1="166" x2="0" y2="292"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#eef1f3"/><stop offset=".43" stop-color="#ffffff"/><stop offset=".47" stop-color="#d3d9de"/><stop offset=".74" stop-color="#bcc5cc"/><stop offset="1" stop-color="#7d8891"/></linearGradient>
+        <linearGradient id="${p}-costado" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22303c" stop-opacity=".3"/><stop offset=".25" stop-color="#22303c" stop-opacity="0"/><stop offset=".8" stop-color="#22303c" stop-opacity="0"/><stop offset="1" stop-color="#22303c" stop-opacity=".2"/></linearGradient>
+        <linearGradient id="${p}-vidrio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7d8b"/><stop offset=".5" stop-color="#2a333c"/><stop offset="1" stop-color="#12171c"/></linearGradient>
+        <linearGradient id="${p}-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e8eb"/><stop offset=".5" stop-color="#a5adb4"/><stop offset="1" stop-color="#6e767e"/></linearGradient>
+        <linearGradient id="${p}-tapa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a535b"/><stop offset="1" stop-color="#1c2126"/></linearGradient>
+        <linearGradient id="${p}-faro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#cfdbe4"/><stop offset="1" stop-color="#6d7a85"/></linearGradient>
+        <linearGradient id="${p}-trasera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3c45"/><stop offset="1" stop-color="#7a0006"/></linearGradient>
+        <linearGradient id="${p}-caliper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0444b"/><stop offset="1" stop-color="#a30d14"/></linearGradient>
+        <linearGradient id="${p}-rayo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f7f8"/><stop offset=".6" stop-color="#b4bcc3"/><stop offset="1" stop-color="#828b93"/></linearGradient>
+        <radialGradient id="${p}-llanta" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fafbfc"/><stop offset=".6" stop-color="#c3c8cf"/><stop offset="1" stop-color="#7c828b"/></radialGradient>
+        <linearGradient id="${p}-disco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3e7ea"/><stop offset=".4" stop-color="#a7aeb5"/><stop offset=".6" stop-color="#d4d9dd"/><stop offset="1" stop-color="#868e96"/></linearGradient>
+        <clipPath id="${p}-rec"><path d="${CARROCERIA}"/></clipPath><clipPath id="${p}-cri"><path d="${CRISTALES}"/></clipPath></defs>
+        <g class="bajos"><path d="M119.6 290A45.8 45.8 0 1 1 210.4 290Z" fill="#16191c"/><path d="M389.6 290A45.8 45.8 0 1 1 480.4 290Z" fill="#16191c"/><path d="M205 288H395V294Q300 298 205 294Z" fill="#22272c"/></g>
+        ${dentro ? `<path d="${CARROCERIA}" fill="#17324c" class="fondo-x"/>` + motor : ""}
+        <g class="casco"><path d="${CARROCERIA}" fill="url(#${p}-pintura)"/>
+          <g clip-path="url(#${p}-rec)"><rect x="40" y="160" width="510" height="140" fill="url(#${p}-costado)"/>
+            <path d="M66 227C180 222 360 222 520 229" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M66 230C180 225 360 225 520 232" fill="none" stroke="#69757f" stroke-opacity=".6" stroke-width="1.3"/>
+            <path d="M74 270C200 262 380 262 526 268" fill="none" stroke="#5f6b75" stroke-opacity=".45" stroke-width="1.3"/>
+            <g fill="none" stroke="#56626c" stroke-opacity=".8" stroke-width="1.2"><path d="M384 207C388 232 388 258 386 284"/><path d="M289 203L287 290"/><path d="M212 201C214 225 214 248 208 278"/><rect x="104" y="213" width="18" height="13" rx="3"/><path d="M386 209L494 219"/></g>
+            <path d="M65 214C70 208 82 205 100 202L101 211C88 213 76 216 63 221Z" fill="url(#${p}-trasera)"/><path d="M68 213C78 209 88 207 99 205" stroke="#ff9aa0" stroke-width="1.2" fill="none"/>
+            <path d="M488 219C508 220 522 225 529 233L528 239C514 238 501 233 488 226Z" fill="url(#${p}-faro)" stroke="#59656f" stroke-width=".8"/><circle cx="511" cy="230" r="3.6" fill="#fff" stroke="#8b98a3" stroke-width=".8"/><path d="M491 220.5C510 222 522 227 528 235" stroke="#fff" stroke-width="1.6" fill="none"/>
+            <path d="M505 256L536 252L535 274L507 277Z" fill="#22272c"/><path d="M507 262L535 258M507 268L535 265" stroke="#525c65" stroke-width="1"/><rect x="40" y="282" width="510" height="11" fill="#2a3036"/></g>
+          <path d="${CRISTALES}" fill="url(#${p}-vidrio)"/><g clip-path="url(#${p}-cri)" fill="#fff"><path d="M300 172h22l-28 34h-22z" opacity=".17"/><path d="M330 172h8l-28 34h-8z" opacity=".12"/><path d="M204 180h14l-22 26h-14z" opacity=".13"/></g><rect x="284" y="170" width="8" height="40" fill="#12161a" clip-path="url(#${p}-cri)"/>
+          <path d="${CRISTALES}" fill="none" stroke="#3b444c" stroke-width="1.8"/><path d="M228 174C258 169 290 169 314 172" fill="none" stroke="#8b979f" stroke-width="1.6"/>
+          <rect x="334" y="226" width="24" height="4.6" rx="2.3" fill="#f7f9fa" stroke="#78848e" stroke-width=".8"/><rect x="240" y="225" width="24" height="4.6" rx="2.3" fill="#f7f9fa" stroke="#78848e" stroke-width=".8"/>
+          <path d="M366 205C366 197 374 191 385 192C390 193 391 199 389 206Z" fill="#f3f5f6" stroke="#6d7983"/></g>
+        <g class="ruedas"><g class="rueda-t">${rueda(p, 165)}</g><g class="rueda-d">${rueda(p, 435)}</g></g>`;
+    }
+
+    // ===== Portada: el taller, con el elevador que sube al bajar por la página =====
+    const escena = $("escena"), hero = $("inicio");
+    let E = null, alza = sinMovimiento ? .62 : 0, alzaMeta = sinMovimiento ? .62 : .42, mx = .5, my = .5, mxM = .5, myM = .5;
+    function armarEscena() {
+      const w = Math.round(hero.clientWidth), h = Math.round(hero.clientHeight);
+      if (E && E.w === w && E.h === h) return;
+      const chico = w <= 1000, k = chico ? Math.min(1.35, w * .9 / 480) : Math.min(1.72, w * .53 / 480), piso = h - (chico ? 72 : 118), cx = chico ? w / 2 : Math.min(w * .705, w - 262 * k);
+      E = { w, h, k, piso, cx, max: chico ? 92 * k : Math.min(94 * k, piso - 175 * k - 128) };
+      const ond = 22, n = Math.ceil(w / ond) + 4;
+      const carro = (x, y, s) => { let c = ""; [0, 1, 2, 3, 4].forEach(i => { const yy = [14, 38, 62, 92, 126][i], a = [21, 21, 27, 31, 36][i]; c += `<rect x="6" y="${yy}" width="118" height="${a}" rx="2" fill="url(#e-rojo)" stroke="#7c0a10"/><rect x="16" y="${yy + 5}" width="98" height="4.5" rx="2" fill="#f0f3f5"/><path d="M16 ${yy + 10}h98" stroke="#6d080d" stroke-opacity=".6"/>`; });
+        return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="66" cy="184" rx="76" ry="6" fill="#1a2025" opacity=".3"/><rect x="0" y="6" width="130" height="162" rx="4" fill="#99101a"/><rect x="-4" y="0" width="138" height="11" rx="3" fill="#2a3036"/>${c}<g fill="#1b2025"><circle cx="18" cy="175" r="9"/><circle cx="112" cy="175" r="9"/></g><g fill="#aab3ba"><circle cx="18" cy="175" r="3.5"/><circle cx="112" cy="175" r="3.5"/></g>
+          <rect x="20" y="-15" width="42" height="15" rx="2" fill="#1d5fa8"/><rect x="33" y="-20" width="16" height="6" rx="2" fill="none" stroke="#133f70" stroke-width="2.5"/><path d="M76 -4l36 -5" stroke="#c4cbd1" stroke-width="5" stroke-linecap="round"/><circle cx="113" cy="-9" r="6" fill="none" stroke="#c4cbd1" stroke-width="4"/></g>`; };
+      const neumaticos = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="50" cy="0" rx="66" ry="6" fill="#1a2025" opacity=".3"/>${[0, 1, 2, 3].map(i => { const yy = -30 - i * 30, d = [0, 4, -3, 2][i]; return `<rect x="${d}" y="${yy}" width="100" height="30" rx="11" fill="url(#e-goma)"/><path d="M${d + 3} ${yy + 10}h94M${d + 3} ${yy + 15}h94M${d + 3} ${yy + 20}h94" stroke="#07090a" stroke-width="1.8" stroke-dasharray="7 2.5"/>`; }).join("")}<ellipse cx="52" cy="-119" rx="40" ry="5" fill="#0a0c0e"/><ellipse cx="52" cy="-119" rx="26" ry="3" fill="#555e66"/></g>`;
+      const zoc = chico ? 92 : 150;
+      escena.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      escena.innerHTML = `<defs>
+        <linearGradient id="e-muro" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#f6f8f9"/><stop offset=".6" stop-color="#e6ebee"/><stop offset="1" stop-color="#ccd5db"/></linearGradient>
+        <pattern id="e-onda" width="${ond}" height="10" patternUnits="userSpaceOnUse"><rect width="${ond}" height="10" fill="none"/><rect x="0" width="2" height="10" fill="#8c9aa5" opacity=".26"/><rect x="2" width="6" height="10" fill="#fff" opacity=".5"/><rect x="14" width="8" height="10" fill="#93a1ac" opacity=".08"/></pattern>
+        <linearGradient id="e-piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99a3aa"/><stop offset="1" stop-color="#bfc7cc"/></linearGradient>
+        <linearGradient id="e-rojo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5323a"/><stop offset="1" stop-color="#b5111a"/></linearGradient>
+        <linearGradient id="e-goma" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#101316"/><stop offset=".35" stop-color="#434b52"/><stop offset="1" stop-color="#0c0e10"/></linearGradient>
+        <linearGradient id="e-azul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b93dd"/><stop offset=".35" stop-color="#1d5fa8"/><stop offset="1" stop-color="#103d70"/></linearGradient>
+        <linearGradient id="e-cromo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#87919a"/></linearGradient>
+        <radialGradient id="e-luz"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <pattern id="e-diam" width="9" height="5" patternUnits="userSpaceOnUse"><path d="M1 4l3-3M5.5 1l3 3" stroke="#a87804" stroke-width="1.3"/></pattern>
+        <pattern id="e-raya" width="34" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="34" height="12" fill="#f2b51d"/><rect width="17" height="12" fill="#22282d"/></pattern>
+        <filter id="e-bl" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+        <rect width="${w}" height="${h}" fill="url(#e-muro)"/>
+        <g data-capa="-10"><rect x="-30" width="${w + 60}" height="${piso}" fill="url(#e-onda)"/>
+          <rect x="-30" y="${piso - zoc}" width="${w + 60}" height="${zoc}" fill="#c3ccd2"/><path d="M-30 ${piso - zoc}h${w + 60}" stroke="#1d5fa8" stroke-width="9"/><path d="M-30 ${piso - zoc + 5}h${w + 60}" stroke="#103d70" stroke-opacity=".4" stroke-width="1.5"/></g>
+        <ellipse id="e-foco" rx="${w * .34}" ry="${h * .5}" fill="url(#e-luz)"/>
+        ${chico ? "" : `<g data-capa="-16"><rect x="${w - 262}" y="26" width="214" height="${152}" rx="5" fill="#78858f" opacity=".35" transform="translate(5 8)"/><rect x="${w - 262}" y="26" width="214" height="152" rx="5" fill="#fff" stroke="#b8c3cb"/><image href="fotos/logo.webp" x="${w - 246}" y="38" width="182" height="128"/></g>`}
+        <rect y="${piso}" width="${w}" height="${h - piso}" fill="url(#e-piso)"/><path d="M0 ${piso}h${w}" stroke="#6b757d"/>
+        <path d="M${w * .1} ${h}L${w * .3} ${piso}M${w * .9} ${h}L${w * .8} ${piso}" stroke="#87929a" stroke-width="1.5"/>
+        <rect y="${piso + (chico ? 46 : 78)}" width="${w}" height="${chico ? 8 : 12}" fill="url(#e-raya)"/>
+        <g data-capa="-6">${chico ? "" : carro(cx - 262 * k - 74, piso - 176, .98) + neumaticos(w - 92, piso + 8, .9)}</g>
+        <g data-capa="8"><ellipse id="e-sombra" cx="${cx}" cy="${piso + 20}" fill="#11171c" filter="url(#e-bl)"/><g id="e-lift"></g><g id="e-auto">${auto("h")}</g></g>`;
+      dibujarAlza();
+    }
+    function dibujarAlza() {
+      if (!E) return;
+      const { k, piso, cx, max, w } = E, H = 16 * k + alza * max, base = piso + 22, techo = base - 9 - H, L = 128 * k, brazo = (x, s) => {
+        const med = Math.sqrt(Math.max(1, (L * L - H * H))) / 2, y0 = base - 9, y1 = techo + 8, g = 10 * k;
+        const barra = (xa, ya, xb, yb, o) => `<path d="M${xa} ${ya}L${xb} ${yb}" stroke="#0d3158" stroke-width="${g + 2}" stroke-linecap="round"/><path d="M${xa} ${ya}L${xb} ${yb}" stroke="${o ? "#184f8d" : "#2a74c4"}" stroke-width="${g}" stroke-linecap="round"/><path d="M${xa} ${ya - g * .24}L${xb} ${yb - g * .24}" stroke="#8fc1f3" stroke-opacity="${o ? .25 : .7}" stroke-width="1.6" stroke-linecap="round"/>`;
+        const pin = (a, b) => `<circle cx="${a}" cy="${b}" r="${g * .34}" fill="url(#e-cromo)" stroke="#0d3158"/>`;
+        return barra(x + med, y0, x - med, y1, 1) + `<path d="M${x - med * .55} ${y0}L${x + med * .3} ${(y0 + y1) / 2 - H * .12}" stroke="#23292f" stroke-width="${g * .9}" stroke-linecap="round"/><path d="M${x - med * .1} ${y0 - (H * .33)}L${x + med * .36} ${(y0 + y1) / 2 - H * .16}" stroke="#dfe4e8" stroke-width="${g * .45}" stroke-linecap="round"/>` + barra(x - med, y0, x + med, y1, 0) + pin(x, (y0 + y1) / 2) + pin(x - med, y0) + pin(x + med, y0) + pin(x - med, y1) + pin(x + med, y1);
+      };
+      const an = 372 * k, xi = cx - an / 2 + 2 * k;
+      $("e-lift").innerHTML = `<rect x="${xi + 20}" y="${base - 6}" width="${an - 40}" height="11" rx="3" fill="url(#e-azul)" stroke="#0d3158"/>${brazo(cx - 92 * k)}${brazo(cx + 92 * k)}
+        <path d="M${xi} ${techo + 2}l${-30 * k} ${Math.min(13 * k + H * .22, 34 * k)}l${3 * k} ${5 * k}l${29 * k} ${-Math.min(9 * k + H * .22, 28 * k)}z" fill="#f2b51d" stroke="#8a6205"/>
+        <rect x="${xi}" y="${techo}" width="${an}" height="${11 * k}" rx="2" fill="url(#e-azul)" stroke="#0d3158"/><rect x="${xi}" y="${techo - 4}" width="${an}" height="7" rx="1.5" fill="#f2b51d" stroke="#8a6205" stroke-width=".8"/><rect x="${xi + 2}" y="${techo - 3}" width="${an - 4}" height="5" fill="url(#e-diam)"/><rect x="${xi + an - 5 * k}" y="${techo - 15 * k}" width="${5 * k}" height="${15 * k}" rx="1.5" fill="#f2b51d" stroke="#8a6205"/>`;
+      $("e-auto").setAttribute("transform", `translate(${cx - 300 * k} ${techo - 4 - 319 * k}) scale(${k})`);
+      const so = $("e-sombra"); so.setAttribute("rx", 250 * k * (1 - alza * .12)); so.setAttribute("ry", 11 * k); so.setAttribute("opacity", .5 - alza * .2);
+      const dx = mx - .5;
+      escena.querySelectorAll("[data-capa]").forEach(c => c.setAttribute("transform", `translate(${(dx * c.dataset.capa).toFixed(2)} 0)`));
+      const f = $("e-foco"); f.setAttribute("cx", w * (.42 + dx * .7)); f.setAttribute("cy", E.h * (.3 + (my - .5) * .5));
+    }
+    let moviendo = false;
+    function animar() {
+      mx += (mxM - mx) * .1; my += (myM - my) * .1; alza += (alzaMeta - alza) * .075; dibujarAlza();
+      if (Math.abs(mxM - mx) + Math.abs(myM - my) + Math.abs(alzaMeta - alza) > .003) requestAnimationFrame(animar); else moviendo = false;
+    }
+    const despertar = () => { if (!moviendo && !sinMovimiento) { moviendo = true; requestAnimationFrame(animar); } };
+    armarEscena(); new ResizeObserver(armarEscena).observe(hero);
+    setTimeout(despertar, 300);
+    if (matchMedia("(pointer: fine)").matches) {
+      hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mxM = (e.clientX - r.left) / r.width; myM = (e.clientY - r.top) / r.height; despertar(); });
+      hero.addEventListener("pointerleave", () => { mxM = myM = .5; despertar(); });
+    }
+
+    // ===== Servicios (los once de su web) =====
+    const SERVICIOS = [["Mantención por kilometraje", "rampa-atras"], ["Frenos y embragues", "frenos"], ["Tren delantero", "mecanico"], ["Amortiguadores y homocinéticas", "abajo"], ["Alineación y balanceo", "rueda"], ["Aceite, filtros y correas", "capo"], ["Alternadores y motores de partida", "capo"], ["Electricidad y scanner", "galpon"], ["Limpieza de inyectores y cuerpo de aceleración", "capo"], ["Bombas y cremalleras hidráulicas", "perfil"], ["Revisión por compra", "elevadores"]];
+    $("serv-lista").innerHTML = SERVICIOS.map(([n, f]) => `<li><button type="button" data-pedir="${n}" data-foto="${f}">${n}<span>Agendar</span></button></li>`).join("");
+    $("serv-foto").innerHTML = [...new Set(SERVICIOS.map(s => s[1]))].map((f, i) => `<img src="fotos/${f}.webp" alt="" loading="lazy" data-f="${f}"${i ? "" : ' class="ver"'}>`).join("");
+    ["pointerover", "focusin"].forEach(ev => $("serv-lista").addEventListener(ev, e => { const b = e.target.closest("[data-foto]"); if (b) $("serv-foto").querySelectorAll("img").forEach(i => i.classList.toggle("ver", i.dataset.f === b.dataset.foto)); }));
+
+    // ===== Tablero =====
+    const tr = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+    const txt = (t, y = 28.5, s = 13) => `<text x="24" y="${y}" text-anchor="middle" font-family="Saira" font-weight="800" font-size="${s}" fill="currentColor">${t}</text>`;
+    const LUCES = [
+      ["motor", "Motor", "#ffb21e", `<path ${tr} d="M12 18h5l4-4h10l4 5h3v-3h4v16h-4v-3h-3l-4 5H19l-5-5h-2zM8 18v12M22 14V9M17 9h11"/>`, "Luz de motor", "Tráelo pronto", "El computador del auto detectó una falla. El scanner permite leer el código y saber por dónde partir. Si la luz parpadea, baja la velocidad y no lo exijas.", "Electricidad y scanner", 0],
+      ["aceite", "Aceite", "#ff4a51", `<path ${tr} d="M5 20l8 3h15l12-6-9 15H13V23M17 23v-5h8v5M13 18h16M5 20l3 6"/><path fill="currentColor" d="M42 23q3.5 5 0 7-3.5-2 0-7z"/>`, "Presión de aceite", "Detente y apaga el motor", "Seguir andando puede dañar el motor. Detente en un lugar seguro, revisa el nivel de aceite y escríbenos antes de volver a partir.", "Aceite, filtros y correas", 1],
+      ["bateria", "Batería", "#ff4a51", `<path ${tr} d="M7 16h34v20H7zM13 16v-5h6v5M29 16v-5h6v5M12 25h7M29 25h7M32.5 21.500v7"/>`, "Carga de batería", "Puede dejarte detenido", "La batería no está cargando. Puede ser el alternador o su correa. Apaga lo que no necesites y ven directo.", "Alternadores y motores de partida", 1],
+      ["frenos", "Frenos", "#ff4a51", `<circle ${tr} cx="24" cy="24" r="13"/><path ${tr} d="M7 13q-6 11 0 22M41 13q6 11 0 22M24 17v8"/><circle cx="24" cy="30.5" r="2" fill="currentColor"/>`, "Sistema de frenos", "No lo dejes para después", "Primero revisa que el freno de mano esté suelto. Si la luz sigue, puede faltar líquido o haber desgaste. Si el pedal se siente distinto, no manejes.", "Frenos y embragues", 1],
+      ["abs", "ABS", "#ffb21e", `<circle ${tr} cx="24" cy="24" r="13"/><path ${tr} d="M7 13q-6 11 0 22M41 13q6 11 0 22"/>${txt("ABS", 28, 11)}`, "Frenos ABS", "Tráelo pronto", "El freno normal puede seguir funcionando, pero sin la ayuda del ABS en una frenada fuerte. Hay que leer la falla con scanner.", "Electricidad y scanner", 0],
+      ["direccion", "Dirección", "#ffb21e", `<circle ${tr} cx="20" cy="24" r="13"/><circle cx="20" cy="24" r="3.5" fill="currentColor"/><path ${tr} d="M7.5 22q12-5 25 0M20 27v10M42 14v12"/><circle cx="42" cy="33" r="2.2" fill="currentColor"/>`, "Dirección asistida", "Tráelo pronto", "El volante puede ponerse duro. Revisamos la bomba, la cremallera y el sistema de asistencia.", "Bombas y cremalleras hidráulicas", 0],
+      ["neumatico", "Neumático", "#ffb21e", `<path ${tr} d="M15 9q-10 14 0 27h18q10-13 0-27M15 36v3M21 36v3M27 36v3M33 36v3M24 15v11"/><circle cx="24" cy="31" r="2" fill="currentColor"/>`, "Presión de neumáticos", "Revisa la presión hoy", "Infla según la etiqueta de la puerta del conductor. Si el desgaste es disparejo, conviene revisar la alineación.", "Alineación y balanceo", 0]
+    ].map(([id, n, c, svg, t, u, d, s, alta]) => ({ id, n, c, svg, t, u, d, s, alta }));
+    const RAROS = [
+      ["Vibra el volante", "Puede ser balanceo o desgaste en el tren delantero.", "Alineación y balanceo"], ["Se va hacia un lado", "Suele ser alineación, y a veces un freno que queda apretado.", "Alineación y balanceo"],
+      ["Suena al doblar", "Un clac clac al girar suele venir de las homocinéticas.", "Amortiguadores y homocinéticas"], ["Chilla al frenar", "Puede ser desgaste de pastillas. Mejor revisarlo antes de que dañe el disco.", "Frenos y embragues"],
+      ["Cuesta pasar los cambios", "Puede ser el embrague.", "Frenos y embragues"], ["Rebota en los lomos de toro", "Los amortiguadores pueden estar gastados.", "Amortiguadores y homocinéticas"], ["Le cuesta partir", "Puede ser la batería, el motor de partida o el alternador.", "Alternadores y motores de partida"]
+    ];
+    const KM = [[10000, "Aceite y filtro de aceite"], [10000, "Alineación y balanceo"], [20000, "Filtro de aire"], [20000, "Revisión de frenos"], [40000, "Limpieza de inyectores"], [40000, "Revisión de amortiguadores"], [60000, "Revisión de correas"]];
+    const reloj = (cx, max, paso, sub, unidad, id, rojo) => {
+      let s = ""; const n = max / paso * sub;
+      for (let i = 0; i <= n; i++) { const a = (-210 + i / n * 240) * Math.PI / 180, may = i % sub === 0, r0 = may ? 112 : 120, C = Math.cos(a), N = Math.sin(a); s += `<path d="M${(cx + C * r0).toFixed(1)} ${(168 + N * r0).toFixed(1)}L${(cx + C * 130).toFixed(1)} ${(168 + N * 130).toFixed(1)}" stroke="${rojo && i / n >= rojo ? "#ff4a51" : "#f0f4f7"}" stroke-width="${may ? 4 : 1.6}"/>`; if (may) s += `<text x="${(cx + C * 91).toFixed(1)}" y="${(168 + N * 91 + 7).toFixed(1)}" text-anchor="middle" font-size="${max > 99 ? 15.5 : 21}" font-weight="600" fill="#f0f4f7">${i / sub * paso}</text>`; }
+      return `<circle cx="${cx}" cy="168" r="147" fill="url(#t-cara)" stroke="url(#t-aro)" stroke-width="6"/>${s}<text x="${cx}" y="232" text-anchor="middle" font-size="16" fill="#aeb9c3">${unidad}</text><g class="aguja" id="${id}" style="transform-origin:${cx}px 168px"><path d="M${cx - 5} 186L${cx - 2} 48h4L${cx + 5} 186z" fill="#ff3b30"/></g><circle cx="${cx}" cy="168" r="19" fill="url(#t-centro)" stroke="#0a0c0e" stroke-width="2"/>`;
+    };
+    $("relojes").innerHTML = `<svg viewBox="0 0 900 322" role="img" aria-label="Tablero de un auto"><defs><radialGradient id="t-cara"><stop offset="0" stop-color="#232a31"/><stop offset=".8" stop-color="#0c0f12"/><stop offset="1" stop-color="#050708"/></radialGradient><linearGradient id="t-aro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdd5db"/><stop offset=".5" stop-color="#59636c"/><stop offset="1" stop-color="#a4aeb6"/></linearGradient><radialGradient id="t-centro" cx=".4" cy=".3"><stop offset="0" stop-color="#5d666e"/><stop offset="1" stop-color="#15191d"/></radialGradient></defs>
+      ${reloj(172, 8, 1, 5, "x1000 rpm", "ag-rpm", .8125)}${reloj(728, 220, 20, 2, "km/h", "ag-vel")}
+      <rect x="350" y="66" width="200" height="196" rx="12" fill="#02060a" stroke="#333c45" stroke-width="2"/><text id="t-1" x="450" y="112" text-anchor="middle" font-size="19" fill="#9fc4ea"></text><text id="t-2" x="450" y="172" text-anchor="middle" font-size="38" font-weight="700" fill="#fff"></text><text id="t-3" x="450" y="224" text-anchor="middle" font-size="17" fill="#9fc4ea"></text></svg>`;
+    $("testigos").innerHTML = LUCES.map(l => `<button type="button" data-luz="${l.id}" aria-pressed="false" style="--c:${l.c}"><svg viewBox="0 0 48 48" aria-hidden="true">${l.svg}</svg>${l.n}</button>`).join("");
+    $("sintomas").innerHTML = RAROS.map((r, i) => `<button type="button" data-raro="${i}" aria-pressed="false">${r[0]}</button>`).join("");
+    const pantalla = (a, b, c, rpm, vel) => { ["t-1", "t-2", "t-3"].forEach((id, i) => $(id).textContent = [a, b, c][i]); $("ag-rpm").style.transform = `rotate(${-120 + rpm / 8 * 240}deg)`; $("ag-vel").style.transform = `rotate(${-120 + vel / 220 * 240}deg)`; };
+    const pedirBtn = s => `<button type="button" class="btn btn-blanco" data-pedir="${s}">Agendar esta revisión</button>`;
+    const marcar = (luz, raro) => { document.querySelectorAll("[data-luz]").forEach(b => b.setAttribute("aria-pressed", b.dataset.luz === luz)); document.querySelectorAll("[data-raro]").forEach(b => b.setAttribute("aria-pressed", b.dataset.raro === String(raro))); };
+    function verLuz(id) {
+      const l = LUCES.find(x => x.id === id); marcar(id);
+      pantalla("Atención", l.n, l.alta ? "Luz roja" : "Luz amarilla", l.alta ? 0 : .9, 0);
+      $("lectura").innerHTML = `<span class="urgencia${l.alta ? " alta" : ""}">${l.u}</span><h3>${l.t}</h3><p>${l.d}</p><p>Servicio: <b>${l.s}</b></p>${pedirBtn(l.s)}`;
+    }
+    function verRaro(i) {
+      const [n, d, s] = RAROS[i]; marcar(null, i); pantalla("Sin luces", "Revisar", "en el taller", 2.2, 60);
+      $("lectura").innerHTML = `<h3>${n}</h3><p>${d}</p><p>Servicio: <b>${s}</b></p>${pedirBtn(s)}`;
+    }
+    function verKm() {
+      const v = +$("km").value, f = n => n.toLocaleString("es-CL"), toca = KM.filter(([c]) => v % c === 0);
+      $("km").setAttribute("aria-valuetext", f(v) + " kilómetros");
+      pantalla("Odómetro", f(v), "kilómetros", 2.4, 80);
+      $("lectura").innerHTML = `<h3>A los ${f(v)} km</h3><ul>${toca.map(([c, n]) => `<li>${n}<span>cada ${f(c)} km</span></li>`).join("")}</ul><p style="font-size:.92rem">Referencia general: manda el manual de tu auto. La pauta del taller va en la versión final.</p><button type="button" class="btn btn-blanco" data-pedir="Mantención por kilometraje" data-km="${f(v)}">Agendar mantención</button>`;
+    }
+    $("testigos").addEventListener("click", e => { const b = e.target.closest("[data-luz]"); if (b) verLuz(b.dataset.luz); });
+    $("sintomas").addEventListener("click", e => { const b = e.target.closest("[data-raro]"); if (b) { verRaro(b.dataset.raro); $("lectura").scrollIntoView({ block: "nearest", behavior: sinMovimiento ? "auto" : "smooth" }); } });
+    $("km").addEventListener("input", verKm);
+    document.querySelectorAll("[data-modo]").forEach(b => b.addEventListener("click", () => {
+      const km = b.dataset.modo === "km"; document.querySelectorAll("[data-modo]").forEach(o => o.setAttribute("aria-selected", o === b));
+      $("caja-km").hidden = !km; $("testigos").hidden = $("raros").hidden = km; km ? verKm() : verLuz("motor");
+    }));
+    verLuz("motor");
+
+    // ===== Fotos =====
+    const FOTOS = [["recepcion", "Recepción de Lo Arrieta", 1100, 619], ["rampa", "Camioneta en el elevador de tijera", 801, 1000], ["galpon", "Interior del taller", 1080, 608], ["mecanico", "Mecánico ajustando el elevador", 802, 1000], ["alto", "Auto en el elevador de dos columnas", 1100, 619], ["frenos", "Freno a la vista durante una reparación", 806, 1000], ["sala", "Oficina de atención", 1080, 608], ["tijera", "Auto en altura", 801, 1000], ["abajo", "Revisión por debajo", 1100, 619], ["capo", "Revisión del motor", 806, 1000]];
+    $("tira").innerHTML = FOTOS.map((f, i) => `<button type="button" data-ver="${i}" aria-label="Ver en grande: ${f[1]}"><img src="fotos/${f[0]}.webp" alt="${f[1]}" width="${f[2]}" height="${f[3]}" loading="lazy"></button>`).join("");
+    const grande = $("foto-grande");
+    $("tira").addEventListener("click", e => { const b = e.target.closest("[data-ver]"); if (!b) return; const f = FOTOS[b.dataset.ver], i = grande.querySelector("img"); i.src = `fotos/${f[0]}.webp`; i.alt = f[1]; grande.querySelector("span").textContent = f[1]; grande.showModal(); });
+    grande.addEventListener("click", e => { if (e.target === grande || e.target.closest("button")) grande.close(); });
+
+    // ===== Agendar =====
+    const FERIADOS = ["01-01", "05-01", "09-18", "09-19", "12-25"];
+    const DIAS = (() => {
+      const p = ahoraStgo(), base = new Date(Date.UTC(+p.year, p.month - 1, +p.day, 12)), out = [];
+      for (let i = 0; out.length < 6; i++) { const d = new Date(+base + i * 864e5), w = d.getUTCDay(), md = d.toISOString().slice(5, 10); if (w === 0 || FERIADOS.includes(md) || (i === 0 && +p.hour >= (w === 6 ? 11 : 16))) continue; const f = o => d.toLocaleDateString("es-CL", { ...o, timeZone: "UTC" }); out.push({ sab: w === 6, corto: f({ weekday: "short" }).replace(".", ""), num: f({ day: "numeric", month: "short" }), largo: f({ weekday: "long", day: "numeric", month: "long" }), tarde: i === 0 && +p.hour >= 11 }); }
+      return out;
+    })();
+    const cita = { servicio: SERVICIOS[0][0], dia: 0, bloque: 0 };
+    const bloques = () => { const d = DIAS[cita.dia]; return d.sab ? ["Mañana, 9:00 a 13:00"] : d.tarde ? ["Tarde, 13:00 a 18:00"] : ["Mañana, 9:00 a 13:00", "Tarde, 13:00 a 18:00"]; };
+    const mensaje = () => { const n = $("f-nombre").value.trim(), a = $("f-auto").value.trim(); return `Hola${n ? ", soy " + n : ""}. Quiero agendar una hora.\nServicio: ${cita.servicio}${cita.km ? ` (${cita.km} km)` : ""}\nDía: ${DIAS[cita.dia].largo}\nHorario: ${bloques()[cita.bloque].toLowerCase()}${a ? "\nAuto: " + a : ""}`; };
+    function pintarCita() {
+      cita.bloque = Math.min(cita.bloque, bloques().length - 1); $("f-servicio").value = cita.servicio;
+      $("dias").innerHTML = DIAS.map((d, i) => `<button type="button" data-d="${i}" aria-pressed="${i === cita.dia}">${d.corto}<small>${d.num}</small></button>`).join("");
+      $("bloques").innerHTML = bloques().map((b, i) => `<button type="button" data-b="${i}" aria-pressed="${i === cita.bloque}">${b}</button>`).join("");
+      $("burbuja").textContent = mensaje();
+    }
+    $("f-servicio").innerHTML = SERVICIOS.map(s => `<option>${s[0]}</option>`).join("");
+    $("f-servicio").addEventListener("change", e => { cita.servicio = e.target.value; cita.km = ""; pintarCita(); });
+    $("dias").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) { cita.dia = +b.dataset.d; pintarCita(); $("dias").querySelector('[aria-pressed="true"]').focus(); } });
+    $("bloques").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (b) { cita.bloque = +b.dataset.b; pintarCita(); $("bloques").querySelector('[aria-pressed="true"]').focus(); } });
+    ["f-nombre", "f-auto"].forEach(id => $(id).addEventListener("input", () => { $("burbuja").textContent = mensaje(); }));
+    document.addEventListener("click", e => { const b = e.target.closest("[data-pedir]"); if (!b) return; cita.servicio = b.dataset.pedir; cita.km = b.dataset.km || ""; pintarCita(); $("agendar").scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth" }); });
+    $("form").addEventListener("submit", e => {
+      e.preventDefault();
+      mostrarToast("Esto es una demo: en la versión final, este mensaje se abre en el WhatsApp de Lo Arrieta.");
+      // Versión final:
+      // window.open("https://wa.me/56982424414?text=" + encodeURIComponent(mensaje()), "_blank", "noopener");
+    });
+    pintarCita();
+
+    // ===== Horario en vivo (hora de Santiago) =====
+    function horario() {
+      const p = ahoraStgo(), dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), min = +p.hour * 60 + +p.minute, cierra = dia === 0 ? 0 : dia === 6 ? 780 : 1080, abierto = min >= 540 && min < cierra, est = $("estado");
+      est.classList.toggle("abierto", abierto);
+      est.lastElementChild.textContent = abierto ? `Abierto ahora, hasta las ${dia === 6 ? "13:00" : "18:00"}` : cierra && min < 540 ? "Cerrado, abrimos hoy a las 9:00" : `Cerrado, abrimos el ${dia === 6 || dia === 0 ? "lunes" : ["", "martes", "miércoles", "jueves", "viernes", "sábado"][dia]} a las 9:00`;
+      document.querySelectorAll(".horario tr").forEach(r => r.classList.toggle("hoy", r.dataset.dias.includes(dia)));
+    }
+    if (!captura) { horario(); setInterval(horario, 60000); }
+
+    // ===== Apariciones y contador =====
+    const elementos = document.querySelectorAll(".aparece");
+    if (captura) elementos.forEach(el => el.classList.add("visto"));
+    else { const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); } }), { threshold: .1 }); elementos.forEach(el => obs.observe(el)); }
+    if (!sinMovimiento) {
+      const obs = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; obs.disconnect(); const t0 = performance.now(), paso = t => { const k = limitar((t - t0) / 1300); $("anios").textContent = Math.round(ANIOS * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); });
+      obs.observe($("anios"));
+    }
+
+    // ===== Scroll: barra de avance, elevador y auto por dentro =====
+    const rx = $("rayosx"), pasos = $("dentro-pasos").children;
+    rx.innerHTML = auto("r", true) + `<rect x="98" y="319" width="404" height="5" fill="#f2b51d" stroke="#8a6205" stroke-width=".6"/><rect x="98" y="324" width="404" height="13" rx="1.5" fill="#1d5fa8" stroke="#0d3158" stroke-width=".8"/><path d="M99 326h402" stroke="#8fc1f3" stroke-opacity=".7"/>`;
+    const CAM = [[40, 150, 512, 195, 0, 0, 0, 0], [402, 196, 122, 92, 1, 0, .75, 1], [386, 236, 98, 90, 1, 1, 0, 0], [380, 200, 108, 106, 1, 1, 1, 0], [384, 202, 116, 66, 1, 1, .6, .8]];
+    let pend = false;
+    function alBajar() {
+      pend = false;
+      const total = document.documentElement.scrollHeight - innerHeight;
+      $("progreso").style.setProperty("--p", total > 0 ? (scrollY / total).toFixed(4) : 0);
+      if (!sinMovimiento && scrollY < hero.offsetHeight + 200) { const m = .42 + .58 * limitar(scrollY / (hero.offsetHeight * .6)); if (Math.abs(m - alzaMeta) > .002) { alzaMeta = m; despertar(); } }
+      const r = $("dentro-pasos").getBoundingClientRect(), a = captura ? .3 : limitar((innerHeight * (innerWidth <= 1000 ? .84 : .55) - r.top) / r.height) * 5, act = Math.min(4, Math.floor(a));
+      [...pasos].forEach((p, i) => p.classList.toggle("activo", i === act));
+      const q = limitar(a - .5, 0, 4), i = Math.min(3, Math.floor(q)), t = sinMovimiento ? Math.round(q - i) : suave(limitar((q - i - .2) / .6)), c = CAM[i].map((v, j) => v + (CAM[i + 1][j] - v) * t);
+      rx.setAttribute("viewBox", c.slice(0, 4).map(n => n.toFixed(2)).join(" "));
+      ["--x", "--f", "--s", "--p"].forEach((v, j) => rx.style.setProperty(v, c[4 + j].toFixed(3)));
+    }
+    addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(alBajar); } }, { passive: true });
+    addEventListener("resize", alBajar);
+    alBajar();
+
+    // ===== Comparador =====
+    const modal = document.getElementById("modal-comparar");
+    const comparador = document.getElementById("comparador");
+    const deslizador = document.getElementById("deslizador");
+    const imgAntes = document.getElementById("img-antes");
+    const imgAhora = document.getElementById("img-ahora");
+    const btnCerrar = document.getElementById("cerrar-comparar");
+    const leyenda = document.getElementById("leyenda");
+    let ultimoFoco = null;
+    const ajustarLeyenda = () => { leyenda.style.width = comparador.offsetWidth + "px"; };
+    window.addEventListener("resize", ajustarLeyenda);
+    const moverDivisor = valor => comparador.style.setProperty("--pos", valor + "%");
+    deslizador.addEventListener("input", () => moverDivisor(deslizador.value));
+    function abrirComparar(e) {
+      ultimoFoco = e?.currentTarget || document.activeElement;
+      modal.classList.add("abierto");
+      document.body.classList.add("modal-abierto");
+      ajustarLeyenda();
+      const pasosDiv = [50, 30, 70, 50];
+      let i = 0;
+      const animados = comparador.querySelectorAll("img, .divisor");
+      animados.forEach(el => el.style.transition = "clip-path .35s ease, left .35s ease");
+      const intervalo = setInterval(() => {
+        if (i >= pasosDiv.length) { clearInterval(intervalo); animados.forEach(el => el.style.transition = ""); return; }
+        deslizador.value = pasosDiv[i]; moverDivisor(pasosDiv[i]); i++;
+      }, 380);
+      btnCerrar.focus();
+    }
+    function cerrarComparar() {
+      modal.classList.remove("abierto");
+      document.body.classList.remove("modal-abierto");
+      if (ultimoFoco) ultimoFoco.focus();
+    }
+    document.querySelectorAll("[data-abrir-comparar]").forEach(b => b.addEventListener("click", abrirComparar));
+    btnCerrar.addEventListener("click", cerrarComparar);
+    modal.addEventListener("click", e => { if (e.target === modal) cerrarComparar(); });
+    document.addEventListener("keydown", e => {
+      if (!modal.classList.contains("abierto")) return;
+      if (e.key === "Escape") cerrarComparar();
+      if (e.key === "Tab") {
+        const focos = modal.querySelectorAll("button, input");
+        const primero = focos[0], ultimo = focos[focos.length - 1];
+        if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+      }
+    });
+    document.querySelectorAll("[data-vista]").forEach(tab => tab.addEventListener("click", () => {
+      const vista = tab.dataset.vista;
+      document.querySelectorAll("[data-vista]").forEach(t => t.setAttribute("aria-selected", t === tab));
+      comparador.className = "comparador " + vista;
+      imgAntes.src = `comparar/antes-${vista}.png`;
+      imgAhora.src = `comparar/ahora-${vista}.png`;
+      ajustarLeyenda();
+    }));
+  </script>
+</body>
+</html>

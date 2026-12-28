@@ -9,6 +9,23 @@ const SITIO = "https://www.benedettowebs.cl";
 // whatsapp: número sin "+" ni espacios (vacío si no lo tenemos todavía)
 const DEMOS = [
   {
+    id: "automotriz-lo-arrieta",
+    negocio: "Automotriz Lo Arrieta",
+    rubro: "Taller mecánico",
+    direccion: "Av. José Arrieta 5787, Peñalolén",
+    caso: "Web básica: automotrizloarrieta.cl, sin descripción para Google y solo con teléfonos para agendar",
+    whatsapp: "56982424414",
+    creada: "2026-12-28",
+    mensaje: `Hola, ¿cómo están? Soy Santiago Benedetto, de La Reina, y hago páginas web para negocios del sector con BenedettoWebs.
+
+Les escribo porque vi automotrizloarrieta.cl. Trabajan desde 1978, atienden todas las marcas y están a pasos del metro Los Orientales, pero la página no lo aprovecha: en la pestaña y en Google aparece solo como "automotrizloarrieta", sin descripción, y para pedir hora hay que llamar o escribir desde cero.
+
+Así que les armé una propuesta con su información y sus fotos: el cliente toca la luz que se le encendió en el tablero y ve qué servicio necesita; un auto que se muestra por dentro explica motor, frenos, tren delantero y electricidad; y la hora se pide por WhatsApp con el servicio, el día y el auto ya escritos. También están los once servicios, el horario con "abierto ahora" y el mapa.
+
+En la demo hay un botón abajo que dice "Comparar". Ahí pueden ver la página de hoy y la nueva lado a lado, en celular y en computador.`,
+    seguimiento: "Hola de nuevo. ¿Alcanzaron a ver la propuesta para Lo Arrieta? Si quieren, paso por el taller y se las muestro en 5 minutos. Las páginas parten en $30.000, pago único, y pueden seguir usando su mismo dominio, automotrizloarrieta.cl."
+  },
+  {
     id: "vidrieria-alustyl",
     negocio: "Vidriería Alustyl",
     rubro: "Vidriería y cierres de terraza",
