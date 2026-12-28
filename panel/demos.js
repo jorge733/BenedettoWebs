@@ -18,7 +18,7 @@ const DEMOS = [
     creada: "2026-12-28",
     mensaje: `Hola, ¿cómo están? Soy Santiago Benedetto, de La Reina, y hago páginas web para negocios del sector con BenedettoWebs.
 
-Les escribo porque vi automotrizloarrieta.cl. Trabajan desde 1978, atienden todas las marcas y están a pasos del metro Los Orientales, pero la página no lo aprovecha: en la pestaña y en Google aparece solo como "automotrizloarrieta", sin descripción, y para pedir hora hay que llamar o escribir desde cero.
+Les escribo porque vi automotrizloarrieta.cl. Trabajan desde 1978, atienden todas las marcas y están a pasos del metro Los Orientales, pero la página no lo aprovecha: el título es solo "automotrizloarrieta", no tiene descripción para Google y para pedir hora hay que llamar o escribir desde cero.
 
 Así que les armé una propuesta con su información y sus fotos: el cliente toca la luz que se le encendió en el tablero y ve qué servicio necesita; un auto que se muestra por dentro explica motor, frenos, tren delantero y electricidad; y la hora se pide por WhatsApp con el servicio, el día y el auto ya escritos. También están los once servicios, el horario con "abierto ahora" y el mapa.
 
