@@ -9,6 +9,23 @@ const SITIO = "https://www.benedettowebs.cl";
 // whatsapp: número sin "+" ni espacios (vacío si no lo tenemos todavía)
 const DEMOS = [
   {
+    id: "vidrieria-alustyl",
+    negocio: "Vidriería Alustyl",
+    rubro: "Vidriería y cierres de terraza",
+    direccion: "Av. Holanda 2911, Ñuñoa",
+    caso: "Web anticuada: alustyl.cl, con fotos de 2019 y una sección de COVID-19",
+    whatsapp: "56983777641",
+    creada: "2026-12-28",
+    mensaje: `Hola, ¿cómo están? Soy Santiago Benedetto, de La Reina, y hago páginas web para negocios del sector con BenedettoWebs.
+
+Les escribo porque vi alustyl.cl. Tienen más de 25 años de experiencia, dos sucursales y muchos trabajos para mostrar, pero la página se quedó en el tiempo: todavía ofrece separación de ambientes por COVID-19 y para cotizar solo hay un formulario de correo.
+
+Así que les armé una propuesta con su información y sus fotos: el cliente arma su cierre de terraza, ventana, puerta o pizarra con medidas y lo ve dibujado a escala; la cotización queda lista para mandarla por WhatsApp con el tipo, las medidas y la comuna; los trabajos se filtran por terrazas, ventanas, locales e interiores; y están las dos sucursales con mapa y "abierto ahora" en vivo.
+
+En la demo hay un botón abajo que dice "Comparar". Ahí pueden ver la página de hoy y la nueva lado a lado, en celular y en computador.`,
+    seguimiento: "Hola de nuevo. ¿Alcanzaron a ver la propuesta para Alustyl? Si quieren, paso por la sucursal de Holanda y se las muestro en 5 minutos. Las páginas parten en $30.000, pago único, y pueden seguir usando su mismo dominio, alustyl.cl."
+  },
+  {
     id: "taller-de-la-kleta",
     negocio: "Taller de la Kleta",
     rubro: "Taller de bicicletas",

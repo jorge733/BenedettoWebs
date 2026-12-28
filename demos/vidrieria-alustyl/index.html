@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vidriería Alustyl · Cierres de terraza y vidrios en Ñuñoa y Providencia (demo)</title>
+  <meta name="description" content="Propuesta de sitio web para Vidriería Alustyl, Ñuñoa y Providencia. Demo hecha por BenedettoWebs.">
+  <link rel="canonical" href="https://www.benedettowebs.cl/demos/vidrieria-alustyl/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BenedettoWebs">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:url" content="https://www.benedettowebs.cl/demos/vidrieria-alustyl/">
+  <meta property="og:title" content="Vidriería Alustyl: así se vería su nueva página web">
+  <meta property="og:description" content="Propuesta de BenedettoWebs: arma tu vidrio con medidas, trabajos realizados, cotización por WhatsApp y las dos sucursales.">
+  <meta property="og:image" content="https://www.benedettowebs.cl/demos/vidrieria-alustyl/og.png">
+  <meta property="og:image:secure_url" content="https://www.benedettowebs.cl/demos/vidrieria-alustyl/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Demo de página web para Vidriería Alustyl, con un cierre de terraza frente a la cordillera.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vidriería Alustyl: así se vería su nueva página web">
+  <meta name="twitter:description" content="Propuesta de BenedettoWebs para Vidriería Alustyl, Ñuñoa y Providencia.">
+  <meta name="twitter:image" content="https://www.benedettowebs.cl/demos/vidrieria-alustyl/og.png">
+  <meta name="theme-color" content="#e6ebee">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='14' y='14' width='36' height='36' rx='3' transform='rotate(45 32 32)' fill='%231c5f8f'/%3E%3Cpath d='M18 24l8 17 8-17M34 41l7-17 7 17' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3C/svg%3E">
+  <link rel="preload" href="fuentes/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Red Hat Display"; src: url(fuentes/red-hat-display-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+    @font-face { font-family: "Red Hat Mono"; src: url(fuentes/red-hat-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+    :root {
+      --muro: #e6ebee;
+      --muro-2: #f4f7f8;
+      --linea: #c9d3d9;
+      --tinta: #14212b;
+      --suave: #4c5d69;
+      --azul: #1c5f8f;
+      --azul-osc: #124567;
+      --cielo: #a9d0e6;
+      --noche: #0e1a24;
+      --noche-2: #172734;
+      --mono: "Red Hat Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { font: 500 1rem/1.6 "Red Hat Display", system-ui, sans-serif; color: var(--tinta); background: var(--muro); -webkit-font-smoothing: antialiased; }
+    img, svg, canvas { display: block; max-width: 100%; }
+    [hidden] { display: none !important; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+    h1, h2, h3 { font-weight: 800; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+    h2 { font-size: clamp(2rem, 4.2vw, 3.3rem); }
+    .contenedor { width: min(1200px, 100% - 40px); margin-inline: auto; }
+    section { padding: 104px 0; }
+    main { overflow-x: clip; }
+    body.modal-abierto { overflow: hidden; }
+    .cabeza { max-width: 680px; margin-bottom: 44px; }
+    .cabeza p { color: var(--suave); font-size: 1.1rem; margin-top: 16px; }
+
+    .aviso-demo { background: var(--tinta); color: #dbe6ec; font-size: .86rem; text-align: center; padding: 8px 16px; }
+    .aviso-demo a, .aviso-demo button { color: var(--cielo); font-weight: 700; text-decoration: underline; background: none; border: 0; cursor: pointer; }
+
+    header { position: sticky; top: 0; z-index: 50; background: rgba(244, 247, 248, .97); border-bottom: 1px solid var(--linea); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 18px; }
+    .logo { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 1.2rem; letter-spacing: -.02em; line-height: 1; }
+    .logo small { display: block; font: 500 .72rem var(--mono); letter-spacing: 0; color: var(--suave); margin-top: 4px; }
+    .menu { display: flex; gap: 28px; font-weight: 600; font-size: .96rem; color: var(--suave); }
+    .menu a:hover { color: var(--tinta); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 6px; border: 1.5px solid transparent; font-weight: 700; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+    .btn:active { transform: translateY(1px); }
+    .btn-azul { background: var(--azul); color: #fff; }
+    .btn-azul:hover { background: var(--azul-osc); }
+    .btn-borde { border-color: var(--tinta); background: transparent; }
+    .btn-borde:hover { background: var(--tinta); color: #fff; }
+    .hamburguesa { display: none; background: none; border: 0; padding: 12px 8px; cursor: pointer; }
+    .hamburguesa span { display: block; width: 24px; height: 2px; background: var(--tinta); margin: 6px 0; }
+    .progreso { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--azul); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+    /* Portada: una sala con el cierre de terraza a la derecha */
+    .hero { position: relative; padding: 0; overflow: hidden; }
+    .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); min-height: clamp(600px, calc(100svh - 109px), 860px); padding-left: max(20px, calc((100vw - 1200px) / 2)); }
+    .captura .hero-grid { min-height: clamp(600px, calc(100svh - 72px), 860px); }
+    .hero-texto { padding: 48px 52px 150px 0; align-self: center; }
+    .hero h1 { font-size: clamp(2.7rem, min(5.1vw, 8.6vh), 4.7rem); font-weight: 900; }
+    .hero .lead { font-size: 1.16rem; color: var(--suave); max-width: 460px; margin: 22px 0 28px; }
+    .hero-botones { display: flex; flex-wrap: wrap; gap: 12px; }
+    .estado { display: inline-flex; align-items: center; gap: 9px; margin-top: 26px; font-weight: 600; font-size: .95rem; color: var(--suave); }
+    .estado i { width: 10px; height: 10px; border-radius: 50%; background: #8a98a2; }
+    .estado.abierto i { background: #21925a; animation: latir 2s infinite; }
+    @keyframes latir { 0% { box-shadow: 0 0 0 0 rgba(33, 146, 90, .5); } 70%, 100% { box-shadow: 0 0 0 9px rgba(33, 146, 90, 0); } }
+    .vano { position: relative; margin: 44px 0 112px; }
+    .mover-hojas { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; background: #fff; border: 0; border-radius: 6px; min-height: 46px; padding: 10px 18px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(14, 26, 36, .3); display: inline-flex; gap: 10px; align-items: center; white-space: nowrap; }
+
+    .cifras { background: var(--noche); color: #fff; padding: 34px 0; }
+    .cifras .contenedor { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; }
+    .cifras div div { display: flex; align-items: center; gap: 16px; }
+    .cifras strong { font-size: 2.9rem; font-weight: 900; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .cifras span.t { color: #b4c5d0; line-height: 1.3; max-width: 180px; }
+
+    /* Arma tu vidrio */
+    .armar { background: var(--muro-2); }
+    .armar-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: start; }
+    .armar-grid > * { min-width: 0; }
+    .plano { position: sticky; top: 92px; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; background: #dfe7eb; }
+    .plano svg { width: 100%; height: auto; }
+    .plano text { font: 600 17px "Red Hat Mono", monospace; fill: var(--tinta); }
+    .plano-pie { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #fff; padding: 14px 20px; border-top: 1px solid var(--linea); font-size: .95rem; }
+    .plano-pie b { font: 600 1rem var(--mono); }
+    .opciones { display: grid; gap: 24px; }
+    .opciones fieldset { border: 0; min-width: 0; }
+    .opciones legend, .campo > span { font-weight: 700; margin-bottom: 9px; display: block; }
+    .botones { display: flex; flex-wrap: wrap; gap: 8px; }
+    .botones button { min-height: 44px; padding: 8px 15px; border-radius: 6px; border: 1.5px solid var(--linea); background: #fff; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; }
+    .botones button:hover { border-color: var(--azul); }
+    .botones button[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
+    .muestra { width: 17px; height: 17px; border-radius: 50%; border: 1px solid rgba(20, 33, 43, .35); }
+    .medida { display: grid; grid-template-columns: 1fr auto; row-gap: 4px; font-weight: 700; }
+    .medida output { font: 600 1rem var(--mono); }
+    .medida input { grid-column: 1 / -1; width: 100%; height: 32px; accent-color: var(--azul); cursor: pointer; }
+    .nota { font-size: .9rem; color: var(--suave); }
+
+    /* Laminado */
+    .laminado { background: var(--noche); color: #fff; padding-bottom: 60px; }
+    .laminado .cabeza { margin-bottom: 0; }
+    .laminado .cabeza p, .lam-pasos p { color: #b4c5d0; }
+    .lam-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; }
+    .lam-grid > * { min-width: 0; }
+    .lam-visual { position: sticky; top: 96px; height: min(600px, 78vh); display: grid; place-items: center; perspective: 1400px; }
+    .capas { position: relative; width: min(340px, 58%); aspect-ratio: .78; transform-style: preserve-3d; transform: rotateX(calc(8deg * (1 - var(--g, 0)))) rotateY(calc(-42deg * (1 - var(--g, 0)))); }
+    .capa { position: absolute; inset: 0; border-radius: 4px; }
+    .capa.vidrio { background: linear-gradient(118deg, rgba(210, 236, 248, .34) 0 18%, rgba(210, 236, 248, .13) 18.4% 42%, rgba(210, 236, 248, .28) 42.4% 52%, rgba(210, 236, 248, .1) 52.4%); border: 2px solid rgba(214, 240, 250, .75); box-shadow: inset 0 0 40px rgba(169, 208, 230, .25); }
+    .capa.v1 { transform: translateZ(calc(-96px * (1 - var(--u, 0)) - 3px)); }
+    .capa.v2 { transform: translateZ(calc(96px * (1 - var(--u, 0)) + 3px)); }
+    .capa.film { background: rgba(255, 214, 140, calc(.34 - var(--u, 0) * .26)); border: 1.5px solid rgba(255, 220, 160, calc(.9 - var(--u, 0) * .5)); }
+    .capa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .grietas path { fill: none; stroke: #fff; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--i, 0)); }
+    .grietas .golpe { fill: rgba(255, 255, 255, .85); opacity: min(1, calc(var(--i, 0) * 4)); }
+    .lam-pasos { list-style: none; }
+    .lam-pasos li { min-height: 66vh; display: flex; flex-direction: column; justify-content: center; opacity: .32; transition: opacity .4s; }
+    .lam-pasos li.activo { opacity: 1; }
+    .lam-pasos h3 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); margin-bottom: 12px; }
+    .lam-pasos p { font-size: 1.1rem; max-width: 430px; }
+
+    /* Servicios */
+    .servicios { border-top: 1px solid var(--linea); }
+    .serv { display: grid; grid-template-columns: 190px 1fr 1.25fr auto; gap: 30px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--linea); }
+    .serv img { width: 190px; height: 124px; object-fit: cover; border-radius: 6px; }
+    .serv h3 { font-size: 1.45rem; letter-spacing: -.02em; line-height: 1.12; }
+    .serv p { color: var(--suave); }
+    .serv button { background: none; border: 0; border-bottom: 2px solid var(--azul); font-weight: 700; color: var(--azul); cursor: pointer; padding: 10px 0 4px; }
+    .serv button:hover { color: var(--azul-osc); }
+
+    /* Trabajos */
+    .trabajos { background: var(--muro-2); }
+    .trabajos .botones { margin-bottom: 24px; }
+    .mosaico { columns: 4; column-gap: 14px; }
+    .mosaico button { display: block; width: 100%; border: 0; padding: 0; margin-bottom: 14px; background: none; cursor: zoom-in; break-inside: avoid; border-radius: 6px; overflow: hidden; position: relative; }
+    .mosaico img { width: 100%; height: auto; transition: transform .5s; }
+    .mosaico button:hover img { transform: scale(1.04); }
+    .foto-grande { border: 0; background: none; margin: auto; max-width: min(960px, 94vw); padding: 0; color: #fff; }
+    .foto-grande::backdrop { background: rgba(10, 18, 25, .9); }
+    .foto-grande img { max-height: 78vh; width: auto; margin-inline: auto; border-radius: 6px; }
+    .foto-grande div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 12px; }
+    .foto-grande button { background: #fff; color: var(--tinta); border: 0; border-radius: 6px; min-height: 44px; padding: 8px 18px; font-weight: 700; cursor: pointer; }
+
+    /* Cotizar */
+    .cotizar-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+    .cotizar-grid > * { min-width: 0; }
+    .burbuja { margin-top: 28px; background: #d8f5d0; border-radius: 4px 14px 14px 14px; padding: 16px 18px; white-space: pre-line; overflow-wrap: anywhere; line-height: 1.5; box-shadow: 0 1px 2px rgba(20, 33, 43, .2); }
+    .form { background: #fff; border-radius: 10px; padding: 32px; display: grid; gap: 22px; }
+    .form fieldset { border: 0; min-width: 0; }
+    .form legend { font-weight: 700; margin-bottom: 9px; }
+    .form input[type=text] { width: 100%; min-height: 48px; border: 1.5px solid #9fb0ba; border-radius: 6px; padding: 10px 14px; background: #fff; }
+    .form .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    /* Sucursales */
+    .sucursales { background: var(--muro-2); }
+    .suc-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 36px; }
+    .suc-grid > * { min-width: 0; }
+    .suc { display: block; width: 100%; text-align: left; background: #fff; border: 1.5px solid var(--linea); border-radius: 10px; padding: 20px 22px; margin-bottom: 12px; cursor: pointer; }
+    .suc[aria-pressed="true"] { border-color: var(--azul); box-shadow: inset 0 0 0 1.5px var(--azul); }
+    .suc b { font-size: 1.25rem; display: block; letter-spacing: -.02em; }
+    .horario { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .horario td { padding: 9px 0; border-bottom: 1px solid var(--linea); }
+    .horario td:last-child { text-align: right; font: 600 .95rem var(--mono); }
+    .horario .hoy td { color: var(--azul); font-weight: 800; }
+    .suc-grid iframe { width: 100%; height: 100%; min-height: 460px; border: 0; border-radius: 10px; background: #d5dee3; }
+    .contactos { display: grid; gap: 6px; }
+    .contactos a { font-weight: 700; color: var(--azul); }
+    .contactos a:hover { text-decoration: underline; }
+
+    .faq { max-width: 860px; }
+    .faq details { border-bottom: 1px solid var(--linea); }
+    .faq summary { cursor: pointer; font-weight: 700; font-size: 1.13rem; padding: 20px 0; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--azul); font-size: 1.5rem; line-height: 1; transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { color: var(--suave); padding-bottom: 20px; max-width: 700px; }
+
+    footer { background: var(--noche); color: #b4c5d0; padding: 56px 0 100px; }
+    .pie { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-bottom: 30px; }
+    footer .logo, footer h3 { color: #fff; }
+    footer .logo small { color: #b4c5d0; }
+    footer h3 { font-size: 1rem; letter-spacing: 0; margin-bottom: 8px; }
+    footer a:hover { color: #fff; }
+    .creditos { border-top: 1px solid #2b3d4b; padding-top: 20px; font-size: .92rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .creditos a { color: var(--cielo); font-weight: 700; }
+
+    .wsp-flotante { position: fixed; right: 20px; bottom: 20px; width: 58px; height: 58px; border-radius: 50%; background: #1fae57; display: grid; place-items: center; z-index: 60; box-shadow: 0 8px 22px rgba(14, 26, 36, .3); }
+
+    /* Comparar */
+    .btn-comparar { position: fixed; left: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; min-height: 50px; background: var(--tinta); color: #fff; border: 2px solid #fff; border-radius: 999px; padding: 8px 20px 8px 14px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 22px rgba(14, 26, 36, .35); }
+    .modal { position: fixed; inset: 0; z-index: 100; background: rgba(10, 18, 25, .88); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal.abierto { display: flex; }
+    .modal-caja { background: #fff; border-radius: 12px; width: min(1100px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 26px; position: relative; }
+    .modal-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; padding-right: 54px; }
+    .modal-cabeza h2 { font-size: 1.8rem; }
+    .cerrar { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--muro); cursor: pointer; display: grid; place-items: center; }
+    .pestanas { display: inline-flex; background: var(--muro); border-radius: 8px; padding: 4px; }
+    .pestanas button { border: 0; background: none; font-weight: 700; padding: 9px 18px; border-radius: 6px; cursor: pointer; }
+    .pestanas button[aria-selected="true"] { background: var(--tinta); color: #fff; }
+    .leyenda { display: flex; justify-content: space-between; margin: 0 auto 10px; font-weight: 700; font-size: .9rem; max-width: 100%; }
+    .comparador { position: relative; margin-inline: auto; border-radius: 8px; overflow: hidden; user-select: none; touch-action: none; background: #ddd; box-shadow: 0 0 0 1px var(--linea); }
+    .comparador.escritorio { width: 100%; aspect-ratio: 1366 / 850; }
+    .comparador.movil { width: min(340px, 100%, calc((100vh - 260px) * .462)); min-width: 220px; aspect-ratio: 390 / 844; border-radius: 28px; border: 8px solid var(--tinta); }
+    .comparador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+    .comparador .antes { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+    .divisor { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 10px rgba(0, 0, 0, .4); pointer-events: none; }
+    .divisor span { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+    .comparador input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+    .comparador:focus-within .divisor span { outline: 3px solid var(--azul); }
+    .ayuda-comparar { text-align: center; color: var(--suave); font-size: .92rem; margin: 12px 0 20px; }
+    .mejoras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 28px; }
+    .mejora { border-top: 1px solid var(--linea); padding: 14px 0; font-size: .92rem; line-height: 1.45; }
+    .mejora b { display: block; font-size: 1rem; margin-bottom: 4px; }
+    .mejora span { display: block; color: var(--suave); }
+    .mejora .ahora-txt { color: #17683f; font-weight: 700; }
+
+    .toast { position: fixed; left: 50%; bottom: 92px; transform: translate(-50%, 200%); opacity: 0; background: var(--tinta); color: #fff; padding: 14px 20px; border-radius: 8px; z-index: 120; transition: transform .35s, opacity .35s; width: max-content; max-width: min(520px, calc(100% - 32px)); pointer-events: none; }
+    .toast.visible { transform: translate(-50%, 0); opacity: 1; }
+
+    .aparece { opacity: 0; transform: translateY(22px); transition: opacity .7s, transform .7s; }
+    .aparece.visto { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .aparece { opacity: 1; transform: none; transition: none; }
+      .estado i { animation: none !important; }
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+    .captura .aviso-demo, .captura .btn-comparar { display: none; }
+    .captura .aparece { transition: none; }
+    .captura .estado i { animation: none; }
+
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); padding: 0; min-height: 0 !important; }
+      .hero-texto { padding: 40px 20px 26px; }
+      .vano { height: 400px; margin: 0 20px 70px; }
+      .armar-grid, .cotizar-grid, .suc-grid { grid-template-columns: minmax(0, 1fr); }
+      .plano { top: 80px; z-index: 3; }
+      .lam-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .lam-visual { top: 72px; height: 340px; background: linear-gradient(var(--noche) 88%, transparent); z-index: 2; }
+      .capas { width: 190px; }
+      .lam-pasos li { min-height: 54vh; justify-content: flex-start; padding-top: 40px; }
+      .serv { grid-template-columns: 150px 1fr auto; gap: 8px 22px; }
+      .serv img { width: 150px; height: 110px; grid-row: span 2; }
+      .serv p { grid-column: 2 / -1; }
+      .serv button { grid-column: 3; grid-row: 1; }
+      .mosaico { columns: 3; }
+      .mejoras { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 860px) {
+      .menu, .nav > .btn { display: none; }
+      .hamburguesa { display: block; }
+      .menu.abierto { display: flex; flex-direction: column; gap: 0; position: absolute; top: 72px; left: 0; right: 0; background: var(--muro-2); padding: 8px 20px 18px; border-bottom: 1px solid var(--linea); }
+      .menu.abierto a { padding: 12px 0; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 72px 0; }
+      .hero { padding: 0; }
+      .hero h1 { font-size: clamp(2.4rem, 11.4vw, 3.1rem); }
+      .hero-botones .btn { flex: 1 1 100%; }
+      .hero .lead { font-size: 1.06rem; margin: 16px 0 22px; }
+      .estado { margin-top: 18px; }
+      .vano { height: 340px; }
+      .cifras .contenedor { gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cifras div div { display: block; }
+      .cifras strong { font-size: 2.1rem; }
+      .cifras span.t { display: block; margin-top: 6px; font-size: .88rem; }
+      .plano-pie { padding: 10px 14px; }
+      .plano text { font-size: 24px; }
+      .serv { grid-template-columns: 96px 1fr; gap: 6px 16px; }
+      .serv img { width: 96px; height: 112px; grid-row: span 3; align-self: start; }
+      .serv h3 { font-size: 1.2rem; }
+      .serv p { grid-column: 2; font-size: .96rem; }
+      .serv button { grid-column: 2; grid-row: auto; justify-self: start; }
+      .mosaico { columns: 2; column-gap: 10px; }
+      .mosaico button { margin-bottom: 10px; }
+      .form { padding: 22px 18px; }
+      .form .dos { grid-template-columns: 1fr; }
+      .suc-grid iframe { min-height: 320px; }
+      .btn-comparar { left: 16px; bottom: 16px; }
+      .txt-largo { display: none; }
+      .wsp-flotante { right: 16px; bottom: 16px; }
+      .modal { padding: 0; }
+      .modal-caja { border-radius: 0; max-height: 100%; height: 100%; padding: 20px 16px; }
+      .comparador.movil { width: min(300px, 100%); }
+      .mejoras { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aviso-demo">Propuesta de diseño hecha por <a href="https://www.benedettowebs.cl" target="_blank" rel="noopener">BenedettoWebs</a> con los datos y fotos de su web actual. <button type="button" data-abrir-comparar>Comparar con lo que hay hoy</button></div>
+
+  <header>
+    <div class="contenedor nav">
+      <a href="#inicio" class="logo" aria-label="Vidriería Alustyl, inicio"><svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb7d8"/><stop offset=".5" stop-color="#1c5f8f"/><stop offset="1" stop-color="#0f3a58"/></linearGradient></defs><rect x="13" y="13" width="38" height="38" rx="3" transform="rotate(45 32 32)" fill="url(#lg)"/><path d="M17 24l8.5 18L34 24M33 42l8.500-18L50 42M36.500 36h10" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><span>Vidriería Alustyl<small>Ñuñoa y Providencia</small></span></a>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#armar">Arma tu vidrio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#sucursales">Sucursales</a>
+      </nav>
+      <a href="#cotizar" class="btn btn-azul">Cotizar</a>
+      <button class="hamburguesa" id="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+    <div class="progreso" id="progreso"></div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <canvas id="sala" aria-hidden="true"></canvas>
+      <div class="hero-grid">
+        <div class="hero-texto">
+          <h1>Cierra la terraza. Quédate con la vista.</h1>
+          <p class="lead">Fabricamos e instalamos cierres de terraza y logia, ventanas de aluminio y PVC, y cristales a la medida. Más de 25 años de experiencia.</p>
+          <div class="hero-botones">
+            <a href="#armar" class="btn btn-azul">Arma tu vidrio</a>
+            <a href="#cotizar" class="btn btn-borde">Cotizar por WhatsApp</a>
+          </div>
+          <span class="estado" id="estado"><i></i><span>Lunes a sábado desde las 9:30</span></span>
+        </div>
+        <div class="vano" id="vano"><button type="button" class="mover-hojas" id="mover-hojas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"/></svg><span>Abrir la terraza</span></button></div>
+      </div>
+    </section>
+
+    <div class="cifras"><div class="contenedor">
+      <div><div><strong>+<span data-contar="25">25</span></strong><span class="t">años de experiencia</span></div></div>
+      <div><div><strong data-contar="2">2</strong><span class="t">sucursales, Ñuñoa y Providencia</span></div></div>
+      <div><div><strong data-contar="7">7</strong><span class="t">comunas del sector oriente, entre otras</span></div></div>
+    </div></div>
+
+    <section class="armar" id="armar">
+      <div class="contenedor">
+        <div class="cabeza aparece">
+          <h2>Arma tu vidrio y cotiza con medidas</h2>
+          <p>Elige qué necesitas y mueve las medidas. El dibujo cambia a escala y tu cotización sale con todo anotado.</p>
+        </div>
+        <div class="armar-grid">
+          <div class="plano">
+            <div id="plano"></div>
+            <div class="plano-pie"><span id="plano-texto"></span><b id="plano-m2"></b></div>
+          </div>
+          <div class="opciones">
+            <fieldset><legend>¿Qué necesitas?</legend><div class="botones" data-op="tipo"></div></fieldset>
+            <label class="medida"><span>Ancho</span><output id="o-ancho"></output><input type="range" id="ancho" step="5"></label>
+            <label class="medida"><span>Alto</span><output id="o-alto"></output><input type="range" id="alto" step="5"></label>
+            <fieldset id="caja-hojas"><legend>Hojas</legend><div class="botones" data-op="hojas"></div></fieldset>
+            <fieldset><legend>Cristal</legend><div class="botones" data-op="cristal"></div></fieldset>
+            <fieldset id="caja-marco"><legend>Marco</legend><div class="botones" data-op="marco"></div></fieldset>
+            <fieldset id="caja-malla"><legend>Malla de seguridad</legend><div class="botones" data-op="malla"></div></fieldset>
+            <button type="button" class="btn btn-azul" id="usar-medidas">Cotizar con estas medidas</button>
+            <p class="nota">Medidas aproximadas, solo para cotizar. El catálogo de marcos y cristales va en la versión final.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="laminado" id="laminado">
+      <div class="contenedor">
+        <div class="cabeza aparece"><h2>Por qué el vidrio laminado es más seguro</h2><p>Baja para ver cómo está hecho y qué pasa cuando recibe un golpe.</p></div>
+        <div class="lam-grid">
+          <div class="lam-visual" aria-hidden="true"><div class="capas" id="capas">
+            <div class="capa vidrio v1"></div>
+            <div class="capa film"></div>
+            <div class="capa vidrio v2"><svg class="grietas" id="grietas" viewBox="0 0 340 436" preserveAspectRatio="none"></svg></div>
+          </div></div>
+          <ol class="lam-pasos" id="lam-pasos">
+            <li><h3>Dos láminas de vidrio</h3><p>El laminado parte con dos vidrios, que pueden ser de cualquier grosor.</p></li>
+            <li><h3>Una película en el medio</h3><p>Entre ambos va una película plástica translúcida que los une en una sola pieza.</p></li>
+            <li><h3>Llega el golpe</h3><p>El vidrio se puede quebrar, pero su comportamiento frente al impacto es mucho mejor.</p></li>
+            <li><h3>Los trozos no se sueltan</h3><p>La película evita que se desprendan fragmentos y reduce el peligro de las astillas.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="contenedor">
+        <div class="cabeza aparece"><h2>Lo que hacemos</h2></div>
+        <div class="servicios" id="lista-serv"></div>
+      </div>
+    </section>
+
+    <section class="trabajos" id="trabajos">
+      <div class="contenedor">
+        <div class="cabeza aparece"><h2>Trabajos realizados</h2><p>Una muestra de nuestra galería. Toca una foto para verla en grande.</p></div>
+        <div class="botones" id="filtros"></div>
+        <div class="mosaico" id="mosaico"></div>
+      </div>
+    </section>
+
+    <section id="cotizar">
+      <div class="contenedor cotizar-grid">
+        <div class="aparece">
+          <h2>Cotiza por WhatsApp</h2>
+          <p style="color:var(--suave);font-size:1.1rem;margin-top:16px">Completa lo que sepas. Este es el mensaje que nos llegará:</p>
+          <div class="burbuja" id="burbuja" aria-live="polite"></div>
+        </div>
+        <form class="form" id="form">
+          <fieldset><legend>Servicio</legend><div class="botones" data-form="servicio"></div></fieldset>
+          <fieldset><legend>Comuna</legend><div class="botones" data-form="comuna"></div></fieldset>
+          <div class="dos">
+            <label class="campo"><span>Tu nombre</span><input type="text" id="f-nombre" autocomplete="given-name" maxlength="60"></label>
+            <label class="campo"><span>Medidas o detalle</span><input type="text" id="f-detalle" maxlength="160" placeholder="Ej: 3 m x 2,4 m"></label>
+          </div>
+          <button class="btn btn-azul">Enviar por WhatsApp</button>
+          <p class="nota">¿Prefieres llamar? <a href="tel:+56222051043" style="color:var(--azul);font-weight:700">2 2205 1043</a></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="sucursales" id="sucursales">
+      <div class="contenedor">
+        <div class="cabeza aparece"><h2>Dos sucursales para visitarnos</h2></div>
+        <div class="suc-grid">
+          <div>
+            <button type="button" class="suc" aria-pressed="true" data-mapa="Av. Holanda 2911, Ñuñoa, Santiago, Chile"><b>Ñuñoa</b>Av. Holanda 2911</button>
+            <button type="button" class="suc" aria-pressed="false" data-mapa="El Aguilucho 3496, Providencia, Santiago, Chile"><b>Providencia</b>El Aguilucho 3496</button>
+            <table class="horario"><tbody>
+              <tr data-dias="12345"><td>Lunes a viernes</td><td>9:30 – 18:30</td></tr>
+              <tr data-dias="6"><td>Sábado</td><td>9:30 – 14:00</td></tr>
+              <tr data-dias="0"><td>Domingo</td><td>Cerrado</td></tr>
+            </tbody></table>
+            <div class="contactos"><span>Teléfono <a href="tel:+56222051043">2 2205 1043</a></span><span>WhatsApp <a href="#cotizar">+56 9 8377 7641</a></span><span>Correo <a href="mailto:roalustyl@gmail.com">roalustyl@gmail.com</a></span></div>
+          </div>
+          <iframe id="mapa" title="Mapa de la sucursal" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.%20Holanda%202911%2C%20%C3%91u%C3%B1oa%2C%20Santiago%2C%20Chile&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="contenedor faq">
+        <div class="cabeza aparece"><h2>Preguntas frecuentes</h2></div>
+        <details><summary>¿En qué comunas atienden?</summary><p>La Reina, Las Condes, Lo Barnechea, Ñuñoa, Peñalolén, Providencia y Vitacura, entre otras. Si estás en otra comuna, escríbenos y te confirmamos.</p></details>
+        <details><summary>¿Por qué elegir ventanas de PVC con termopanel?</summary><p>Aíslan del frío, del calor y del ruido, resisten bien el paso del tiempo y casi no necesitan mantención.</p></details>
+        <details><summary>¿Hacen remodelaciones?</summary><p>Sí, de casas, locales y oficinas: instalaciones eléctricas, tabiquería, pintura, piso flotante y muebles de línea plana.</p></details>
+        <details><summary>¿Atienden emergencias?</summary><p>Sí. Para una urgencia, lo más rápido es llamar al 2 2205 1043.</p></details>
+        <details><summary>¿Cuánto cuesta y cuánto demora?</summary><p>Depende del trabajo y las medidas. Los plazos y valores de referencia van en la versión final.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="contenedor">
+    <div class="pie">
+      <a href="#inicio" class="logo"><svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb7d8"/><stop offset=".5" stop-color="#1c5f8f"/><stop offset="1" stop-color="#0f3a58"/></linearGradient></defs><rect x="13" y="13" width="38" height="38" rx="3" transform="rotate(45 32 32)" fill="url(#lg2)"/><path d="M17 24l8.5 18L34 24M33 42l8.500-18L50 42M36.500 36h10" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><span>Vidriería Alustyl<small>Ñuñoa y Providencia</small></span></a>
+      <div><h3>Sucursales</h3>Av. Holanda 2911, Ñuñoa<br>El Aguilucho 3496, Providencia</div>
+      <div><h3>Horario</h3>Lunes a viernes 9:30 – 18:30<br>Sábado 9:30 – 14:00</div>
+      <div><h3>Contacto</h3><a href="tel:+56222051043">2 2205 1043</a><br><a href="#cotizar">+56 9 8377 7641</a></div>
+    </div>
+    <div class="creditos"><span>© <span id="anio"></span> Vidriería Alustyl</span><span>Diseño y desarrollo: <a href="https://www.benedettowebs.cl" target="_blank" rel="noopener">BenedettoWebs</a></span></div>
+  </div></footer>
+
+  <button type="button" class="btn-comparar" data-abrir-comparar aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg><span>Comparar<span class="txt-largo"> con lo que hay hoy</span></span></button>
+  <a href="#cotizar" class="wsp-flotante" aria-label="Cotizar por WhatsApp"><svg width="31" height="31" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+  <dialog class="foto-grande" id="foto-grande"><img alt=""><div><span></span><button type="button">Cerrar</button></div></dialog>
+
+  <div class="modal" id="modal-comparar" role="dialog" aria-modal="true" aria-labelledby="titulo-comparar"><div class="modal-caja">
+    <button type="button" class="cerrar" id="cerrar-comparar" aria-label="Cerrar comparación"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14212b" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="modal-cabeza"><h2 id="titulo-comparar">Lo que hay hoy y la propuesta</h2>
+      <div class="pestanas" role="tablist" aria-label="Dispositivo"><button type="button" role="tab" aria-selected="true" data-vista="movil">Celular</button><button type="button" role="tab" aria-selected="false" data-vista="escritorio">Computador</button></div></div>
+    <div class="leyenda" id="leyenda"><span>◀ Hoy</span><span>Propuesta ▶</span></div>
+    <div class="comparador movil" id="comparador">
+      <img class="ahora" id="img-ahora" src="comparar/ahora-movil.png" alt="Portada de la propuesta nueva" loading="lazy">
+      <img class="antes" id="img-antes" src="comparar/antes-movil.png" alt="Portada actual de alustyl.cl" loading="lazy">
+      <div class="divisor"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c5f8f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+      <input type="range" min="0" max="100" value="50" id="deslizador" aria-label="Deslizar para comparar lo que hay hoy con la propuesta">
+    </div>
+    <p class="ayuda-comparar">Arrastra la barra. A la izquierda, alustyl.cl como se ve hoy.</p>
+    <div class="mejoras">
+      <div class="mejora"><b>Cotizar con medidas</b><span>Antes: formulario de nombre, correo y mensaje</span><span class="ahora-txt">Ahora: el cliente arma su vidrio y el mensaje llega con tipo, medidas y comuna</span></div>
+      <div class="mejora"><b>Contenido al día</b><span>Antes: sigue la separación de ambientes por COVID-19</span><span class="ahora-txt">Ahora: solo los servicios que se piden hoy</span></div>
+      <div class="mejora"><b>Trabajos ordenados</b><span>Antes: una galería larga, sin separar</span><span class="ahora-txt">Ahora: se filtran por terrazas, ventanas, locales e interiores</span></div>
+      <div class="mejora"><b>Horario a la vista</b><span>Antes: el horario está al final de la página</span><span class="ahora-txt">Ahora: «abierto ahora» en la portada</span></div>
+      <div class="mejora"><b>Las dos sucursales</b><span>Antes: la dirección está al pie y no hay mapa en la portada</span><span class="ahora-txt">Ahora: mapa de Ñuñoa y Providencia en la misma página</span></div>
+      <div class="mejora"><b>El vidrio laminado, explicado</b><span>Antes: dos párrafos técnicos</span><span class="ahora-txt">Ahora: se ve cómo protege al recibir un golpe</span></div>
+    </div>
+  </div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const captura = new URLSearchParams(location.search).has("captura");
+    if (captura) document.documentElement.classList.add("captura");
+    const sinMovimiento = captura || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const $ = id => document.getElementById(id);
+    const limitar = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    $("anio").textContent = new Date().getFullYear();
+
+    const hamb = $("hamburguesa"), menu = $("menu");
+    hamb.addEventListener("click", () => hamb.setAttribute("aria-expanded", menu.classList.toggle("abierto")));
+    menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("abierto"); hamb.setAttribute("aria-expanded", "false"); } });
+
+    let tToast;
+    function mostrarToast(texto) {
+      $("toast").textContent = texto;
+      $("toast").classList.add("visible");
+      clearTimeout(tToast);
+      tToast = setTimeout(() => $("toast").classList.remove("visible"), 5200);
+    }
+
+    // ===== Portada: la sala, dibujada en canvas =====
+    const azar = semilla => () => { semilla |= 0; semilla = semilla + 0x6D2B79F5 | 0; let t = Math.imul(semilla ^ semilla >>> 15, 1 | semilla); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const lienzo = (w, h) => { const c = document.createElement("canvas"); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; };
+    const tabla = (() => { const r = azar(11); return Array.from({ length: 4096 }, r); })();
+    const celda = (x, y) => tabla[((x * 73 + y * 1291) % 4096 + 4096) % 4096];
+    function ruido(x, y) {
+      const xi = Math.floor(x), yi = Math.floor(y), s = t => t * t * (3 - 2 * t), fx = s(x - xi), fy = s(y - yi);
+      return (celda(xi, yi) * (1 - fx) + celda(xi + 1, yi) * fx) * (1 - fy) + (celda(xi, yi + 1) * (1 - fx) + celda(xi + 1, yi + 1) * fx) * fy;
+    }
+    const fractal = (x, y, n = 5) => { let v = 0, a = .5; for (let i = 0; i < n; i++) { v += a * ruido(x, y); x *= 2.03; y *= 2.03; a *= .5; } return v; };
+
+    const sala = $("sala"), hero = $("inicio"), vano = $("vano"), ctx = sala.getContext("2d");
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    let V = null, capas = null, piso = null;      // vano, capas del paisaje y piso
+    let mx = .5, my = .5, mxMeta = .5, myMeta = .5, noche = 0;
+    let cierre = sinMovimiento ? 1 : 0, cierreMeta = 1;
+
+    function pintarPaisaje(w, h) {
+      const W = w * 1.12, H = h, r = azar(29);
+      const nueva = () => { const c = lienzo(W * dpr, H * dpr), g = c.getContext("2d"); g.scale(dpr, dpr); return [c, g]; };
+      const horizonte = H * .56;
+      // Cielo de atardecer mirando al oriente
+      const [cielo, g0] = nueva();
+      let gr = g0.createLinearGradient(0, 0, 0, horizonte);
+      [[0, "#6f9cc4"], [.35, "#9fbcd6"], [.65, "#d6c6d2"], [.85, "#f0c9bd"], [1, "#f3d7c3"]].forEach(p => gr.addColorStop(...p));
+      g0.fillStyle = gr; g0.fillRect(0, 0, W, H);
+      // Nubes finas
+      const nw = Math.ceil(W / 2), nh = Math.ceil(horizonte / 2), nub = lienzo(nw, nh), gn = nub.getContext("2d"), dn = gn.createImageData(nw, nh);
+      for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) {
+        const v = limitar((fractal(x / 95, y / 16 + 7) - .5) * 3.2) * limitar(1.2 - y / nh), i = (y * nw + x) * 4;
+        dn.data[i] = 255; dn.data[i + 1] = 232; dn.data[i + 2] = 226; dn.data[i + 3] = v * 170;
+      }
+      gn.putImageData(dn, 0, 0); g0.drawImage(nub, 0, 0, W, horizonte);
+      // Cordillera con relieve: luz rosada del poniente y nieve en lo alto
+      const [andes, g1] = nueva();
+      const aw = Math.ceil(W), ah = Math.ceil(horizonte), im = g1.createImageData(aw, ah);
+      const cumbre = x => { const u = x / W; return ah * (.60 - .16 * Math.exp(-(((u - .3) / .16) ** 2)) - .13 * Math.exp(-(((u - .74) / .14) ** 2)) - (fractal(x / (W * .13), 3, 6) - .5) * .42); };
+      for (let x = 0; x < aw; x++) {
+        const c = cumbre(x);
+        for (let y = Math.max(0, Math.floor(c)); y < ah; y++) {
+          const p = (y - c) / (ah - c), esc = W / 700;
+          const X = x / (46 * esc), Y = y / (74 * esc);
+          const cresta = (a, b) => 1 - Math.abs(fractal(a, b, 7) * 2 - 1);
+          const luz = limitar(.5 + (cresta(X + Y * .35, Y) - cresta(X + .16 + Y * .35, Y - .04)) * 5.5);
+          const nieve = limitar((.30 - p + (fractal(X * 1.7, Y * 1.7) - .5) * .75) * 7) * (.55 + luz * .45);
+          let R = 96 + luz * 84, G = 88 + luz * 48, B = 112 + luz * 22;
+          R += ((206 + luz * 49) - R) * nieve; G += ((190 + luz * 34) - G) * nieve; B += ((214 + luz * 8) - B) * nieve;
+          const bruma = limitar(p * 1.05 - .12) * .82; R += (238 - R) * bruma; G += (208 - G) * bruma; B += (200 - B) * bruma;
+          const i = (y * aw + x) * 4; im.data[i] = R; im.data[i + 1] = G; im.data[i + 2] = B; im.data[i + 3] = 255 * limitar(y - c + .5);
+        }
+      }
+      const tmp = lienzo(aw, ah); tmp.getContext("2d").putImageData(im, 0, 0);
+      g1.imageSmoothingQuality = "high"; g1.drawImage(tmp, 0, 0, W, ah);
+      // Edificios: día y luces por separado
+      const ciudad = (n, base, altoMin, altoMax, anchoMin, anchoMax, tono, bruma) => {
+        const [dia, gd] = nueva(), [luces, gl] = nueva();
+        let x = -20;
+        while (x < W + 20) {
+          const b = anchoMin + r() * (anchoMax - anchoMin), a = altoMin + r() ** 1.6 * (altoMax - altoMin), y = base - a;
+          const [cr, cg, cb] = tono[Math.floor(r() * tono.length)], k = .86 + r() * .2;
+          const mez = (c, f) => Math.round((c * f) * (1 - bruma) + [232, 206, 200][[cr, cg, cb].indexOf(c)] * bruma || c * f);
+          const rgb = f => `rgb(${mez(cr, k * f)},${mez(cg, k * f)},${mez(cb, k * f)})`;
+          const lado = b * (.2 + r() * .14);
+          gd.fillStyle = rgb(1.04); gd.fillRect(x, y, b - lado, H - y);
+          gd.fillStyle = rgb(.66); gd.fillRect(x + b - lado, y, lado, H - y);
+          if (r() > .45) { gd.fillStyle = rgb(.8); gd.fillRect(x + b * .22, y - 7 * n, b * .3, 7 * n); }
+          const ph = 7.5 * n, vw = 5.6 * n, balcon = r() > .5;
+          for (let py = y + 5 * n; py < base + 40; py += ph) {
+            if (balcon) { gd.fillStyle = rgb(1.18); gd.fillRect(x, py + ph * .62, b - lado, 1.3 * n); }
+            for (let px = x + 3 * n; px < x + b - lado - vw * .7; px += vw * 1.35) {
+              gd.fillStyle = r() > .82 ? `rgba(255,214,176,${.8 - bruma * .4})` : `rgba(58,74,94,${.62 - bruma * .45})`;
+              gd.fillRect(px, py, vw, ph * .55);
+              if (r() > .42) { gl.fillStyle = ["#ffd58c", "#ffe6b8", "#ffc46b", "#dfeaff"][Math.floor(r() * 4)]; gl.globalAlpha = .5 + r() * .5; gl.fillRect(px, py, vw, ph * .55); }
+            }
+          }
+          x += b + r() * 9 * n;
+        }
+        return { dia, luces };
+      };
+      const lejos = ciudad(.62, horizonte + 18, H * .05, H * .17, 14, 34, [[214, 196, 190], [190, 180, 186], [224, 210, 200]], .5);
+      const medio = ciudad(1, horizonte + H * .13, H * .1, H * .34, 32, 66, [[222, 208, 194], [196, 128, 104], [206, 204, 206], [178, 168, 166]], .16);
+      const cerca = ciudad(1.55, H * .92, H * .08, H * .3, 62, 118, [[232, 222, 210], [182, 104, 80], [206, 196, 186]], 0);
+      // Copas de los árboles
+      const [arboles, g4] = nueva();
+      for (let i = 0; i < 1900; i++) {
+        const x = r() * W, cx = Math.sin(x / 47) * 16 + Math.sin(x / 19) * 7, y = H * .80 + cx + r() ** .7 * H * .24, t = r();
+        g4.fillStyle = `rgba(${44 + t * 52},${66 + t * 54},${44 + t * 22},.9)`;
+        g4.beginPath(); g4.ellipse(x, y, 4 + r() * 8, 3 + r() * 6, r() * 3, 0, 7); g4.fill();
+      }
+      return { W, H, cielo, andes, lejos, medio, cerca, arboles, horizonte };
+    }
+
+    function pintarPiso(w, h, y0) {
+      const c = lienzo(w * dpr, (h - y0) * dpr), g = c.getContext("2d"), r = azar(5), H = h - y0; g.scale(dpr, dpr);
+      const fx = V.x + V.w * .4, fy = -h * .42;   // punto de fuga
+      const xEn = (x, y) => fx + (x - fx) * ((y - fy) / (H - fy));
+      for (let x = -w * 1.6, i = 0; x < w * 2.6; i++) {
+        const an = w < 700 ? 78 : 118, t = r();
+        g.fillStyle = `rgb(${168 + t * 24},${132 + t * 20},${100 + t * 16})`;
+        g.beginPath(); g.moveTo(xEn(x, 0), 0); g.lineTo(xEn(x + an, 0), 0); g.lineTo(x + an, H); g.lineTo(x, H); g.fill();
+        for (let k = 0; k < 7; k++) { const q = x + r() * an; g.strokeStyle = `rgba(96,64,40,${.05 + r() * .1})`; g.lineWidth = .7; g.beginPath(); g.moveTo(xEn(q, 0), 0); g.quadraticCurveTo(xEn(q + 5, H / 2), H / 2, q, H); g.stroke(); }
+        g.strokeStyle = "rgba(70,44,28,.5)"; g.lineWidth = 1; g.beginPath(); g.moveTo(xEn(x, 0), 0); g.lineTo(x, H); g.stroke();
+        const jy = r() ** 1.5 * H; g.beginPath(); g.moveTo(xEn(x, jy), jy); g.lineTo(xEn(x + an, jy), jy); g.stroke();
+        x += an;
+      }
+      const s = g.createLinearGradient(0, 0, 0, H); s.addColorStop(0, "rgba(40,26,18,.28)"); s.addColorStop(.35, "rgba(40,26,18,0)"); g.fillStyle = s; g.fillRect(0, 0, w, H);
+      return c;
+    }
+
+    function planta(g, x, base, alto) {
+      const r = azar(8), an = alto * .3;
+      g.save();
+      g.fillStyle = "rgba(20,14,10,.32)"; g.beginPath(); g.ellipse(x + 8, base, an * .75, an * .13, 0, 0, 7); g.fill();
+      const hojas = Array.from({ length: 13 }, (_, i) => ({ d: (i - 6) / 6, h: alto * (.46 + r() * .26) * (1 - Math.abs(i - 6) * .035), c: r() })).sort((a, b) => a.c - b.c);
+      const boca = base - alto * .32;
+      hojas.forEach(({ d, h, c }) => {
+        const px = x + d * an * .42, tx = x + d * an * 1.15 + (c - .5) * 16, w = an * .15, ty = boca - h;
+        const hoja = new Path2D(`M${px - w / 2} ${boca + 8}C${px - w} ${boca - h * .4} ${tx - w * .7} ${boca - h * .7} ${tx} ${ty}C${tx + w * .7} ${boca - h * .65} ${px + w} ${boca - h * .35} ${px + w / 2} ${boca + 8}Z`);
+        const gr = g.createLinearGradient(0, ty, 0, boca); gr.addColorStop(0, "#56834f"); gr.addColorStop(.5, "#35603d"); gr.addColorStop(1, "#1f3f2b");
+        g.fillStyle = gr; g.fill(hoja);
+        g.save(); g.clip(hoja); g.strokeStyle = "rgba(168,196,142,.34)"; g.lineWidth = 2.2;
+        for (let y = ty + 10; y < boca; y += 9) { g.beginPath(); g.moveTo(Math.min(px, tx) - w * 1.5, y); g.quadraticCurveTo((px + tx) / 2, y + 7, Math.max(px, tx) + w * 1.5, y - 2); g.stroke(); }
+        g.restore();
+        g.strokeStyle = "#c3c67a"; g.lineWidth = 2; g.stroke(hoja);
+      });
+      const mac = g.createLinearGradient(x - an * .56, 0, x + an * .56, 0); mac.addColorStop(0, "#8f979c"); mac.addColorStop(.25, "#c4cacd"); mac.addColorStop(.6, "#eef1f2"); mac.addColorStop(1, "#aeb6ba");
+      g.fillStyle = mac; g.beginPath(); g.moveTo(x - an * .56, boca); g.lineTo(x + an * .56, boca); g.lineTo(x + an * .42, base); g.quadraticCurveTo(x, base + an * .1, x - an * .42, base); g.fill();
+      g.fillStyle = "#f6f8f8"; g.fillRect(x - an * .6, boca - 5, an * 1.2, 10);
+      g.fillStyle = "rgba(20,30,36,.14)"; g.fillRect(x - an * .56, boca + 5, an * 1.12, 5);
+      g.restore();
+    }
+
+    function medirSala() {
+      const h = hero.getBoundingClientRect(), v = vano.getBoundingClientRect();
+      const w = Math.round(h.width), alto = Math.round(h.height);
+      if (V && V.w0 === w && V.h0 === alto) return;
+      sala.width = w * dpr; sala.height = alto * dpr;
+      V = { x: v.left - h.left, y: v.top - h.top, w: v.width, h: v.height, w0: w, h0: alto };
+      capas = pintarPaisaje(V.w, V.h);
+      piso = pintarPiso(w, alto, V.y + V.h);
+      dibujar();
+    }
+
+    const aluminio = (g, x0, y0, x1, y1) => { const a = g.createLinearGradient(x0, y0, x1, y1); [[0, "#39424a"], [.18, "#76818a"], [.32, "#aab4bb"], [.5, "#5c676f"], [.8, "#434d55"], [1, "#262d33"]].forEach(p => a.addColorStop(...p)); return a; };
+    function dibujar() {
+      if (!V) return;
+      const g = ctx, { x, y, w, h, w0, h0 } = V, C = capas, dx = mx - .5, dy = my - .5;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Muro
+      const m = g.createLinearGradient(0, 0, w0, 0); m.addColorStop(0, "#eef2f4"); m.addColorStop(.7, "#e3e9ec"); m.addColorStop(1, "#d3dbe0");
+      g.fillStyle = m; g.fillRect(0, 0, w0, h0);
+      // Paisaje, con profundidad según el mouse
+      g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+      const poner = (c, p, op = 1) => { g.globalAlpha = op; g.drawImage(c, x - w * .06 - dx * p, y - dy * p * .35, C.W, C.H + 1); g.globalAlpha = 1; };
+      const velo = (a, col = "12,24,48") => { g.fillStyle = `rgba(${col},${a * noche})`; g.fillRect(x, y, w, h); };
+      poner(C.cielo, 0); poner(C.andes, 6); velo(.62);
+      poner(C.lejos.dia, 14); velo(.3); poner(C.lejos.luces, 14, noche * .8);
+      poner(C.medio.dia, 24); velo(.42); poner(C.medio.luces, 24, noche * .95);
+      poner(C.cerca.dia, 40); velo(.4); poner(C.cerca.luces, 40, noche);
+      poner(C.arboles, 54); velo(.3);
+      g.globalCompositeOperation = "lighter"; poner(C.cerca.luces, 40, noche * .45); g.globalCompositeOperation = "source-over";
+      // Losa y baranda de la terraza
+      const bx = -dx * 66, ly = y + h * .93;
+      const losa = g.createLinearGradient(0, ly, 0, y + h); losa.addColorStop(0, "#a39a92"); losa.addColorStop(1, "#c9c1b8"); g.fillStyle = losa; g.fillRect(x, ly, w, h * .07);
+      const alto = h * .34, by = ly - alto;
+      g.fillStyle = "rgba(196,222,234,.2)"; g.fillRect(x, by + 14, w, alto - 22);
+      for (let i = -1; i < 7; i++) { const px = x + bx + i * w / 4.6 + 30; g.fillStyle = aluminio(g, px, 0, px + 7, 0); g.fillRect(px, by, 7, alto); g.fillStyle = "rgba(255,255,255,.2)"; g.beginPath(); g.moveTo(px + 30, by + alto - 9); g.lineTo(px + 78, by + 15); g.lineTo(px + 98, by + 15); g.lineTo(px + 50, by + alto - 9); g.fill(); }
+      g.fillStyle = aluminio(g, 0, by - 4, 0, by + 9); g.fillRect(x, by - 4, w, 11);
+      velo(.4);
+      // Hojas correderas
+      const n = w < 420 ? 3 : 4, riel = Math.max(9, h * .02), pw = w / n + 10, abre = Math.max(8, w * .018);
+      for (let i = 0; i < n; i++) {
+        const t = limitar(cierre * 1.45 - (n - 1 - i) * .15), s = t * t * (3 - 2 * t);
+        const px = x + (w - pw - (n - 1 - i) * abre) * (1 - s) + (i * (w - pw) / (n - 1)) * s, py = y + riel, ph = h - riel * 2, mar = w < 420 ? 7 : 10;
+        g.fillStyle = `rgba(178,210,226,${.12 + noche * .05})`; g.fillRect(px, py, pw, ph);
+        g.save(); g.beginPath(); g.rect(px, py, pw, ph); g.clip();
+        const q = px + pw * (.2 + ((i * .37) % .5)) - dx * 190;
+        [[0, .34, .17], [.44, .1, .12], [.62, .05, .08]].forEach(([o, an, al]) => {
+          const a0 = q + o * pw; const b = g.createLinearGradient(0, py, 0, py + ph); b.addColorStop(0, `rgba(255,255,255,${al * 1.5})`); b.addColorStop(1, `rgba(255,255,255,${al * .2})`);
+          g.fillStyle = b; g.beginPath(); g.moveTo(a0 + ph * .32, py); g.lineTo(a0 + ph * .32 + an * pw, py); g.lineTo(a0 + an * pw - ph * .22, py + ph); g.lineTo(a0 - ph * .22, py + ph); g.fill();
+        });
+        g.restore();
+        g.fillStyle = aluminio(g, px, 0, px + mar, 0); g.fillRect(px, py, mar, ph);
+        g.fillStyle = aluminio(g, px + pw - mar, 0, px + pw, 0); g.fillRect(px + pw - mar, py, mar, ph);
+        g.fillStyle = aluminio(g, 0, py, 0, py + mar); g.fillRect(px, py, pw, mar);
+        g.fillStyle = aluminio(g, 0, py + ph - mar * 1.3, 0, py + ph); g.fillRect(px, py + ph - mar * 1.3, pw, mar * 1.3);
+        if (i === 0) { g.fillStyle = "#12181d"; g.beginPath(); g.roundRect(px + 2, py + ph * .47, mar - 4, 44, 3); g.fill(); g.fillStyle = "rgba(255,255,255,.4)"; g.fillRect(px + 3, py + ph * .47 + 4, 1.4, 36); }
+      }
+      g.fillStyle = aluminio(g, 0, y, 0, y + riel); g.fillRect(x, y, w, riel);
+      g.fillStyle = aluminio(g, 0, y + h - riel, 0, y + h); g.fillRect(x, y + h - riel, w, riel);
+      g.restore();
+      // Rasgo del muro
+      g.fillStyle = "#cbd4d9"; g.beginPath(); g.moveTo(x - 12, y - 12); g.lineTo(x, y); g.lineTo(x, y + h); g.lineTo(x - 12, y + h); g.fill();
+      g.fillStyle = "#b9c4ca"; g.beginPath(); g.moveTo(x - 12, y - 12); g.lineTo(x + w + 12, y - 12); g.lineTo(x + w, y); g.lineTo(x, y); g.fill();
+      g.fillStyle = "#f4f7f8"; g.beginPath(); g.moveTo(x + w + 12, y - 12); g.lineTo(x + w, y); g.lineTo(x + w, y + h); g.lineTo(x + w + 12, y + h); g.fill();
+      // Guardapolvo y piso
+      const yp = y + h;
+      g.fillStyle = "#fbfcfc"; g.fillRect(0, yp - 17, x - 12, 17); g.fillRect(x + w + 12, yp - 17, w0, 17);
+      g.fillStyle = "rgba(20,33,43,.2)"; g.fillRect(0, yp - 18, x - 12, 1); g.fillRect(x + w + 12, yp - 18, w0, 1);
+      g.drawImage(piso, 0, yp, w0, h0 - yp);
+      // Luz que entra
+      const hp = h0 - yp, cor = -90 - dx * 90;
+      g.save(); g.beginPath(); g.rect(0, yp, w0, hp); g.clip();
+      for (let i = 0; i < n; i++) {
+        const a = x + i * w / n + 8, b = x + (i + 1) * w / n - 8, l = g.createLinearGradient(0, yp, 0, h0);
+        l.addColorStop(0, `rgba(255,226,196,${.62 * (1 - noche)})`); l.addColorStop(1, `rgba(255,226,196,${.1 * (1 - noche)})`);
+        g.fillStyle = l; g.beginPath(); g.moveTo(a, yp); g.lineTo(b, yp); g.lineTo(b + cor, h0); g.lineTo(a + cor, h0); g.fill();
+      }
+      g.restore();
+      g.fillStyle = `rgba(14,26,36,${.34 * noche})`; g.fillRect(0, 0, w0, h0);
+      const chico = w0 < 1001;
+      planta(g, chico ? x + w - 34 - dx * 10 : x - 62 - dx * 12, yp + (chico ? 28 : 44), chico ? h * .5 : h * .5);
+    }
+
+    let moviendo = false;
+    function animar() {
+      mx += (mxMeta - mx) * .09; my += (myMeta - my) * .09;
+      const d = cierreMeta - cierre;
+      cierre += Math.sign(d) * Math.min(Math.abs(d), .011);
+      dibujar();
+      if (Math.abs(mxMeta - mx) + Math.abs(myMeta - my) > .002 || Math.abs(cierreMeta - cierre) > .0005) requestAnimationFrame(animar);
+      else moviendo = false;
+    }
+    const despertar = () => { if (!moviendo) { moviendo = true; requestAnimationFrame(animar); } };
+    medirSala();
+    new ResizeObserver(medirSala).observe(hero);
+    document.fonts?.ready.then(() => { V = null; medirSala(); });
+    if (!sinMovimiento) {
+      setTimeout(despertar, 350);
+      if (matchMedia("(pointer: fine)").matches) {
+        hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mxMeta = (e.clientX - r.left) / r.width; myMeta = (e.clientY - r.top) / r.height; despertar(); });
+        hero.addEventListener("pointerleave", () => { mxMeta = myMeta = .5; despertar(); });
+      }
+    }
+    $("mover-hojas").addEventListener("click", () => {
+      cierreMeta = cierreMeta ? 0 : 1;
+      $("mover-hojas").lastElementChild.textContent = cierreMeta ? "Abrir la terraza" : "Cerrar la terraza";
+      if (sinMovimiento) { cierre = cierreMeta; dibujar(); } else despertar();
+    });
+
+    // ===== Datos =====
+    const COMUNAS = ["Ñuñoa", "Providencia", "La Reina", "Las Condes", "Peñalolén", "Vitacura", "Lo Barnechea", "Otra"];
+    const SERVICIOS = [
+      ["Cierre de terraza", "Cierres de terraza y logia", "Fabricación e instalación de cierres para terrazas y logias, con ventanas y puertas.", "terraza-ciudad"],
+      ["Ventanas", "Ventanas de aluminio y PVC", "El PVC con termopanel aísla del frío y del ruido, y casi no necesita mantención. También puertas Protex.", "ventana-pvc"],
+      ["Cristal a medida", "Cristal dimensionado y laminado", "Vidrios y espejos cortados a tu medida, laminados y con perforaciones.", "oficina-cristal"],
+      ["Láminas", "Láminas de seguridad y decorativas", "Con adhesivo de fuerte adherencia, para proteger, dar privacidad o llevar tu logo.", "lamina"],
+      ["Mallas de seguridad", "Mallas de seguridad", "Protección para niños y toda la familia en ventanas y balcones.", "malla"],
+      ["Pizarra o cubierta", "Pizarras, cubiertas y logos en vidrio", "Pizarras de vidrio para salas y oficinas, cubiertas y logos corporativos.", "pizarra"],
+      ["Remodelación", "Remodelaciones", "Casas, locales y oficinas: electricidad, tabiques, pintura, pisos y muebles.", "cocina"]
+    ];
+    $("lista-serv").innerHTML = SERVICIOS.map(([id, t, d, f]) => `<article class="serv aparece"><img src="fotos/${f}.webp" alt="" loading="lazy" width="190" height="124"><h3>${t}</h3><p>${d}</p><button type="button" data-pedir="${id}" aria-label="Cotizar ${t.toLowerCase()}">Cotizar</button></article>`).join("");
+
+    const FOTOS = [
+      ["terraza-esquina", "Terrazas", "Cierre de terraza en esquina", 1000, 750], ["puerta-pvc", "Ventanas", "Puerta ventana blanca hacia el patio", 750, 1000],
+      ["oficina-cristal", "Locales y oficinas", "División de cristal en oficina", 640, 480], ["terraza-ciudad", "Terrazas", "Cierre de terraza con vista a la ciudad", 1000, 562],
+      ["local-puertas", "Locales y oficinas", "Puertas de vidrio con lámina decorativa", 719, 992], ["ventana-pvc", "Ventanas", "Ventanas blancas en esquina", 640, 478],
+      ["ducha", "Interiores", "Mampara de ducha", 750, 1000], ["edificio-balcones", "Terrazas", "Balcones cerrados vistos desde la calle", 1000, 750],
+      ["tirador", "Locales y oficinas", "Puerta de cristal con tirador", 750, 1000], ["terraza-noche", "Terrazas", "Terraza cerrada de noche", 640, 480],
+      ["vitrina", "Locales y oficinas", "Vitrina de vidrio para local", 719, 998], ["edificio-esquina", "Terrazas", "Cierre en esquina de edificio", 640, 478],
+      ["cocina", "Interiores", "Cocina remodelada", 562, 1000], ["oficina-muro", "Locales y oficinas", "Muro de cristal en oficina", 640, 480],
+      ["logo-lamina", "Locales y oficinas", "Lámina con logo en puerta de acceso", 360, 480], ["terraza-cordillera", "Ventanas", "Ventanal con vista al cerro", 640, 480]
+    ];
+    let filtro = "Todos";
+    function pintarFotos() {
+      $("filtros").innerHTML = ["Todos", "Terrazas", "Ventanas", "Locales y oficinas", "Interiores"].map(f => `<button type="button" data-filtro="${f}" aria-pressed="${f === filtro}">${f}</button>`).join("");
+      $("mosaico").innerHTML = FOTOS.map((f, i) => filtro === "Todos" || f[1] === filtro ? `<button type="button" data-foto="${i}" aria-label="Ver en grande: ${f[2]}"><img src="fotos/${f[0]}.webp" alt="${f[2]}" width="${f[3]}" height="${f[4]}" loading="lazy"></button>` : "").join("");
+    }
+    pintarFotos();
+    $("filtros").addEventListener("click", e => { const b = e.target.closest("[data-filtro]"); if (b) { filtro = b.dataset.filtro; pintarFotos(); $("filtros").querySelector('[aria-pressed="true"]').focus(); } });
+    const grande = $("foto-grande");
+    $("mosaico").addEventListener("click", e => {
+      const b = e.target.closest("[data-foto]"); if (!b) return;
+      const f = FOTOS[b.dataset.foto]; grande.querySelector("img").src = `fotos/${f[0]}.webp`; grande.querySelector("img").alt = f[2]; grande.querySelector("span").textContent = f[2]; grande.showModal();
+    });
+    grande.addEventListener("click", e => { if (e.target === grande || e.target.closest("button")) grande.close(); });
+
+    // ===== Arma tu vidrio =====
+    const TIPOS = {
+      terraza: { n: "Cierre de terraza", s: "Cierre de terraza", a: [150, 800, 400], h: [180, 280, 240], hojas: [2, 3, 4, 6], hoja: 4 },
+      ventana: { n: "Ventana", s: "Ventanas", a: [60, 300, 160], h: [40, 220, 120], hojas: [1, 2, 3], hoja: 2 },
+      puerta: { n: "Puerta de vidrio", s: "Cristal a medida", a: [70, 240, 180], h: [190, 260, 215], hojas: [1, 2], hoja: 2 },
+      pizarra: { n: "Pizarra de vidrio", s: "Pizarra o cubierta", a: [60, 300, 180], h: [40, 150, 100] }
+    };
+    const CRISTAL = { incoloro: "Transparente", esmerilado: "Con lámina decorativa", laminado: "Laminado" };
+    const MARCO = { natural: ["Aluminio", "#a9b3ba", "#d9dfe3", "#7b868e"], blanco: ["Blanco", "#eef1f2", "#ffffff", "#c2cbd0"], negro: ["Negro", "#262c31", "#4b545b", "#12161a"], madera: ["Tono madera", "#85502f", "#aa7049", "#5c3520"] };
+    const arma = { tipo: "terraza", hojas: 4, cristal: "incoloro", marco: "negro", malla: "no", ancho: 400, alto: 240 };
+    const metros = cm => (cm / 100).toFixed(2).replace(".", ",") + " m";
+    const boton = (op, v, t, extra = "") => `<button type="button" data-v="${v}" aria-pressed="${String(arma[op]) === String(v)}">${extra}${t}</button>`;
+    function ponerTipo(t) {
+      const T = TIPOS[t]; arma.tipo = t; arma.hojas = T.hoja || 1;
+      [["ancho", T.a], ["alto", T.h]].forEach(([k, [min, max, v]]) => { $(k).min = min; $(k).max = max; $(k).value = v; arma[k] = v; });
+    }
+    function dibujarPlano() {
+      const { tipo, ancho, alto, hojas, cristal, marco, malla } = arma, W = 900, H = 600, suelo = tipo === "terraza" || tipo === "puerta";
+      const esc = Math.min(640 / ancho, 400 / alto, 2.7), w = ancho * esc, h = alto * esc, x = (W - w) / 2 + 24, y = suelo ? 508 - h : 268 - h / 2 + 14;
+      const [, base, claro, osc] = MARCO[marco], f = Math.max(5, Math.min(13, 6 * esc)), r = azar(3);
+      let fondo = "", piezas = "";
+      if (tipo === "pizarra") {
+        fondo = `<rect x="${x + 7}" y="${y + 10}" width="${w}" height="${h}" rx="3" fill="#14212b" opacity=".16"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#f8fbfb"/>
+          <g fill="none" stroke="#1c5f8f" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M${x + w * .1} ${y + h * .74}V${y + h * .26}M${x + w * .1} ${y + h * .74}H${x + w * .46}"/><path stroke="#c4552f" d="M${x + w * .13} ${y + h * .66}L${x + w * .22} ${y + h * .5}L${x + w * .3} ${y + h * .56}L${x + w * .43} ${y + h * .32}"/><path d="M${x + w * .56} ${y + h * .32}h${w * .3}M${x + w * .56} ${y + h * .47}h${w * .24}M${x + w * .56} ${y + h * .62}h${w * .28}"/></g>`;
+      } else {
+        // Paisaje detrás del vidrio
+        const hz = y + h * .56; let ed = "";
+        for (let px = x; px < x + w;) { const b = 24 + r() * 40, a = h * (.06 + r() * .26), t = ["#d9cbbf", "#bf8069", "#c9ccd0", "#b1a8a6"][Math.floor(r() * 4)]; let v = ""; for (let vy = hz - a + 6; vy < hz + h * .1; vy += 10) v += `M${px + 4} ${vy}h${b - 10}`; ed += `<rect x="${px}" y="${hz - a}" width="${b}" height="${a + h * .2}" fill="${t}"/><path d="${v}" stroke="#46566a" stroke-width="4" stroke-dasharray="5 3" opacity=".55"/>`; px += b + 4; }
+        let cr = `M${x} ${hz}`; for (let i = 0; i <= 40; i++) cr += `L${(x + w * i / 40).toFixed(1)} ${(hz - h * (.16 + fractal(i / 7, 5) * .34)).toFixed(1)}`; cr += `L${x + w} ${hz}Z`;
+        fondo = `<g clip-path="url(#pl-clip)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#pl-cielo)"/><path d="${cr}" fill="url(#pl-andes)"/>${ed}<rect x="${x}" y="${hz + h * .12}" width="${w}" height="${h}" fill="#57704f"/><path d="M${x} ${hz + h * .13}h${w}" stroke="#6b8560" stroke-width="16" stroke-dasharray="2 14" stroke-linecap="round"/>${tipo === "terraza" ? `<rect x="${x}" y="${y + h * .94}" width="${w}" height="${h * .06}" fill="#c0b7ad"/><path d="M${x} ${y + h - 100 * esc}h${w}" stroke="#59646c" stroke-width="${5 * esc + 1}"/><path d="M${x} ${y + h - 50 * esc}h${w}" stroke="#59646c" stroke-width="${98 * esc}" stroke-dasharray="${2.4 * esc} ${11 * esc}"/>` : ""}</g>`;
+      }
+      const vid = (vx, vy, vw, vh, i) => {
+        const col = cristal === "esmerilado" ? "rgba(240,246,248,.8)" : cristal === "laminado" ? "rgba(150,200,205,.32)" : "rgba(190,220,232,.16)";
+        return `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="${col}"/><path d="M${vx + vw * .16} ${vy + vh}L${vx + vw * .62} ${vy}H${vx + vw * .86}L${vx + vw * .4} ${vy + vh}Z" fill="#fff" opacity=".2"/>` + (cristal === "laminado" ? `<rect x="${vx + 3}" y="${vy + 3}" width="${Math.max(0, vw - 6)}" height="${Math.max(0, vh - 6)}" fill="none" stroke="#3b8f93" stroke-width="1.6" opacity=".8"/>` : "");
+      };
+      if (tipo === "pizarra") {
+        piezas = vid(x, y, w, h) + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="#7fa9ad" stroke-width="2.5"/>` + [[.06, .1], [.94, .1], [.06, .9], [.94, .9]].map(([a, b]) => `<circle cx="${x + w * a}" cy="${y + h * b}" r="9" fill="url(#pl-perno)" stroke="#5f6a72"/>`).join("");
+      } else {
+        const an = w / hojas;
+        for (let i = 0; i < hojas; i++) {
+          const px = x + i * an, m = tipo === "puerta" ? 2.5 : f;
+          piezas += vid(px + m, y + m, an - m * 2, h - m * 2, i);
+          if (tipo === "puerta") {
+            const tx = hojas === 1 ? px + an - 22 : i ? px + 15 : px + an - 22;
+            piezas += `<rect x="${px + 1.5}" y="${y + 1.5}" width="${an - 3}" height="${h - 3}" fill="none" stroke="#8fb4bb" stroke-width="3"/><rect x="${px + 3}" y="${y + h - 14}" width="${an - 6}" height="12" fill="#a9b3ba"/><rect x="${tx}" y="${y + h * .36}" width="7" height="${h * .3}" rx="3.5" fill="url(#pl-perno)" stroke="#5f6a72"/>`;
+          } else {
+            piezas += `<path fill-rule="evenodd" fill="${base}" d="M${px} ${y}h${an}v${h}h${-an}zM${px + f} ${y + f}v${h - 2 * f}h${an - 2 * f}v${-(h - 2 * f)}z"/><path d="M${px + 1} ${y + h - 1}V${y + 1}H${px + an - 1}" fill="none" stroke="${claro}" stroke-width="1.6"/><path d="M${px + an - .6} ${y}V${y + h}H${px}" fill="none" stroke="${osc}" stroke-width="1.8"/>`;
+            if (hojas > 1 && (i === 0 || i === hojas - 1)) piezas += `<rect x="${i ? px + f * .3 : px + an - f * .7}" y="${y + h * .48}" width="${f * .4}" height="${Math.min(34, h * .16)}" rx="2" fill="${marco === "negro" ? "#c3cbd0" : "#1b2227"}"/>`;
+          }
+        }
+        if (malla === "si" && tipo !== "puerta") piezas = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#pl-malla)"/>` + piezas;
+      }
+      $("plano").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${TIPOS[tipo].n} de ${metros(ancho)} por ${metros(alto)}">
+        <defs><clipPath id="pl-clip"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>
+        <linearGradient id="pl-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fadd0"/><stop offset=".55" stop-color="#e2d6d6"/></linearGradient>
+        <linearGradient id="pl-andes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7eef0"/><stop offset=".3" stop-color="#b3a1b0"/><stop offset="1" stop-color="#d9c4c1"/></linearGradient>
+        <linearGradient id="pl-muro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f4"/><stop offset="1" stop-color="#d5dde1"/></linearGradient>
+        <linearGradient id="pl-piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a07c5e"/><stop offset="1" stop-color="#bf9a7a"/></linearGradient>
+        <radialGradient id="pl-perno" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#a7b1b8"/><stop offset="1" stop-color="#6d7880"/></radialGradient>
+        <pattern id="pl-malla" width="${8 * esc}" height="${8 * esc}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H${8 * esc}M0 0V${8 * esc}" stroke="#fff" stroke-width="1.7"/></pattern></defs>
+        <rect width="${W}" height="${H}" fill="url(#pl-muro)"/><rect y="508" width="${W}" height="92" fill="url(#pl-piso)"/><rect y="494" width="${W}" height="14" fill="#fafbfb"/><path d="M0 494H${W}" stroke="#b7c2c8"/>
+        ${tipo === "ventana" ? `<rect x="${x - 14}" y="${y + h}" width="${w + 28}" height="12" fill="#fafbfb" stroke="#b7c2c8"/>` : ""}${fondo}${piezas}
+        <g stroke="#14212b" stroke-width="2" fill="none"><path d="M${x} ${y - 24}H${x + w}M${x} ${y - 33}v18M${x + w} ${y - 33}v18M${x - 26} ${y}V${y + h}M${x - 35} ${y}h18M${x - 35} ${y + h}h18"/></g>
+        <text x="${x + w / 2}" y="${y - 36}" text-anchor="middle">${metros(ancho)}</text><text x="${x - 42}" y="${y + h / 2}" text-anchor="middle" transform="rotate(-90 ${x - 42} ${y + h / 2})">${metros(alto)}</text></svg>`;
+    }
+    const detalleArma = () => {
+      const T = TIPOS[arma.tipo], p = [T.n];
+      if (T.hojas) p.push(`${arma.hojas} ${arma.hojas === 1 ? "hoja" : "hojas"}`);
+      p.push("cristal " + CRISTAL[arma.cristal].toLowerCase());
+      if (arma.tipo === "terraza" || arma.tipo === "ventana") { p.push("marco " + MARCO[arma.marco][0].toLowerCase()); if (arma.malla === "si") p.push("con malla de seguridad"); }
+      return p;
+    };
+    function pintarArma() {
+      const T = TIPOS[arma.tipo], op = k => document.querySelector(`[data-op="${k}"]`), conMarco = arma.tipo === "terraza" || arma.tipo === "ventana";
+      op("tipo").innerHTML = Object.entries(TIPOS).map(([k, t]) => boton("tipo", k, t.n)).join("");
+      op("hojas").innerHTML = (T.hojas || []).map(n => boton("hojas", n, n)).join("");
+      op("cristal").innerHTML = Object.entries(CRISTAL).map(([k, t]) => boton("cristal", k, t)).join("");
+      op("marco").innerHTML = Object.entries(MARCO).map(([k, t]) => boton("marco", k, t[0], `<i class="muestra" style="background:${t[1]}"></i>`)).join("");
+      op("malla").innerHTML = boton("malla", "no", "Sin malla") + boton("malla", "si", "Con malla");
+      $("caja-hojas").hidden = !T.hojas; $("caja-marco").hidden = $("caja-malla").hidden = !conMarco;
+      medidas();
+    }
+    function medidas() {
+      ["ancho", "alto"].forEach(k => { $("o-" + k).textContent = metros(arma[k]); $(k).setAttribute("aria-valuetext", metros(arma[k])); });
+      $("plano-texto").textContent = detalleArma().join(", ");
+      $("plano-m2").textContent = (arma.ancho * arma.alto / 10000).toFixed(1).replace(".", ",") + " m²";
+      dibujarPlano();
+    }
+    document.querySelectorAll("[data-op]").forEach(caja => caja.addEventListener("click", e => {
+      const b = e.target.closest("[data-v]"); if (!b) return;
+      const k = caja.dataset.op, v = b.dataset.v;
+      if (k === "tipo") ponerTipo(v); else arma[k] = k === "hojas" ? +v : v;
+      pintarArma(); caja.querySelector(`[data-v="${v}"]`).focus();
+    }));
+    ["ancho", "alto"].forEach(k => $(k).addEventListener("input", () => { arma[k] = +$(k).value; medidas(); }));
+    ponerTipo("terraza"); pintarArma();
+
+    // ===== Cotizar =====
+    const pedido = { servicio: "Cierre de terraza", comuna: "Ñuñoa" };
+    function pintarPedido() {
+      const lista = { servicio: SERVICIOS.map(s => s[0]), comuna: COMUNAS };
+      Object.keys(lista).forEach(k => document.querySelector(`[data-form="${k}"]`).innerHTML = lista[k].map(v => `<button type="button" data-v="${v}" aria-pressed="${pedido[k] === v}">${v}</button>`).join(""));
+      pintarMensaje();
+    }
+    const mensaje = () => {
+      const n = $("f-nombre").value.trim(), d = $("f-detalle").value.trim();
+      return `Hola${n ? ", soy " + n : ""}. Quiero cotizar.\nServicio: ${pedido.servicio}\n${d ? "Detalle: " + d + "\n" : ""}Comuna: ${pedido.comuna === "Otra" ? "otra (la indico por acá)" : pedido.comuna}`;
+    };
+    const pintarMensaje = () => { $("burbuja").textContent = mensaje(); };
+    document.querySelectorAll("[data-form]").forEach(caja => caja.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { pedido[caja.dataset.form] = b.dataset.v; pintarPedido(); caja.querySelector('[aria-pressed="true"]').focus(); } }));
+    ["f-nombre", "f-detalle"].forEach(id => $(id).addEventListener("input", pintarMensaje));
+    const irACotizar = () => $("cotizar").scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth" });
+    $("usar-medidas").addEventListener("click", () => {
+      pedido.servicio = TIPOS[arma.tipo].s;
+      $("f-detalle").value = [...detalleArma(), `${metros(arma.ancho)} x ${metros(arma.alto)}`].join(", ");
+      pintarPedido(); irACotizar();
+    });
+    $("lista-serv").addEventListener("click", e => { const b = e.target.closest("[data-pedir]"); if (b) { pedido.servicio = b.dataset.pedir; $("f-detalle").value = ""; pintarPedido(); irACotizar(); } });
+    $("form").addEventListener("submit", e => {
+      e.preventDefault();
+      mostrarToast("Esto es una demo: en la versión final, este mensaje se abre en el WhatsApp de Alustyl.");
+      // Versión final:
+      // window.open("https://wa.me/56983777641?text=" + encodeURIComponent(mensaje()), "_blank", "noopener");
+    });
+    pintarPedido();
+
+    // ===== Horario en vivo (hora de Santiago) =====
+    function horario() {
+      const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Santiago", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+      const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), min = +p.hour * 60 + +p.minute, cierra = dia === 0 ? 0 : dia === 6 ? 840 : 1110;
+      const abierto = min >= 570 && min < cierra, est = $("estado");
+      est.classList.toggle("abierto", abierto);
+      est.lastElementChild.textContent = abierto ? `Abierto ahora, hasta las ${dia === 6 ? "14:00" : "18:30"}` : cierra && min < 570 ? "Cerrado, abrimos hoy a las 9:30" : `Cerrado, abrimos el ${dia === 6 || dia === 0 ? "lunes" : ["", "martes", "miércoles", "jueves", "viernes", "sábado"][dia]} a las 9:30`;
+      document.querySelectorAll(".horario tr").forEach(tr => tr.classList.toggle("hoy", tr.dataset.dias.includes(dia)));
+    }
+    if (!captura) { horario(); setInterval(horario, 60000); }
+
+    document.querySelectorAll(".suc").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".suc").forEach(o => o.setAttribute("aria-pressed", o === b));
+      $("mapa").src = `https://www.google.com/maps?q=${encodeURIComponent(b.dataset.mapa)}&output=embed`;
+    }));
+
+    // ===== Grietas del vidrio laminado =====
+    (() => {
+      const r = azar(21), cx = 188, cy = 176; let d = `<circle class="golpe" cx="${cx}" cy="${cy}" r="7"/>`;
+      const rayos = Array.from({ length: 17 }, (_, i) => { const a = (i + r() * .6) / 17 * Math.PI * 2, pts = [[cx, cy]]; for (let k = 1; k < 9; k++) { const R = k * 48, q = a + (r() - .5) * .16; pts.push([cx + Math.cos(q) * R, cy + Math.sin(q) * R]); } return pts; });
+      const linea = pts => "M" + pts.map(p => p.map(n => n.toFixed(1)).join(" ")).join("L");
+      rayos.forEach(p => d += `<path pathLength="1" stroke-width="1.5" d="${linea(p)}"/>`);
+      [1, 2, 3, 5].forEach((k, j) => rayos.forEach((p, i) => { if (r() > .16 + j * .13) { const q = rayos[(i + 1) % 17], a = p[k], b = q[k]; d += `<path pathLength="1" stroke-width="1.1" opacity=".8" d="M${a.map(n => n.toFixed(1)).join(" ")}Q${((a[0] + b[0]) / 2 + (cx - a[0]) * .05).toFixed(1)} ${((a[1] + b[1]) / 2 + (cy - a[1]) * .05).toFixed(1)} ${b.map(n => n.toFixed(1)).join(" ")}"/>`; } }));
+      $("grietas").innerHTML = d;
+    })();
+
+    // ===== Apariciones y contadores =====
+    const elementos = document.querySelectorAll(".aparece");
+    if (captura) elementos.forEach(el => el.classList.add("visto"));
+    else {
+      const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); } }), { threshold: .1 });
+      elementos.forEach(el => obs.observe(el));
+    }
+    if (!sinMovimiento) {
+      const obs = new IntersectionObserver(es => es.forEach(({ isIntersecting, target: el }) => {
+        if (!isIntersecting) return; obs.unobserve(el);
+        const fin = +el.dataset.contar, t0 = performance.now();
+        const paso = t => { const k = limitar((t - t0) / 1200); el.textContent = Math.round(fin * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(paso); };
+        requestAnimationFrame(paso);
+      }));
+      document.querySelectorAll("[data-contar]").forEach(el => obs.observe(el));
+    }
+
+    // ===== Scroll: barra de avance, anochecer y vidrio laminado =====
+    const pasos = $("lam-pasos").children; let pend = false;
+    function alBajar() {
+      pend = false;
+      const total = document.documentElement.scrollHeight - innerHeight;
+      $("progreso").style.setProperty("--p", total > 0 ? (scrollY / total).toFixed(4) : 0);
+      if (!sinMovimiento && scrollY < hero.offsetHeight + 200) {
+        const n = limitar((scrollY - 30) / (hero.offsetHeight * .62));
+        if (Math.abs(n - noche) > .004) { noche = n; if (!moviendo) dibujar(); }
+      }
+      const r = $("lam-pasos").getBoundingClientRect(), a = captura ? .9 : limitar((innerHeight * .6 - r.top) / r.height), s = $("capas").style;
+      s.setProperty("--u", limitar((a - .34) / .14).toFixed(3)); s.setProperty("--i", limitar((a - .5) / .14).toFixed(3)); s.setProperty("--g", limitar((a - .68) / .18).toFixed(3));
+      const k = Math.min(3, Math.floor(a * 4)); [...pasos].forEach((p, i) => p.classList.toggle("activo", i === k));
+    }
+    addEventListener("scroll", () => { if (!pend) { pend = true; requestAnimationFrame(alBajar); } }, { passive: true });
+    addEventListener("resize", alBajar);
+    alBajar();
+
+    // ===== Comparador =====
+    const modal = document.getElementById("modal-comparar");
+    const comparador = document.getElementById("comparador");
+    const deslizador = document.getElementById("deslizador");
+    const imgAntes = document.getElementById("img-antes");
+    const imgAhora = document.getElementById("img-ahora");
+    const btnCerrar = document.getElementById("cerrar-comparar");
+    const leyenda = document.getElementById("leyenda");
+    let ultimoFoco = null;
+    const ajustarLeyenda = () => { leyenda.style.width = comparador.offsetWidth + "px"; };
+    window.addEventListener("resize", ajustarLeyenda);
+    const moverDivisor = valor => comparador.style.setProperty("--pos", valor + "%");
+    deslizador.addEventListener("input", () => moverDivisor(deslizador.value));
+    function abrirComparar(e) {
+      ultimoFoco = e?.currentTarget || document.activeElement;
+      modal.classList.add("abierto");
+      document.body.classList.add("modal-abierto");
+      ajustarLeyenda();
+      const pasosDiv = [50, 30, 70, 50];
+      let i = 0;
+      const animados = comparador.querySelectorAll("img, .divisor");
+      animados.forEach(el => el.style.transition = "clip-path .35s ease, left .35s ease");
+      const intervalo = setInterval(() => {
+        if (i >= pasosDiv.length) { clearInterval(intervalo); animados.forEach(el => el.style.transition = ""); return; }
+        deslizador.value = pasosDiv[i]; moverDivisor(pasosDiv[i]); i++;
+      }, 380);
+      btnCerrar.focus();
+    }
+    function cerrarComparar() {
+      modal.classList.remove("abierto");
+      document.body.classList.remove("modal-abierto");
+      if (ultimoFoco) ultimoFoco.focus();
+    }
+    document.querySelectorAll("[data-abrir-comparar]").forEach(b => b.addEventListener("click", abrirComparar));
+    btnCerrar.addEventListener("click", cerrarComparar);
+    modal.addEventListener("click", e => { if (e.target === modal) cerrarComparar(); });
+    document.addEventListener("keydown", e => {
+      if (!modal.classList.contains("abierto")) return;
+      if (e.key === "Escape") cerrarComparar();
+      if (e.key === "Tab") {
+        const focos = modal.querySelectorAll("button, input");
+        const primero = focos[0], ultimo = focos[focos.length - 1];
+        if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+        else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+      }
+    });
+    document.querySelectorAll("[data-vista]").forEach(tab => tab.addEventListener("click", () => {
+      const vista = tab.dataset.vista;
+      document.querySelectorAll("[data-vista]").forEach(t => t.setAttribute("aria-selected", t === tab));
+      comparador.className = "comparador " + vista;
+      imgAntes.src = `comparar/antes-${vista}.png`;
+      imgAhora.src = `comparar/ahora-${vista}.png`;
+      ajustarLeyenda();
+    }));
+  </script>
+</body>
+</html>
