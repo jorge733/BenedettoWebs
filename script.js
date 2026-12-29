@@ -71,13 +71,40 @@ const setStatus = (msg, tipo = "") => {
   formStatus.className = "form-status " + tipo;
 };
 
+// Estas dos reglas se repiten en api/cotizar.js: si cambia una, cambiar la otra
+const CORREO_EJEMPLO = "tu@correo.cl";
+// Acepta números chilenos (9 dígitos, con o sin +56) y extranjeros completos con código de país
+const telefonoValido = (t) => {
+  const limpio = t.trim().replace(/^00/, "+");
+  const digitos = limpio.replace(/\D/g, "");
+  if (limpio.startsWith("+") && !digitos.startsWith("56")) return digitos.length >= 10 && digitos.length <= 15;
+  return /^(56|0)?(9\d{8}|2\d{8}|(3[2-5]|4[1-5]|5[1-3578]|6[13457]|7[1235])\d{7})$/.test(digitos);
+};
+const validarDatos = () => {
+  const { email, telefono } = contactForm.elements;
+  email.setCustomValidity(email.value.trim().toLowerCase() === CORREO_EJEMPLO ? "Ese es el correo de ejemplo. Escribe el tuyo para poder responderte." : "");
+  telefono.setCustomValidity(telefono.value.trim() && !telefonoValido(telefono.value) ? "Revisa tu WhatsApp: parece incompleto. Ejemplo: +56 9 1234 5678." : "");
+};
+
+// El aviso va bajo el campo: en celular el mensaje junto al botón queda fuera de la pantalla
+const quitarAvisoCampo = () => contactForm.querySelector(".campo-error")?.remove();
+const avisarEnCampo = (campo) => {
+  const aviso = document.createElement("span");
+  aviso.className = "campo-error";
+  aviso.textContent = campo.validationMessage;
+  campo.after(aviso);
+};
+
 contactForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const requeridos = [...contactForm.querySelectorAll("[required]")];
+  quitarAvisoCampo();
+  validarDatos();
+  const requeridos = [...contactForm.querySelectorAll("[required], [name=telefono]")];
   requeridos.forEach((el) => el.classList.toggle("invalid", !el.checkValidity()));
   const primero = requeridos.find((el) => !el.checkValidity());
   if (primero) {
-    setStatus(primero.type === "email" && primero.value ? "Revisa que el correo esté bien escrito." : "Completa los campos marcados con *.", "error");
+    setStatus(primero.validity.customError ? primero.validationMessage : primero.type === "email" && primero.value ? "Revisa que el correo esté bien escrito." : "Completa los campos marcados con *.", "error");
+    if (primero.validity.customError) avisarEnCampo(primero);
     primero.focus();
     return;
   }
@@ -107,6 +134,11 @@ contactForm.addEventListener("submit", async (e) => {
   }
 });
 contactForm.addEventListener("input", (e) => {
+  validarDatos();
+  if (e.target.nextElementSibling?.classList.contains("campo-error") && e.target.checkValidity()) {
+    quitarAvisoCampo();
+    setStatus("");
+  }
   if (e.target.classList.contains("invalid") && e.target.checkValidity()) e.target.classList.remove("invalid");
 });
 

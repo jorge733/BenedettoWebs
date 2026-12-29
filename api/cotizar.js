@@ -13,6 +13,16 @@ const LIMITES = { nombre: 80, negocio: 120, email: 120, telefono: 30, tipo: 80, 
 const limpiar = (v, max) => String(Array.isArray(v) ? v.join(", ") : v ?? "").trim().slice(0, max);
 const correoValido = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 
+// Estas dos reglas se repiten en script.js: si cambia una, cambiar la otra
+const CORREO_EJEMPLO = "tu@correo.cl";
+// Acepta números chilenos (9 dígitos, con o sin +56) y extranjeros completos con código de país
+const telefonoValido = (t) => {
+  const limpio = t.trim().replace(/^00/, "+");
+  const digitos = limpio.replace(/\D/g, "");
+  if (limpio.startsWith("+") && !digitos.startsWith("56")) return digitos.length >= 10 && digitos.length <= 15;
+  return /^(56|0)?(9\d{8}|2\d{8}|(3[2-5]|4[1-5]|5[1-3578]|6[13457]|7[1235])\d{7})$/.test(digitos);
+};
+
 const enviar = (correo) =>
   fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -38,6 +48,12 @@ module.exports = async (req, res) => {
   const c = Object.fromEntries(Object.entries(LIMITES).map(([k, max]) => [k, limpiar(body[k], max)]));
   if (!c.nombre || !c.mensaje || !correoValido(c.email)) {
     return res.status(400).json({ ok: false, error: "Faltan datos o el correo no es válido" });
+  }
+  if (c.email.toLowerCase() === CORREO_EJEMPLO) {
+    return res.status(400).json({ ok: false, error: "Ese es el correo de ejemplo" });
+  }
+  if (c.telefono && !telefonoValido(c.telefono)) {
+    return res.status(400).json({ ok: false, error: "El WhatsApp parece incompleto" });
   }
   if (!process.env.RESEND_API_KEY) {
     console.error("Falta RESEND_API_KEY");
