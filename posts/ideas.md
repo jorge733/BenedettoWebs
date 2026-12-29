@@ -42,7 +42,6 @@ Marcar con [x] lo que ya está hecho (HTML + PNG + texto en esta carpeta).
 - [x] Reel: sorteo por metas de 500 y 1.000 seguidores (`reel-sorteo`)
 
 ## 5. Proyectos propios y comunidad
-- [ ] MetroSim: reel por modo (conductor, pasajero, centro de control)
 - [ ] listadecompras.website
 - [ ] Stories con encuestas
 
