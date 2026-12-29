@@ -74,5 +74,5 @@ Marcar con [x] lo que ya está hecho (HTML + PNG + texto en esta carpeta).
 
 ### Temporadas
 - [ ] Fiestas Patrias / septiembre: web para emprendimientos de temporada
-- [ ] Vuelta a clases (marzo): webs para colegios y academias
+- [x] Vuelta a clases (marzo): webs para colegios y academias (`vuelta-a-clases`)
 - [x] Fin de año: "empieza 2027 con tu negocio en internet" (reel grabado por Santiago)
